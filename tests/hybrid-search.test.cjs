@@ -102,3 +102,16 @@ test('rank treats missing signals as neutral and penalizes archived repositories
   const few = rankSkill(entry, { repos: {}, usageSignals: { 'federated/a/b/c': { useful: 2 } }, now });
   assert.ok(few.components.usage < 0.6);
 });
+
+test('a non-ready kit with candidates stays inside the 2 KiB first-response budget', () => {
+  for (const task of [
+    'Edit my interview video in DaVinci Resolve Studio. I need the Resolve timeline as the deliverable.',
+    'Set up a Kubernetes deployment with Helm',
+    'Add Stripe subscription billing to my Next.js app',
+  ]) {
+    const kit = findKit({ task });
+    assert.notEqual(kit.status, 'ready', task);
+    assert.ok(Buffer.byteLength(JSON.stringify(kit)) < 2048, task);
+    assert.ok(kit.candidates?.length >= 1, task);
+  }
+});
