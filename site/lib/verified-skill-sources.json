@@ -1,0 +1,51 @@
+{
+  "orchestrator/gravitas": {
+    "repo": "udaysharmadev/Gravitas",
+    "path": "skills/gravitas",
+    "maintainer": "Uday Sharma"
+  },
+  "orchestrator/prompt-engineering-patterns": {
+    "repo": "wshobson/agents",
+    "path": "plugins/llm-application-dev/skills/prompt-engineering-patterns"
+  },
+  "frontend/vercel-react-best-practices": {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices"
+  },
+  "mobile/flutter-architecture": {
+    "repo": "flutter/agent-plugins",
+    "path": "skills/flutter-apply-architecture-best-practices"
+  },
+  "automations/ego-browser": {
+    "repo": "citrolabs/ego-lite",
+    "path": "skills/ego-browser"
+  },
+  "media/algorithmic-art": {
+    "repo": "anthropics/skills",
+    "path": "skills/algorithmic-art"
+  },
+  "media/hyperframes": {
+    "repo": "heygen-com/hyperframes",
+    "path": "skills/hyperframes"
+  },
+  "media/hyperframes-cli": {
+    "repo": "heygen-com/hyperframes",
+    "path": "skills/hyperframes-cli"
+  },
+  "media/hyperframes-registry": {
+    "repo": "heygen-com/hyperframes",
+    "path": "skills/hyperframes-registry"
+  },
+  "orchestrator/grilling": {
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grilling"
+  },
+  "engineering-ops/tdd": {
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/tdd"
+  },
+  "architecture/graphify": {
+    "repo": "Graphify-Labs/graphify",
+    "path": "graphify"
+  }
+}

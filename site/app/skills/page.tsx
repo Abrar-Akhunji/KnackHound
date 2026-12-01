@@ -1,0 +1,37 @@
+import { CatalogDirectory } from "@/components/CatalogDirectory";
+import { pageMetadata } from "@/lib/seo";
+import { Suspense } from "react";
+import { CatalogBrowser } from "@/components/explorer/CatalogBrowser";
+import {
+  domains,
+  generatedAt,
+  resourceCategories,
+  resources,
+  skills,
+} from "@/lib/registry";
+const description = "SkillKit skills are reusable instructions for coding agents. Browse by domain and open a skill to read its instructions, source, license and supporting files.";
+export const metadata = pageMetadata("/skills", "Agent skills directory | SkillKit", description);
+export default function SkillsPage() {
+  return (
+    <>
+      <Suspense
+        fallback={<div className="page-wrap page-heading">Loading skills…</div>}
+      >
+        <CatalogBrowser
+          mode="skills"
+          skills={skills}
+          resources={resources}
+          domains={domains}
+          categories={resourceCategories}
+          generatedAt={generatedAt}
+        />
+      </Suspense>
+      <CatalogDirectory title="Agent skills directory" description={description} path="/skills" groups={domains.map((group) => ({
+        id: `directory-${group.id}`, name: group.name,
+        entries: skills.filter((skill) => skill.domain === group.id).map((skill) => ({
+          id: skill.id.replace("/", "-"), title: skill.displayName, href: `/skills/${skill.id}`,
+        })),
+      }))} />
+    </>
+  );
+}

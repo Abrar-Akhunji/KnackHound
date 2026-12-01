@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci --prefix .. --include=dev && npm ci --include=dev && npm ci --prefix motion-playbook-source --include=dev"
+}

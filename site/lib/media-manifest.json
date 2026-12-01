@@ -1,0 +1,1715 @@
+{
+  "skills": {
+    "orchestrator/find-skills": {
+      "sourceUrl": "https://github.com/vercel-labs/skills",
+      "siteName": "vercel-labs/skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "orchestrator/gravitas": {
+      "sourceUrl": "https://github.com/udaysharmadev/Gravitas",
+      "siteName": "udaysharmadev/Gravitas"
+    },
+    "orchestrator/grill-me": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "orchestrator/grilling": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "orchestrator/master-router": {},
+    "orchestrator/model-council": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "orchestrator/swarm": {},
+    "orchestrator/context-engineering": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "orchestrator/dispatching-parallel-agents": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "orchestrator/prompt-engineering-patterns": {
+      "sourceUrl": "https://github.com/wshobson/agents",
+      "siteName": "wshobson/agents"
+    },
+    "orchestrator/subagent-driven-development": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "orchestrator/swarm-monitor": {},
+    "orchestrator/using-agent-skills": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/brainstorming": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "planning/planning-and-task-breakdown": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/to-spec": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/vibe-planning-6docs": {
+      "sourceUrl": "https://midi-garment-d51.notion.site/The-6-Documents-You-Need-Before-Vibe-Coding-Any-App-3d313d90aa8f80769b6aecefb5f83f45"
+    },
+    "planning/writing-plans": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "planning/autopilot": {},
+    "planning/constraint-driven-development": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/executing-plans": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "planning/goal": {},
+    "planning/greenfield-project-scaffolding": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "planning/idea-refine": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/interview-me": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/meta-plan": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "planning/prototype": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/requirements-clarification": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "planning/research": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/retro": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/spec-driven-development": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "planning/to-tickets": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/triage": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/wait-what": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "planning/wayfinder": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "architecture/codebase-design": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "architecture/documentation-and-adrs": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "architecture/domain-modeling": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "architecture/graphify": {
+      "sourceUrl": "https://github.com/Graphify-Labs/graphify",
+      "siteName": "Graphify-Labs/graphify"
+    },
+    "architecture/improve-codebase-architecture": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "architecture/api-and-interface-design": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/code-review": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/code-review-and-quality": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/code-simplification": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/karpathy-guidelines": {
+      "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "siteName": "multica-ai/andrej-karpathy-skills",
+      "logo": "/catalog/97069d77851e3138d6327cda.png"
+    },
+    "engineering-ops/systematic-debugging": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/tdd": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/verification-before-completion": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/anthropic-code-review": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/anthropic-debug": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/anthropic-simplify": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/anthropic-verify": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/debugging-and-error-recovery": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/deprecation-and-migration": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/diagnosing-bugs": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/doubt-driven-development": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/durable-test-collateral": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/finishing-a-development-branch": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/git-guardrails": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/git-workflow-and-versioning": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/implement": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/implement-spec": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/incremental-implementation": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/memory-leak-debugging": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/observability-and-instrumentation": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/performance-optimization": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/pr": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/receiving-code-review": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/requesting-code-review": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/review": {},
+    "engineering-ops/review-agent": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "engineering-ops/review-bugbot": {},
+    "engineering-ops/setup-pre-commit": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "engineering-ops/shipping-and-launch": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/source-driven-development": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "engineering-ops/test-driven-development": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "engineering-ops/using-git-worktrees": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "ui-ux/astryx": {
+      "sourceUrl": "https://github.com/meta/astryx",
+      "siteName": "meta/astryx",
+      "logo": "/catalog/3da43d5c951f3e9e4d0a77ad.png"
+    },
+    "ui-ux/baseline-ui": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/emil-design-eng": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/framer-motion-animator": {},
+    "ui-ux/impeccable": {
+      "sourceUrl": "https://github.com/pbakaus/impeccable",
+      "siteName": "pbakaus/impeccable",
+      "logo": "/catalog/066cede38aeb2c9458c4f8be.jpg"
+    },
+    "ui-ux/improve-ui": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/refactoring-ui": {},
+    "ui-ux/taste-skill": {
+      "sourceUrl": "https://github.com/leonxlnx/taste-skill",
+      "siteName": "leonxlnx/taste-skill",
+      "logo": "/catalog/67ca21d031a585ec0d9b5eb9.jpg"
+    },
+    "ui-ux/ui-skills-root": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/ui-ux-pro-max": {
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "siteName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "logo": "/catalog/b70ecb944cfd2330d2108149.png"
+    },
+    "ui-ux/animate": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/animation-vocabulary": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/anthropic-design": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "ui-ux/apple-design": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/brand-guidelines": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "ui-ux/canvas-design": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "ui-ux/component-canvas": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/create-canvas": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/create-design-md": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/find-animation-opportunities": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/fixing-accessibility": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/fixing-motion-performance": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "ui-ux/framer-ui-skills": {},
+    "ui-ux/gestures": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/hi-fi-design": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "ui-ux/improve-animations": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/linear-ui-skills": {},
+    "ui-ux/pick-ui-library": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/review-animations": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "ui-ux/theme-factory": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "ui-ux/wireframe": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "frontend/composition-patterns": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "frontend/dataviz": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "frontend/frontend-design": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "frontend/threejs-fundamentals": {},
+    "frontend/vercel-react-best-practices": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "frontend/web-design-guidelines": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "frontend/debug-optimize-lcp": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "frontend/deploy-with-vercel": {},
+    "frontend/fixing-metadata": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "frontend/frontend-ui-engineering": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "frontend/generative-ui": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "frontend/react-view-transitions": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "frontend/threejs-interaction": {},
+    "frontend/vercel-optimize": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "frontend/web-artifacts-builder": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "mobile/flutter-architecture": {
+      "sourceUrl": "https://github.com/flutter/agent-plugins",
+      "siteName": "flutter/agent-plugins"
+    },
+    "mobile/react-native-skills": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "mobile/animate-expo": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "mobile/mobile-native": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "mobile/write-swift": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
+    },
+    "backend-api/mcp-builder": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "backend-api/prisma-orm-setup": {
+      "sourceUrl": "https://github.com/prisma/skills",
+      "siteName": "prisma/skills",
+      "logo": "/catalog/256408aa17e3a236e258f8ad.png"
+    },
+    "backend-api/supabase-postgres-best-practices": {
+      "sourceUrl": "https://github.com/supabase/agent-skills",
+      "siteName": "supabase/agent-skills",
+      "logo": "/catalog/41e888f7168c7062fa73613e.png"
+    },
+    "backend-api/dbt-analytics-engineering": {
+      "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
+      "siteName": "dbt-labs/dbt-agent-skills",
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
+    },
+    "backend-api/dbt-job-troubleshooting": {
+      "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
+      "siteName": "dbt-labs/dbt-agent-skills",
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
+    },
+    "backend-api/dbt-unit-testing": {
+      "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
+      "siteName": "dbt-labs/dbt-agent-skills",
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
+    },
+    "backend-api/neon": {
+      "sourceUrl": "https://github.com/neondatabase/agent-skills",
+      "siteName": "neondatabase/agent-skills",
+      "logo": "/catalog/2dafd18867841a2d5405b361.png"
+    },
+    "backend-api/neon-auth": {
+      "sourceUrl": "https://github.com/neondatabase/agent-skills",
+      "siteName": "neondatabase/agent-skills",
+      "logo": "/catalog/2dafd18867841a2d5405b361.png"
+    },
+    "backend-api/neon-postgres": {
+      "sourceUrl": "https://github.com/neondatabase/agent-skills",
+      "siteName": "neondatabase/agent-skills",
+      "logo": "/catalog/2dafd18867841a2d5405b361.png"
+    },
+    "backend-api/prisma-client-api": {
+      "sourceUrl": "https://github.com/prisma/skills",
+      "siteName": "prisma/skills",
+      "logo": "/catalog/256408aa17e3a236e258f8ad.png"
+    },
+    "backend-api/supabase": {
+      "sourceUrl": "https://github.com/supabase/agent-skills",
+      "siteName": "supabase/agent-skills",
+      "logo": "/catalog/41e888f7168c7062fa73613e.png"
+    },
+    "security-bug-bounty/reverse-engineer-anything": {},
+    "security-bug-bounty/review-security": {},
+    "security-bug-bounty/security-and-hardening": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "security-bug-bounty/anthropic-security-review": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "automations/agent-reach": {
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach",
+      "siteName": "Panniantong/Agent-Reach",
+      "logo": "/catalog/4b0d74b09e1e268b8505fe5b.jpg"
+    },
+    "automations/browser-testing-with-devtools": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
+    },
+    "automations/chrome-devtools": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "automations/ego-browser": {
+      "sourceUrl": "https://github.com/citrolabs/ego-lite",
+      "siteName": "citrolabs/ego-lite"
+    },
+    "automations/webapp-testing": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "automations/a11y-debugging": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "scraping-leads/ai-seo": {},
+    "scraping-leads/cold-email": {},
+    "social-media/human-writer": {},
+    "social-media/instagram-autoposting": {},
+    "social-media/linkedin-autoposting": {},
+    "social-media/writing-guidelines": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "social-media/anthropic-docs": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "social-media/internal-comms": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "social-media/linkedin-profile-optimizer": {},
+    "social-media/writing-beats": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "social-media/writing-fragments": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "social-media/writing-shape": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    },
+    "social-media/x-autoposting": {},
+    "media/canvas": {},
+    "media/hyperframes": {
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
+    },
+    "media/media-use": {},
+    "media/motion-reel": {},
+    "media/algorithmic-art": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "media/hyperframes-cli": {
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
+    },
+    "media/hyperframes-registry": {
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
+    },
+    "media/visualize": {},
+    "agent-tooling/create-skill": {},
+    "agent-tooling/loop": {},
+    "agent-tooling/sdk": {},
+    "agent-tooling/skill-creator": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
+    },
+    "agent-tooling/split-to-prs": {},
+    "agent-tooling/writing-skills": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
+    },
+    "agent-tooling/automate": {},
+    "agent-tooling/babysit": {},
+    "agent-tooling/create-hook": {},
+    "agent-tooling/create-rule": {},
+    "agent-tooling/create-subagent": {},
+    "agent-tooling/migrate-to-skills": {},
+    "agent-tooling/new-repo": {},
+    "agent-tooling/onboard": {},
+    "agent-tooling/origin": {},
+    "agent-tooling/rename-chat": {},
+    "agent-tooling/share": {},
+    "agent-tooling/shell": {},
+    "agent-tooling/statusline": {},
+    "agent-tooling/update-cli-config": {},
+    "agent-tooling/update-cursor-settings": {},
+    "agent-tooling/writing-for-agents": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
+    }
+  },
+  "resources": {
+    "skills-sh": {
+      "sourceUrl": "https://www.skills.sh/",
+      "siteName": "Skills",
+      "logo": "/catalog/2b8ad2d33455a8f736fc3a8e.ico",
+      "banner": "/catalog/f31f1981102625bfd4bb0371.jpg"
+    },
+    "vercel-labs-skills": {
+      "sourceUrl": "https://github.com/vercel-labs/skills",
+      "siteName": "vercel-labs/skills",
+      "banner": "/catalog/b8cb79de11f8a65ba007b84f.png",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
+    },
+    "anthropics-skills": {
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png",
+      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+    },
+    "superpowers": {
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "siteName": "obra/superpowers",
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
+      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+    },
+    "mattpocock-skills": {
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
+      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+    },
+    "addyosmani-agent-skills": {
+      "sourceUrl": "https://github.com/addyosmani/agent-skills",
+      "siteName": "addyosmani/agent-skills",
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
+      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+    },
+    "system-prompts-leaks": {
+      "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
+      "siteName": "asgeirtj/system_prompts_leaks",
+      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
+      "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
+    },
+    "agent-reach": {
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach",
+      "siteName": "Panniantong/Agent-Reach",
+      "logo": "/catalog/4b0d74b09e1e268b8505fe5b.jpg"
+    },
+    "ego-lite": {
+      "sourceUrl": "https://lite.ego.app/",
+      "siteName": "ego(lite)",
+      "banner": "/catalog/a634e3f916713f0d34f04191.png",
+      "logo": "/catalog/ee88542314073603de2991b0.png"
+    },
+    "vercel-agent-browser": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser",
+      "siteName": "vercel-labs/agent-browser",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png",
+      "banner": "/catalog/fc9d20e697c05e5575504461.png"
+    },
+    "playwright-mcp": {
+      "sourceUrl": "https://github.com/microsoft/playwright-mcp",
+      "siteName": "microsoft/playwright-mcp",
+      "banner": "/catalog/366230817ff0739e370207d8.png",
+      "logo": "/catalog/d6d73954218d322c053140d7.png"
+    },
+    "chrome-devtools-mcp": {
+      "sourceUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "siteName": "ChromeDevTools/chrome-devtools-mcp",
+      "logo": "/catalog/a4697934e9220b7d03f4398f.png",
+      "banner": "/catalog/a18372feaf5a047dd3238e88.png"
+    },
+    "browser-use": {
+      "sourceUrl": "https://github.com/browser-use/browser-use",
+      "siteName": "browser-use/browser-use",
+      "banner": "/catalog/3c0901fff49cdbce7cffb343.png",
+      "logo": "/catalog/97e552223dd1db19471a5e1c.png"
+    },
+    "firecrawl": {
+      "sourceUrl": "https://github.com/mendableai/firecrawl",
+      "siteName": "mendableai/firecrawl",
+      "banner": "/catalog/ba83db0d2e8b17b2e425adc3.png",
+      "logo": "/catalog/2d7cada028e158f56080bdcc.png"
+    },
+    "crawl4ai": {
+      "sourceUrl": "https://github.com/unclecode/crawl4ai",
+      "siteName": "unclecode/crawl4ai",
+      "logo": "/catalog/cf1416286dbb981679f49c8b.jpg",
+      "banner": "/catalog/382254f4f2b05f195cda495f.png"
+    },
+    "context7": {
+      "sourceUrl": "https://github.com/upstash/context7",
+      "siteName": "upstash/context7",
+      "logo": "/catalog/24277bf287d566158f64ad0c.png"
+    },
+    "repomix": {
+      "sourceUrl": "https://github.com/yamadashy/repomix",
+      "siteName": "yamadashy/repomix",
+      "banner": "/catalog/aa3c2185dc06469be73d07dc.png",
+      "logo": "/catalog/3c105101b803e05ac2022494.png"
+    },
+    "serena": {
+      "sourceUrl": "https://github.com/oraios/serena",
+      "siteName": "oraios/serena",
+      "banner": "/catalog/81ed7f3d0a6489d41327cd3c.png",
+      "logo": "/catalog/a07b433b06d4bbbb89ce4ea2.png"
+    },
+    "refactoring-guru": {
+      "sourceUrl": "https://refactoring.guru/",
+      "siteName": "refactoring.guru",
+      "banner": "/catalog/6256ad2a087805c0b6f8aac8.png",
+      "logo": "/catalog/b3e8ec961920a9c5a45ea95f.png"
+    },
+    "martin-fowler": {
+      "sourceUrl": "https://martinfowler.com/",
+      "siteName": "martinfowler.com",
+      "banner": "/catalog/bfb0c7e5d698934a4a863534.png",
+      "logo": "/catalog/1821bbbef3ac85590b587645.ico"
+    },
+    "system-design-primer": {
+      "sourceUrl": "https://github.com/donnemartin/system-design-primer",
+      "siteName": "donnemartin/system-design-primer",
+      "banner": "/catalog/40c5674bb9c74391173d3562.png",
+      "logo": "/catalog/27974313fb087001b37799c7.png"
+    },
+    "c4-model": {
+      "sourceUrl": "https://c4model.com/",
+      "siteName": "C4 model"
+    },
+    "adr": {
+      "sourceUrl": "https://adr.github.io/",
+      "siteName": "Architectural Decision Records",
+      "logo": "/catalog/06fafa424604af22404f8817.png"
+    },
+    "repowise-dead-code": {
+      "sourceUrl": "https://repowise.dev/blog/comparisons/best-dead-code-detection-tools",
+      "siteName": "repowise",
+      "logo": "/catalog/c4c7fcf3c0c555f5a8b44dca.png",
+      "banner": "/catalog/7bfc4c78cadf39bdfb96dac7.webp"
+    },
+    "knip": {
+      "sourceUrl": "https://knip.dev/",
+      "siteName": "Knip",
+      "logo": "/catalog/10f521c2a6940a1ff75c440f.png",
+      "banner": "/catalog/267322c0654eb4d09a001b53.webp"
+    },
+    "vulture": {
+      "sourceUrl": "https://github.com/jendrikseipp/vulture",
+      "siteName": "jendrikseipp/vulture",
+      "logo": "/catalog/5d7a2d9f844492139d333ebc.jpg"
+    },
+    "deadcode": {
+      "sourceUrl": "https://github.com/albertas/deadcode",
+      "siteName": "albertas/deadcode",
+      "logo": "/catalog/7d7d0388857bf77fc52e4d95.jpg"
+    },
+    "deptry": {
+      "sourceUrl": "https://github.com/fpgmaas/deptry",
+      "siteName": "fpgmaas/deptry",
+      "logo": "/catalog/ce92e5c84c9668de4687ff62.png"
+    },
+    "ts-prune": {
+      "sourceUrl": "https://github.com/nadeesha/ts-prune",
+      "siteName": "nadeesha/ts-prune",
+      "logo": "/catalog/5a2d399c0a3008044cb1b0d6.jpg"
+    },
+    "dependency-cruiser": {
+      "sourceUrl": "https://github.com/sverweij/dependency-cruiser",
+      "siteName": "sverweij/dependency-cruiser",
+      "logo": "/catalog/136c1267cbc87ae94218191a.jpg",
+      "banner": "/catalog/be95cba1a5d490994e3317f0.png"
+    },
+    "madge": {
+      "sourceUrl": "https://github.com/pahen/madge",
+      "siteName": "pahen/madge",
+      "banner": "/catalog/a821d112975907c51dd2e305.png",
+      "logo": "/catalog/a4cedef4ac3114c61f00a079.jpg"
+    },
+    "jscpd": {
+      "sourceUrl": "https://github.com/kucherenko/jscpd",
+      "siteName": "kucherenko/jscpd",
+      "banner": "/catalog/7ea01178fca1ae5121c236fa.png",
+      "logo": "/catalog/7fbaf5bcd63ecd818c2a1938.jpg"
+    },
+    "semgrep": {
+      "sourceUrl": "https://semgrep.dev/",
+      "siteName": "semgrep.dev",
+      "banner": "/catalog/86640a0278679c55145eb4de.png",
+      "logo": "/catalog/9a61157627c9e86f587d2538.svg"
+    },
+    "codeql": {
+      "sourceUrl": "https://codeql.github.com/",
+      "siteName": "codeql.github.com",
+      "logo": "/catalog/01d79b96360583372abea468.png"
+    },
+    "sonarqube": {
+      "sourceUrl": "https://www.sonarsource.com/products/sonarqube/",
+      "siteName": "sonarsource.com",
+      "logo": "/catalog/e870a43d0bc9a6d2ec79b7a4.png",
+      "banner": "/catalog/3c790bcc2505f3143fdee311.png"
+    },
+    "andrej-karpathy-skills": {
+      "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "siteName": "multica-ai/andrej-karpathy-skills",
+      "banner": "/catalog/b50323dd6858ae2314e1396a.png",
+      "logo": "/catalog/97069d77851e3138d6327cda.png"
+    },
+    "playwright": {
+      "sourceUrl": "https://playwright.dev/",
+      "siteName": "playwright.dev",
+      "banner": "/catalog/2346853264fc60ac5124d314.jpg",
+      "logo": "/catalog/d81c748cc8bd064ea3177206.ico"
+    },
+    "puppeteer": {
+      "sourceUrl": "https://pptr.dev/",
+      "siteName": "pptr.dev",
+      "logo": "/catalog/287a7b710657e51d5dd9edc2.ico"
+    },
+    "scrapy": {
+      "sourceUrl": "https://scrapy.org/",
+      "siteName": "Scrapy",
+      "logo": "/catalog/99bcadafc7b8eb071fc46ba7.svg",
+      "banner": "/catalog/7cba6335ee63abbe211e69c3.png"
+    },
+    "apify": {
+      "sourceUrl": "https://apify.com/",
+      "siteName": "Apify",
+      "logo": "/catalog/cf5aa7716eff4eeea410f5f1.png",
+      "banner": "/catalog/d21e5623d87eda216fc9ceb8.png"
+    },
+    "browserbase": {
+      "sourceUrl": "https://www.browserbase.com/",
+      "siteName": "Browserbase",
+      "banner": "/catalog/e34923cbb91b62a0e2448cab.png",
+      "logo": "/catalog/32e32931a1c1d6b4c8f0f073.svg"
+    },
+    "stagehand": {
+      "sourceUrl": "https://github.com/browserbase/stagehand",
+      "siteName": "browserbase/stagehand",
+      "banner": "/catalog/7b26695ebe59af8dfef3aa0d.png",
+      "logo": "/catalog/a74dafb29496cc8782445c18.png"
+    },
+    "steel-browser": {
+      "sourceUrl": "https://github.com/steel-dev/steel-browser",
+      "siteName": "steel-dev/steel-browser",
+      "logo": "/catalog/ee62e325ea35eb10ba5df6ff.png"
+    },
+    "trigger-dev": {
+      "sourceUrl": "https://trigger.dev/",
+      "siteName": "trigger.dev",
+      "banner": "/catalog/944be379752f08a2e7d13c6c.jpg",
+      "logo": "/catalog/cd48585b25c7ed93593016ca.ico"
+    },
+    "inngest": {
+      "sourceUrl": "https://www.inngest.com/",
+      "siteName": "inngest.com",
+      "logo": "/catalog/eaab0f882a9779db036c06db.svg",
+      "banner": "/catalog/e895e4cafabb6a8f4601e5c5.png"
+    },
+    "temporal": {
+      "sourceUrl": "https://temporal.io/",
+      "siteName": "temporal.io",
+      "logo": "/catalog/ff5de513673bf5cae99e336b.png",
+      "banner": "/catalog/4f115dbd48374c0ec7bdfea0.png"
+    },
+    "prisma": {
+      "sourceUrl": "https://www.prisma.io/",
+      "siteName": "Prisma",
+      "logo": "/catalog/66e3a1f7e8f515bd53ff26f9.png",
+      "banner": "/catalog/802782311ca9a93015d18e34.png"
+    },
+    "drizzle": {
+      "sourceUrl": "https://orm.drizzle.team/",
+      "siteName": "orm.drizzle.team",
+      "logo": "/catalog/8abf022bca06c088a6b99bdb.ico"
+    },
+    "supabase": {
+      "sourceUrl": "https://supabase.com/",
+      "siteName": "Supabase",
+      "logo": "/catalog/c5419949ba350d2dbf0d5df5.png",
+      "banner": "/catalog/bbec0ed2241118f330024879.png"
+    },
+    "neon": {
+      "sourceUrl": "https://neon.tech/",
+      "siteName": "Neon",
+      "logo": "/catalog/a6cf4b0772b06a5a64ccfefb.png",
+      "banner": "/catalog/afe10e4755ce6a17c10aca5a.jpg"
+    },
+    "planetscale": {
+      "sourceUrl": "https://planetscale.com/",
+      "siteName": "planetscale.com",
+      "logo": "/catalog/2bc73ee98cff43e3ab4d82aa.png",
+      "banner": "/catalog/a1d6f17949453e43e8376aa2.png"
+    },
+    "postgresql": {
+      "sourceUrl": "https://www.postgresql.org/",
+      "siteName": "PostgreSQL",
+      "logo": "/catalog/0c420c72da07c29fe5aa71d2.ico",
+      "banner": "/catalog/ff92fb5d12a7fa6b23c2eb40.png"
+    },
+    "redis": {
+      "sourceUrl": "https://redis.io/",
+      "siteName": "Redis",
+      "logo": "/catalog/4cb3225f0df2d608be12cde6.png",
+      "banner": "/catalog/cf160a3f9ef9ffc99f14d640.png"
+    },
+    "zod": {
+      "sourceUrl": "https://zod.dev/",
+      "siteName": "Zod",
+      "banner": "/catalog/3b7e18253bb865e3174decb7.png",
+      "logo": "/catalog/4a48dec5b493cee13513b77b.png"
+    },
+    "openapi": {
+      "sourceUrl": "https://www.openapis.org/",
+      "siteName": "OpenAPI Initiative",
+      "banner": "/catalog/abf7f40fefcc55a194d540e1.png",
+      "logo": "/catalog/3390ddb8f310c5a3c0007103.png"
+    },
+    "postman": {
+      "sourceUrl": "https://www.postman.com/",
+      "siteName": "postman.com",
+      "banner": "/catalog/75275bee156477c90c267fb2.jpg",
+      "logo": "/catalog/75c1ef3eeb88e7096c3a3388.png"
+    },
+    "hoppscotch": {
+      "sourceUrl": "https://hoppscotch.io/",
+      "siteName": "hoppscotch.io",
+      "logo": "/catalog/9dce297bc4f9b15e2573952c.png",
+      "banner": "/catalog/1bfddedd4b3e09e25b0edcbe.png"
+    },
+    "dbt": {
+      "sourceUrl": "https://www.getdbt.com/",
+      "siteName": "dbt Labs",
+      "logo": "/catalog/b76b6dfe7f7603f4ea339fac.png",
+      "banner": "/catalog/1891a23fa9956ee005b74518.png"
+    },
+    "bigquery": {
+      "sourceUrl": "https://cloud.google.com/bigquery",
+      "siteName": "cloud.google.com",
+      "logo": "/catalog/89e4ff99a1447b9ef9a3e4c4.ico"
+    },
+    "duckdb": {
+      "sourceUrl": "https://duckdb.org/",
+      "siteName": "DuckDB",
+      "banner": "/catalog/97dff3415561ada865947caa.jpg",
+      "logo": "/catalog/39395cbfe086812dc2584ecf.png"
+    },
+    "airflow": {
+      "sourceUrl": "https://airflow.apache.org/",
+      "siteName": "Apache Airflow",
+      "logo": "/catalog/bfef77848ac76d76738020aa.png",
+      "banner": "/catalog/3077f02a9f0d49eade1a8c02.png"
+    },
+    "n8n": {
+      "sourceUrl": "https://n8n.io/",
+      "siteName": "n8n.io",
+      "logo": "/catalog/7a4f420377cb45eede306dc1.ico",
+      "banner": "/catalog/17586a77bb35778014af1151.png"
+    },
+    "laravel-boost": {
+      "sourceUrl": "https://github.com/laravel/boost",
+      "siteName": "laravel/boost",
+      "logo": "/catalog/2702e4f4a645a83203efa712.png",
+      "banner": "/catalog/755a070647b5bee552961c75.png"
+    },
+    "packetlark": {
+      "sourceUrl": "https://github.com/abrar225/PacketLark",
+      "siteName": "abrar225/PacketLark",
+      "logo": "/catalog/848af50f065ee96f395a2c76.jpg",
+      "banner": "/catalog/7f3760aa055392fdfe82152d.png"
+    },
+    "ui-skills": {
+      "sourceUrl": "https://www.ui-skills.com/",
+      "siteName": "UI Skills",
+      "logo": "/catalog/99b3b29bd03ac734fa610c11.webp",
+      "banner": "/catalog/b388ffa68ee150563451e090.png"
+    },
+    "ibelick-ui-skills": {
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
+      "siteName": "ibelick/ui-skills",
+      "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
+    },
+    "shadcn-ui": {
+      "sourceUrl": "https://github.com/shadcn-ui/ui",
+      "siteName": "shadcn-ui/ui",
+      "banner": "/catalog/e9a9eab6c384d09c062c23ca.png",
+      "logo": "/catalog/cc43f24aff083b12412d4548.png"
+    },
+    "radix-ui": {
+      "sourceUrl": "https://www.radix-ui.com/",
+      "siteName": "radix-ui.com",
+      "logo": "/catalog/3668c9b8c3326e57de33eccd.svg"
+    },
+    "tailwindcss": {
+      "sourceUrl": "https://tailwindcss.com/",
+      "siteName": "tailwindcss.com",
+      "logo": "/catalog/52cb49a1c86b83b3e00b588b.png",
+      "banner": "/catalog/7dc2e470f832e27854ad9655.jpg"
+    },
+    "motion": {
+      "sourceUrl": "https://motion.dev/",
+      "siteName": "Motion",
+      "logo": "/catalog/f67e4b29ad659226cec0cdc8.png",
+      "banner": "/catalog/816793a007098186d0049b91.png"
+    },
+    "aceternity-ui": {
+      "sourceUrl": "https://ui.aceternity.com/",
+      "siteName": "Aceternity UI",
+      "logo": "/catalog/d5845d0b9717f47fe40896c8.png",
+      "banner": "/catalog/94cc5524e7a314973d825ed7.png"
+    },
+    "magic-ui": {
+      "sourceUrl": "https://magicui.design/",
+      "siteName": "magicui.design",
+      "logo": "/catalog/e4602d5e37585cbffb0f64ac.png",
+      "banner": "/catalog/8f1dc18472e64a911abc7295.png"
+    },
+    "21st-dev": {
+      "sourceUrl": "https://21st.dev/",
+      "siteName": "21st",
+      "logo": "/catalog/e7c444bf3ebc8d8c6b998083.png",
+      "banner": "/catalog/c1be920a389fc6ea706483c9.png"
+    },
+    "uiverse": {
+      "sourceUrl": "https://uiverse.io/",
+      "siteName": "uiverse.io",
+      "logo": "/catalog/e3391cf9d510b2322d7731e3.ico"
+    },
+    "lucide": {
+      "sourceUrl": "https://lucide.dev/",
+      "siteName": "Lucide",
+      "logo": "/catalog/0691b4b65cef0139dd236fec.ico",
+      "banner": "/catalog/8a1dac66c7908880bc7bb3bc.png"
+    },
+    "phosphor-icons": {
+      "sourceUrl": "https://phosphoricons.com/",
+      "siteName": "Phosphor Icons",
+      "logo": "/catalog/799c99b7fff037943173048e.png",
+      "banner": "/catalog/48528128150ae01f26e8db16.png"
+    },
+    "heroicons": {
+      "sourceUrl": "https://heroicons.com/",
+      "siteName": "Heroicons",
+      "logo": "/catalog/17adb54999b9087bb54ccc5e.png",
+      "banner": "/catalog/96ff14bb22756cb19c6d7468.jpg"
+    },
+    "google-fonts": {
+      "sourceUrl": "https://fonts.google.com/",
+      "siteName": "Google Fonts",
+      "logo": "/catalog/249877417315ec69cfe02b4f.png",
+      "banner": "/catalog/69e179588873abcbce48c225.png"
+    },
+    "fontshare": {
+      "sourceUrl": "https://www.fontshare.com/",
+      "siteName": "Fontshare: Quality Fonts. Free.",
+      "logo": "/catalog/0b98b8da3e876fea2b3d2222.png",
+      "banner": "/catalog/eb9d4e9818ee1d0d3f86107c.jpg"
+    },
+    "coolors": {
+      "sourceUrl": "https://coolors.co/",
+      "siteName": "coolors.co"
+    },
+    "realtime-colors": {
+      "sourceUrl": "https://realtimecolors.com/",
+      "siteName": "Realtime Colors",
+      "logo": "/catalog/7406c79504bf094a458e832f.png",
+      "banner": "/catalog/66a7beef8c7d8de199840d32.png"
+    },
+    "astryx": {
+      "sourceUrl": "https://github.com/meta/astryx",
+      "siteName": "meta/astryx",
+      "logo": "/catalog/3da43d5c951f3e9e4d0a77ad.png",
+      "banner": "/catalog/e0dd5b829ba0c94d7020b348.png"
+    },
+    "dqnamo": {
+      "sourceUrl": "https://www.dqnamo.com/",
+      "siteName": "dqnamo",
+      "logo": "/catalog/6131cdb71ec0771264c5e52f.svg",
+      "banner": "/catalog/b3128351cd7dd0ad7e4fd3b5.png"
+    },
+    "refactoring-ui": {
+      "sourceUrl": "https://www.refactoringui.com/",
+      "siteName": "refactoringui.com",
+      "logo": "/catalog/c893fc5dbb5cce9af963b3be.png",
+      "banner": "/catalog/c11a96d536c90274f818a0cd.png"
+    },
+    "emilkowalski-skills": {
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "siteName": "emilkowalski/skills",
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
+      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+    },
+    "impeccable": {
+      "sourceUrl": "https://github.com/pbakaus/impeccable",
+      "siteName": "pbakaus/impeccable",
+      "banner": "/catalog/9e2bc46d957e8611d10a3fee.png",
+      "logo": "/catalog/066cede38aeb2c9458c4f8be.jpg"
+    },
+    "taste-skill": {
+      "sourceUrl": "https://github.com/leonxlnx/taste-skill",
+      "siteName": "leonxlnx/taste-skill",
+      "banner": "/catalog/ca3e60da0089c8f33ba69774.jpg",
+      "logo": "/catalog/67ca21d031a585ec0d9b5eb9.jpg"
+    },
+    "vividsites": {
+      "sourceUrl": "https://www.vividsites.app/",
+      "siteName": "vividsites.app",
+      "logo": "/catalog/87c9539a64a9e9497c70b201.png",
+      "banner": "/catalog/17768abb90a9623db170db6a.png"
+    },
+    "getlayers": {
+      "sourceUrl": "https://www.getlayers.ai/",
+      "siteName": "GetLayers",
+      "logo": "/catalog/c032adbe8b08fa109775a616.png",
+      "banner": "/catalog/07e6bd983ba84adbdb86eb16.png"
+    },
+    "react": {
+      "sourceUrl": "https://react.dev/",
+      "siteName": "react.dev",
+      "logo": "/catalog/f1fb8047b61b7c7ada13d7c1.png",
+      "banner": "/catalog/34c25091fbe52d2964746eb1.png"
+    },
+    "nextjs": {
+      "sourceUrl": "https://nextjs.org/",
+      "siteName": "nextjs.org",
+      "logo": "/catalog/c28fdd2a4f31e2dc64f65396.ico",
+      "banner": "/catalog/13a4d81f5062a599962bb006.png"
+    },
+    "vercel-agent-skills": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png",
+      "banner": "/catalog/d9da6a53487dca537726c421.png"
+    },
+    "threejs": {
+      "sourceUrl": "https://threejs.org/",
+      "siteName": "threejs.org",
+      "logo": "/catalog/e90fe31c5ae32b5eadb6eec0.ico"
+    },
+    "react-three-fiber": {
+      "sourceUrl": "https://github.com/pmndrs/react-three-fiber",
+      "siteName": "pmndrs/react-three-fiber",
+      "banner": "/catalog/a9581a702bdb2a47d7fbb6a0.png",
+      "logo": "/catalog/475711f6d54c0b92c581256b.png"
+    },
+    "drei": {
+      "sourceUrl": "https://github.com/pmndrs/drei",
+      "siteName": "pmndrs/drei",
+      "banner": "/catalog/935437cd3680d7267d2fa18e.png",
+      "logo": "/catalog/475711f6d54c0b92c581256b.png"
+    },
+    "gsap": {
+      "sourceUrl": "https://gsap.com/",
+      "siteName": "gsap.com",
+      "logo": "/catalog/b48fe29121febf160b5aa259.png",
+      "banner": "/catalog/5e104df5d470caa3a53ea4cc.png"
+    },
+    "lenis": {
+      "sourceUrl": "https://github.com/darkroomengineering/lenis",
+      "siteName": "darkroomengineering/lenis",
+      "logo": "/catalog/288a10fa8f4d60750e1a218e.png",
+      "banner": "/catalog/2c33589aaa12078befb1ab92.png"
+    },
+    "roughjs": {
+      "sourceUrl": "https://roughjs.com/",
+      "siteName": "roughjs.com",
+      "logo": "/catalog/8bca8f038225b8075143679d.png",
+      "banner": "/catalog/a72a1fe50e7dcc255f234846.png"
+    },
+    "remotion": {
+      "sourceUrl": "https://www.remotion.dev/",
+      "siteName": "remotion.dev",
+      "logo": "/catalog/662a084d72d99ab91b47c7a5.png",
+      "banner": "/catalog/0052bf30e74d386eb926da41.png"
+    },
+    "hyperframes": {
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes",
+      "logo": "/catalog/f87b23c65142acf46ed6b1b0.png"
+    },
+    "astro": {
+      "sourceUrl": "https://astro.build/",
+      "siteName": "Astro",
+      "logo": "/catalog/129267166125c45d49e0c954.svg",
+      "banner": "/catalog/75b0ebd94fef30ed3917d4d0.jpg"
+    },
+    "svelte": {
+      "sourceUrl": "https://svelte.dev/",
+      "siteName": "svelte.dev",
+      "logo": "/catalog/65749e563deffeecf27c42f7.png",
+      "banner": "/catalog/3f04208518e1d2cbadd1dcf7.jpg"
+    },
+    "vue": {
+      "sourceUrl": "https://vuejs.org/",
+      "siteName": "vuejs.org",
+      "logo": "/catalog/6f97b1f82a6dafdda0b53c34.svg",
+      "banner": "/catalog/aa4312f4c8fb7c4bbd7185f4.png"
+    },
+    "nuxt": {
+      "sourceUrl": "https://nuxt.com/",
+      "siteName": "Nuxt",
+      "logo": "/catalog/746a9e7e6244241ce3bfb4aa.png",
+      "banner": "/catalog/94268f5de750a805c253763d.jpg"
+    },
+    "vite": {
+      "sourceUrl": "https://vite.dev/",
+      "siteName": "vitejs",
+      "logo": "/catalog/64d973a3a997902bd7c89923.svg",
+      "banner": "/catalog/1e9d2532f01e961e4a8bb308.jpg"
+    },
+    "typescript": {
+      "sourceUrl": "https://www.typescriptlang.org/",
+      "siteName": "typescriptlang.org",
+      "logo": "/catalog/7690958e6ef1d533bf9f5eb1.png"
+    },
+    "biome": {
+      "sourceUrl": "https://biomejs.dev/",
+      "siteName": "Biome",
+      "logo": "/catalog/9a0923676088660d793b51c1.svg",
+      "banner": "/catalog/3e7c8afd46af1916ed222e37.png"
+    },
+    "eslint": {
+      "sourceUrl": "https://eslint.org/",
+      "siteName": "eslint.org",
+      "banner": "/catalog/e846eae1fa6de016276f4341.png",
+      "logo": "/catalog/1d319ee9fa6f8338003cce97.png"
+    },
+    "prettier": {
+      "sourceUrl": "https://prettier.io/",
+      "siteName": "prettier.io",
+      "logo": "/catalog/f6893e5cafb2cd2c9249e3ce.png",
+      "banner": "/catalog/f6893e5cafb2cd2c9249e3ce.png"
+    },
+    "mdn": {
+      "sourceUrl": "https://developer.mozilla.org/",
+      "siteName": "MDN Web Docs",
+      "logo": "/catalog/b9bbd8ac23a561e1f8fd6703.png",
+      "banner": "/catalog/d713074303b20cbd849d56a8.png"
+    },
+    "web-dev": {
+      "sourceUrl": "https://web.dev/",
+      "siteName": "web.dev",
+      "logo": "/catalog/4d535f6ed17e98e1aba4a75e.png",
+      "banner": "/catalog/3b367339490219403d9ef361.jpg"
+    },
+    "javascript-info": {
+      "sourceUrl": "https://javascript.info/",
+      "siteName": "javascript.info",
+      "logo": "/catalog/3370f033c78981a1f169cdee.png",
+      "banner": "/catalog/43016fd5addf3b7a58cde569.png"
+    },
+    "roadmap-sh": {
+      "sourceUrl": "https://roadmap.sh/",
+      "siteName": "roadmap.sh",
+      "logo": "/catalog/5187b3a7143705351e216647.png",
+      "banner": "/catalog/83c68c674e97153d0810d1ff.png"
+    },
+    "freecodecamp": {
+      "sourceUrl": "https://www.freecodecamp.org/",
+      "siteName": "freecodecamp.org",
+      "banner": "/catalog/0f3f7a81b11d2ebf8da572c1.png",
+      "logo": "/catalog/d0927ee49c12eb9dc48d895d.png"
+    },
+    "awesome-selfhosted": {
+      "sourceUrl": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+      "siteName": "awesome-selfhosted/awesome-selfhosted",
+      "logo": "/catalog/4c9122c240653eead368bdd3.png",
+      "banner": "/catalog/ec25605733c01c98e9b43bb2.png"
+    },
+    "motion-canvas": {
+      "sourceUrl": "https://motioncanvas.io/",
+      "siteName": "motioncanvas.io",
+      "logo": "/catalog/655ff55b4978e19f8dee5d7d.ico",
+      "banner": "/catalog/4e18862f45fdc2e74603884c.png"
+    },
+    "manim": {
+      "sourceUrl": "https://www.manim.community/",
+      "siteName": "manim.community",
+      "logo": "/catalog/ea87ffee08b5acadb47f8621.png",
+      "banner": "/catalog/ab7455c843b88371350c44a1.png"
+    },
+    "ffmpeg": {
+      "sourceUrl": "https://ffmpeg.org/",
+      "siteName": "ffmpeg.org",
+      "logo": "/catalog/03060126b43eda242b42b33a.ico"
+    },
+    "p5js": {
+      "sourceUrl": "https://p5js.org/",
+      "siteName": "p5js.org",
+      "logo": "/catalog/d8e5b5ab45117529367f49c8.png",
+      "banner": "/catalog/ff2f0e2b30d08ec9f0803c96.webp"
+    },
+    "hyperframes-skills": {
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes",
+      "logo": "/catalog/f87b23c65142acf46ed6b1b0.png"
+    },
+    "remotion-skills": {
+      "sourceUrl": "https://github.com/remotion-dev/skills",
+      "siteName": "remotion-dev/skills",
+      "logo": "/catalog/dc55eb2b910af0fd5e717e7c.png",
+      "banner": "/catalog/abf039f43877a2863a9462f4.png"
+    },
+    "flutter": {
+      "sourceUrl": "https://flutter.dev/",
+      "siteName": "flutter.dev",
+      "logo": "/catalog/063ec9f0455040f12dffa931.png",
+      "banner": "/catalog/286ab5bd49e1644e4a9a9742.png"
+    },
+    "dart": {
+      "sourceUrl": "https://dart.dev/",
+      "siteName": "dart.dev",
+      "logo": "/catalog/e3508110f3a82952e9c32329.png",
+      "banner": "/catalog/18044589e9092d3e524394a6.png"
+    },
+    "expo": {
+      "sourceUrl": "https://expo.dev/",
+      "siteName": "Expo",
+      "logo": "/catalog/d4e7fddf65a27109120b4c1c.png",
+      "banner": "/catalog/f73fc3d2085ebe901161ccc3.png"
+    },
+    "react-native": {
+      "sourceUrl": "https://reactnative.dev/",
+      "siteName": "reactnative.dev",
+      "logo": "/catalog/74e41fe8d7edabfcfda21682.png",
+      "banner": "/catalog/a4acc708897e4cf1ac2901d3.png"
+    },
+    "jetpack-compose": {
+      "sourceUrl": "https://developer.android.com/compose",
+      "siteName": "Android Developers",
+      "logo": "/catalog/ead629480a3a5c6d50a21336.png",
+      "banner": "/catalog/e36bf1be2123ffa1f52b5376.png"
+    },
+    "swiftui": {
+      "sourceUrl": "https://developer.apple.com/xcode/swiftui/",
+      "siteName": "developer.apple.com",
+      "logo": "/catalog/ff40def6165731f2725e1ea0.ico"
+    },
+    "kotlin": {
+      "sourceUrl": "https://kotlinlang.org/",
+      "siteName": "Kotlin",
+      "logo": "/catalog/474a896c400b85e4c727064e.png",
+      "banner": "/catalog/9572d928e7196ba421f940c9.png"
+    },
+    "swift": {
+      "sourceUrl": "https://www.swift.org/",
+      "siteName": "Swift.org",
+      "banner": "/catalog/09e91d8f97595fb4578a9be9.png",
+      "logo": "/catalog/a9ee4cc8097fdbfd560130d1.png"
+    },
+    "six-documents-notion": {
+      "sourceUrl": "https://midi-garment-d51.notion.site/The-6-Documents-You-Need-Before-Vibe-Coding-Any-App-3d313d90aa8f80769b6aecefb5f83f45",
+      "siteName": "Notion",
+      "logo": "/catalog/59c42a0afd20dc9dd0cf598e.png",
+      "banner": "/catalog/3fad30c68e8991ce1eec0b36.png"
+    },
+    "shape-up": {
+      "sourceUrl": "https://basecamp.com/shapeup",
+      "siteName": "basecamp.com",
+      "logo": "/catalog/645e9c53b0367bb458b5d014.png",
+      "banner": "/catalog/e16286f010587bdb927c1205.png"
+    },
+    "github-spec-kit": {
+      "sourceUrl": "https://github.com/github/spec-kit",
+      "siteName": "github/spec-kit",
+      "banner": "/catalog/bd491632e626523439f0f994.png",
+      "logo": "/catalog/438ac5b230f6222663b9e64b.png"
+    },
+    "bmad-method": {
+      "sourceUrl": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "siteName": "bmad-code-org/BMAD-METHOD",
+      "logo": "/catalog/42dc6619a83187bf2e61c749.png"
+    },
+    "mermaid": {
+      "sourceUrl": "https://mermaid.js.org/",
+      "siteName": "mermaid.js.org",
+      "logo": "/catalog/01404af2522970ec5dd6e4a3.png",
+      "banner": "/catalog/2920f46d871222899e265cac.png"
+    },
+    "excalidraw": {
+      "sourceUrl": "https://excalidraw.com/",
+      "siteName": "Excalidraw",
+      "logo": "/catalog/b6a6c4464319a3b1faeb310b.png",
+      "banner": "/catalog/69af97661284dbb958a89316.png"
+    },
+    "notion": {
+      "sourceUrl": "https://www.notion.so/",
+      "siteName": "Notion",
+      "logo": "/catalog/483846a85e43e22879445047.png",
+      "banner": "/catalog/548455b96a3cb2cfea13a397.jpg"
+    },
+    "linear": {
+      "sourceUrl": "https://linear.app/",
+      "siteName": "linear.app",
+      "logo": "/catalog/3d22d53907820245ec1724a4.png",
+      "banner": "/catalog/562c7c9ef76297d170685d6b.png"
+    },
+    "jira": {
+      "sourceUrl": "https://www.atlassian.com/software/jira",
+      "siteName": "Atlassian",
+      "logo": "/catalog/43baad43fa76aa0cf4652211.ico",
+      "banner": "/catalog/f01c0d345ae72aabb57cca7c.png"
+    },
+    "owasp-top-10": {
+      "sourceUrl": "https://owasp.org/Top10/",
+      "siteName": "top10.owasp.org"
+    },
+    "owasp-asvs": {
+      "sourceUrl": "https://owasp.org/www-project-application-security-verification-standard/",
+      "siteName": "top10.owasp.org"
+    },
+    "gitleaks": {
+      "sourceUrl": "https://github.com/gitleaks/gitleaks",
+      "siteName": "gitleaks/gitleaks",
+      "logo": "/catalog/26a10e566896cb02bb4027c0.png",
+      "banner": "/catalog/85b646a86e69c07a81aff066.png"
+    },
+    "trufflehog": {
+      "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
+      "siteName": "trufflesecurity/trufflehog",
+      "banner": "/catalog/8ed7273ee12df5f570eaf577.png",
+      "logo": "/catalog/24ef174b317b09caf48e334e.png"
+    },
+    "osv-scanner": {
+      "sourceUrl": "https://github.com/google/osv-scanner",
+      "siteName": "google/osv-scanner",
+      "banner": "/catalog/a07fb6763061a1758de4403a.png",
+      "logo": "/catalog/21743b07ab5ed8494bf64d75.png"
+    },
+    "snyk": {
+      "sourceUrl": "https://snyk.io/",
+      "siteName": "Snyk",
+      "logo": "/catalog/cc518269686c99836a3291c9.png",
+      "banner": "/catalog/eac6660e2024cf57d1f793bb.png"
+    },
+    "dependabot": {
+      "sourceUrl": "https://github.com/dependabot",
+      "siteName": "GitHub",
+      "banner": "/catalog/ada68cd4db01902a930e26c7.png",
+      "logo": "/catalog/6a9577cd4f7fa6b75bde1025.svg"
+    },
+    "nvd": {
+      "sourceUrl": "https://nvd.nist.gov/",
+      "siteName": "nvd.nist.gov",
+      "logo": "/catalog/14a726d569c9355f06edb816.ico"
+    },
+    "mitre-attack": {
+      "sourceUrl": "https://attack.mitre.org/",
+      "siteName": "attack.mitre.org",
+      "logo": "/catalog/954182ac30724d6ba9b75332.ico"
+    },
+    "hackerone": {
+      "sourceUrl": "https://www.hackerone.com/",
+      "siteName": "HackerOne",
+      "logo": "/catalog/4e97b620305c3411d418fd1c.png",
+      "banner": "/catalog/91217006247e273f314e7640.jpg"
+    },
+    "bugcrowd": {
+      "sourceUrl": "https://www.bugcrowd.com/",
+      "siteName": "Bugcrowd",
+      "logo": "/catalog/7686bf69ef3cfb8870b444d8.png",
+      "banner": "/catalog/4ca1cad64f40f7fbe81c811b.png"
+    },
+    "payloads-all-the-things": {
+      "sourceUrl": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "siteName": "swisskyrepo/PayloadsAllTheThings",
+      "logo": "/catalog/30bb4c355bc9bdaae6e670bf.jpg",
+      "banner": "/catalog/e2a560aae4b5adf1f97eeff7.png"
+    },
+    "seclists": {
+      "sourceUrl": "https://github.com/danielmiessler/SecLists",
+      "siteName": "danielmiessler/SecLists",
+      "logo": "/catalog/26fdae19c3d20b19da1a9ae2.jpg"
+    },
+    "ffuf": {
+      "sourceUrl": "https://github.com/ffuf/ffuf",
+      "siteName": "ffuf/ffuf",
+      "logo": "/catalog/1f9c9533bd1f168b705db659.png"
+    },
+    "burp-community": {
+      "sourceUrl": "https://portswigger.net/burp/communitydownload",
+      "siteName": "portswigger.net",
+      "logo": "/catalog/81af39352944b189ec21972b.png",
+      "banner": "/catalog/09954e387beb16d7f378b87f.png"
+    },
+    "caido": {
+      "sourceUrl": "https://caido.io/",
+      "siteName": "Caido",
+      "banner": "/catalog/fbd5218f0814799548f82dc5.webp",
+      "logo": "/catalog/a206abbf264a7bff20066356.ico"
+    },
+    "mitmproxy": {
+      "sourceUrl": "https://mitmproxy.org/",
+      "siteName": "mitmproxy.org",
+      "logo": "/catalog/ed040187e112545848bb115e.ico"
+    },
+    "antigravity-boost": {
+      "sourceUrl": "https://antigravity.google/docs/boost/",
+      "siteName": "Google Antigravity Docs"
+    },
+    "antigravity-subagents": {
+      "sourceUrl": "https://antigravity.google/docs/subagents",
+      "siteName": "Google Antigravity Docs"
+    },
+    "resolve-editor-training": {
+      "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "siteName": "DaVinci Resolve editing and post-production training"
+    },
+    "after-effects-expressions": {
+      "sourceUrl": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+      "siteName": "After Effects expression basics"
+    },
+    "premiere-text-editing": {
+      "sourceUrl": "https://helpx.adobe.com/premiere-pro/using/text-based-editing.html",
+      "siteName": "Premiere text-based editing"
+    },
+    "remotion-captions": {
+      "sourceUrl": "https://www.remotion.dev/docs/captions/",
+      "siteName": "Remotion caption data and rendering"
+    },
+    "inkscape-pdf": {
+      "sourceUrl": "https://inkscape-manuals.readthedocs.io/en/latest/export-pdf.html",
+      "siteName": "Inkscape PDF export guide"
+    },
+    "figma-component-naming": {
+      "sourceUrl": "https://help.figma.com/hc/en-us/articles/360038663994-Name-and-organize-components",
+      "siteName": "Figma component naming and organization"
+    },
+    "docker-build-practices": {
+      "sourceUrl": "https://docs.docker.com/build/building/best-practices/",
+      "siteName": "Docker build best practices"
+    },
+    "awesome-open-geo": {
+      "sourceUrl": "https://github.com/cloudapp-dev/awesome-open-geo"
+    },
+    "google-ai-search-guide": {
+      "sourceUrl": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    "marketing-skills-seo-audit": {
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit"
+    },
+    "marketing-skills-ai-seo": {
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo"
+    }
+  }
+}
