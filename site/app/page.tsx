@@ -11,7 +11,7 @@ export const metadata = pageMetadata("/", `${siteName} | ${tagline}`, descriptio
 export const dynamic = "force-static";
 
 // The deployed origin, or the current public deployment when none is configured.
-const origin = siteOrigin ?? "https://skilllkit.vercel.app";
+const origin = siteOrigin ?? "https://knackhound.vercel.app";
 
 export default function Page() {
   return (
