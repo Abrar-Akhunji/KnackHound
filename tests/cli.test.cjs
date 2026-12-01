@@ -8,13 +8,13 @@ const { createHash } = require('node:crypto');
 
 // Small independent catalog: tests stay deterministic while the real imports change.
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-skills-cli-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'knackhound-cli-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'bin'));
   fs.mkdirSync(path.join(root, 'registry'));
   fs.mkdirSync(path.join(root, 'lib'));
   fs.mkdirSync(path.join(root, 'catalog'));
-  for (const file of ['lib/export-layout.js', 'bin/vibe-skills.js', 'lib/catalog-policy.js', 'lib/curated-assets.js', 'LICENSE']) {
+  for (const file of ['lib/export-layout.js', 'bin/knackhound.js', 'lib/catalog-policy.js', 'lib/curated-assets.js', 'LICENSE']) {
     fs.copyFileSync(path.resolve(__dirname, '..', file), path.join(root, file));
   }
   const skills = ['alpha', 'beta'].map((name) => ({
@@ -40,7 +40,7 @@ function fixture(t) {
   };
   for (const [name, value] of Object.entries(registries)) fs.writeFileSync(path.join(root, `registry/${name}.json`), JSON.stringify(value));
   const project = path.join(root, 'project with spaces');
-  const run = (...args) => spawnSync(process.execPath, [path.join(root, 'bin/vibe-skills.js'), ...args], { encoding: 'utf8', cwd: root });
+  const run = (...args) => spawnSync(process.execPath, [path.join(root, 'bin/knackhound.js'), ...args], { encoding: 'utf8', cwd: root });
   const exportSkill = (target, ids = 'example/alpha', ...extra) => {
     const result = run('export', '--target', target, '--ids', ids, '--out', project, '--json', ...extra);
     assert.equal(result.status, 0, result.stderr);
@@ -85,7 +85,7 @@ for (const [target, relative] of Object.entries({ claude: '.claude/skills', curs
     assert.deepEqual(third.written, []);
     assert.equal(third.verified.length, 2);
     for (const record of third.verified) assert.match(record.sha256, /^[a-f0-9]{64}$/);
-    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(project, relative, 'vibe-skills.export.json'), 'utf8')), third);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(project, relative, 'knackhound.export.json'), 'utf8')), third);
   });
 }
 
@@ -126,7 +126,7 @@ test('--force replaces the whole selected directory and preserves unrelated inst
   assert.equal(fs.existsSync(path.join(target, 'alpha/obsolete.txt')), false);
   assert.equal(fs.readFileSync(path.join(target, 'alpha/SKILL.md'), 'utf8'), '# alpha\n');
   assert.equal(fs.readFileSync(path.join(target, 'unrelated/keep.txt'), 'utf8'), 'keep');
-  assert.ok(!fs.readdirSync(target).some((name) => name.startsWith('.vibe-skills-stage-')));
+  assert.ok(!fs.readdirSync(target).some((name) => name.startsWith('.knackhound-stage-')));
 });
 
 test('invalid and empty skill selections fail before creating output', (t) => {
@@ -199,7 +199,7 @@ test('native export bundles the notice and ignores unrecorded source files when 
   const installed = path.join(project, '.agents/skills/alpha');
   assert.equal(fs.existsSync(path.join(installed, '.env')), false);
   assert.equal(fs.existsSync(path.join(installed, 'references/private.md')), false);
-  assert.equal(fs.readFileSync(path.join(installed, 'SKILLKIT-LICENSE.txt'), 'utf8'), fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'));
+  assert.equal(fs.readFileSync(path.join(installed, 'KNACKHOUND-LICENSE.txt'), 'utf8'), fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'));
   const retry = exportSkill('agents');
   assert.deepEqual(retry.retained, ['example/alpha']);
   assert.deepEqual(retry.verified, first.verified);
@@ -223,14 +223,14 @@ test('native export upgrades a verified legacy selection without claiming an ide
     }
   }
   const sha256 = digest.digest('hex');
-  fs.writeFileSync(path.join(out, 'vibe-skills.export.json'), JSON.stringify({
+  fs.writeFileSync(path.join(out, 'knackhound.export.json'), JSON.stringify({
     target: 'agents', skills: ['example/alpha'], verified: [{ id: 'example/alpha', directory: 'alpha', sha256 }],
   }));
   const result = exportSkill('agents', 'example/alpha,example/beta');
   assert.deepEqual(result.written, ['example/alpha']);
   assert.deepEqual(result.skipped.map(entry => entry.id), ['example/beta']);
-  assert.equal(fs.existsSync(path.join(out, 'alpha/SKILLKIT-LICENSE.txt')), true);
-  assert.equal(fs.existsSync(path.join(out, 'beta/SKILLKIT-LICENSE.txt')), false);
+  assert.equal(fs.existsSync(path.join(out, 'alpha/KNACKHOUND-LICENSE.txt')), true);
+  assert.equal(fs.existsSync(path.join(out, 'beta/KNACKHOUND-LICENSE.txt')), false);
   assert.notEqual(result.verified[0].sha256, sha256);
   assert.deepEqual(exportSkill('agents').retained, ['example/alpha']);
 });

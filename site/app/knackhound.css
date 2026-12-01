@@ -1,4 +1,4 @@
-/* SkillKit pairs a dark workbench with an ink-on-paper catalog. */
+/* KnackHound pairs a dark workbench with an ink-on-paper catalog. */
 :root {
   --kit-ink: #171a18;
   --kit-paper: #eae9e1;
@@ -8,15 +8,15 @@
   --kit-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
-.skillkit-brand img {
+.knackhound-brand img {
   width: clamp(106px, 13vw, 156px);
   height: auto;
   display: block;
   transition: transform .4s var(--kit-ease);
 }
 
-.skillkit-brand:hover img,
-.skillkit-brand:focus-visible img { transform: translateY(-2px); }
+.knackhound-brand:hover img,
+.knackhound-brand:focus-visible img { transform: translateY(-2px); }
 
 .motion-header .nav-active {
   background: #252b20;
@@ -387,7 +387,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skillkit-brand img,
+  .knackhound-brand img,
   .kinetic-action,
   .motion-header nav,
   .motion-header .kinetic-nav-link::after,
@@ -395,7 +395,7 @@
   .browse-entry-arrow,
   .hero-secondary svg { transition: none; }
   .browse-entry:hover, .browse-entry:focus-visible { padding-left: 4px; }
-  .skillkit-brand:hover img, .hero-secondary:hover svg { transform: none; }
+  .knackhound-brand:hover img, .hero-secondary:hover svg { transform: none; }
   .browse-entry:hover .browse-entry-arrow, .browse-entry:focus-visible .browse-entry-arrow { rotate: none; scale: none; }
 }
 

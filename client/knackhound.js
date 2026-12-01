@@ -8,10 +8,10 @@ async function main() {
   const hasArguments = command === 'get' ? flag === undefined || (flag === '--out' && dest) :
     command === 'get-kit' ? flag && dest === undefined : flag === undefined;
   if (!['use','get','handoff','explain','find-kit','get-kit'].includes(command) || !value || rest.length || !hasArguments) {
-    throw new Error('Use skillkit find-kit|use|handoff|explain "<brief>", skillkit get-kit <kit-id> "<brief>", or skillkit get <id> [--out directory]. Set SKILLKIT_URL to the service origin.');
+    throw new Error('Use knackhound find-kit|use|handoff|explain "<brief>", knackhound get-kit <kit-id> "<brief>", or knackhound get <id> [--out directory]. Set KNACKHOUND_URL to the service origin.');
   }
-  if (!process.env.SKILLKIT_URL) throw new Error('Set SKILLKIT_URL to your SkillKit service origin.');
-  const url = new URL('/api/kit', process.env.SKILLKIT_URL);
+  if (!process.env.KNACKHOUND_URL) throw new Error('Set KNACKHOUND_URL to your KnackHound service origin.');
+  const url = new URL('/api/kit', process.env.KNACKHOUND_URL);
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname))) throw new Error('Use HTTPS or a loopback server.');
   const options = { redirect: 'error', signal: AbortSignal.timeout(60000) };
   if (command === 'get') {

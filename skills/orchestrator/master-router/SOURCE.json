@@ -1,7 +1,7 @@
 {
   "id": "orchestrator/master-router",
   "name": "master-router",
-  "description": "Route a developer's task to SkillKit workflows, skills, resources, and verification steps. Use when starting a build, planning a change, reviewing work, or preparing a release with SkillKit.",
+  "description": "Route a developer's task to KnackHound workflows, skills, resources, and verification steps. Use when starting a build, planning a change, reviewing work, or preparing a release with KnackHound.",
   "origin": "local-original",
   "license": "unverified-local",
   "licenseStatus": "unverified",

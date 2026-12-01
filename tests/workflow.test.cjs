@@ -28,7 +28,7 @@ for (const example of evals) {
 test('CLI produces the same answer as the shared router', () => {
   const task = 'Build a web app with a product list and a working filter.';
   const output = execFileSync(process.execPath, [
-    path.resolve(__dirname, '../bin/vibe-skills.js'), 'recommend', task, '--workflow', 'new-web-project', '--stack', 'Next.js', '--json',
+    path.resolve(__dirname, '../bin/knackhound.js'), 'recommend', task, '--workflow', 'new-web-project', '--stack', 'Next.js', '--json',
   ], { encoding: 'utf8' });
   assert.deepEqual(JSON.parse(output), recommend({ task, workflow: 'new-web-project', stack: 'Next.js' }));
 });

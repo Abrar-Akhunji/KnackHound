@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-const sessionKey = "skillkit:intro:seen";
+const sessionKey = "knackhound:intro:seen";
 
 export function BrandIntro() {
   const frame = useRef<HTMLElement>(null);
@@ -50,7 +50,7 @@ export function BrandIntro() {
     <aside className="brand-intro" ref={frame} aria-hidden="true">
       <span className="intro-rule" />
       <span className="intro-logo">
-        <img src="/brand/skillkit-logo.svg" width={360} height={107} alt="" />
+        <img src="/brand/knackhound-logo.svg" width={360} height={107} alt="" />
       </span>
       <span className="intro-rule" />
     </aside>

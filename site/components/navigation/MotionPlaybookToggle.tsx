@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const playbookPath = "/playbook";
-const returnKey = "skillkit:motion-playbook:return";
+const returnKey = "knackhound:motion-playbook:return";
 
 function sameSiteReturn(value: string | null) {
   if (!value) return undefined;
@@ -53,7 +53,7 @@ export function MotionPlaybookToggle() {
         } catch {}
       }}
     >
-      {active ? "Back to SkillKit" : "Motion Playbook"}
+      {active ? "Back to KnackHound" : "Motion Playbook"}
     </Link>
   );
 }

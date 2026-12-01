@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "../motion-playbook-source/node_modules/playwright-core/index.mjs";
 
-const origin = process.env.SKILLKIT_TEST_ORIGIN;
-if (!origin) throw new Error("Set SKILLKIT_TEST_ORIGIN to the running production build URL.");
+const origin = process.env.KNACKHOUND_TEST_ORIGIN;
+if (!origin) throw new Error("Set KNACKHOUND_TEST_ORIGIN to the running production build URL.");
 
 const previousPath = "/skills?q=motion&view=list";
 const toggle = ".motion-playbook-toggle";

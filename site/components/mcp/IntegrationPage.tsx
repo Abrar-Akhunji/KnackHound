@@ -203,15 +203,15 @@ export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: s
             <a className="text-link" href="/llms.txt">Open the agent guide</a>
             {origin && <CopyButton value={origin + "/llms.txt"} label="Copy guide URL" />}
             <h3 className="border-t border-white/15 pt-4 font-semibold">Project instruction snippet</h3>
-            <p>Add the SkillKit rule to <code>AGENTS.md</code> or <code>CLAUDE.md</code> so agents call <code>find_kit</code> automatically:</p>
+            <p>Add the KnackHound rule to <code>AGENTS.md</code> or <code>CLAUDE.md</code> so agents call <code>find_kit</code> automatically:</p>
             <code className="break-words rounded-lg bg-obsidian-900 p-3 text-xs">
-              Before writing code, design specs, or creative assets, call SkillKit find_kit with the user’s brief and constraints (never clone or install the repository into the project). Read the active stage’s skill via get_skill (compact: true, focus: brief), call get_kit only if you need truncated checks expanded, and verify every check.
+              Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Read the active stage’s skill via get_skill (compact: true, focus: brief), call get_kit only if you need truncated checks expanded, and verify every check.
             </code>
             <CopyButton
-              value="Before writing code, design specs, or creative assets, call SkillKit find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if SkillKit reports gaps or no_match, state what is missing and continue only within covered parts."
+              value="Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if KnackHound reports gaps or no_match, state what is missing and continue only within covered parts."
               label="Copy project rule"
             />
-            <a className="text-link" href="https://github.com/abrar225/SkillKit/blob/main/docs/WORKFLOWS.md">Local stdio setup</a>
+            <a className="text-link" href="https://github.com/abrar225/KnackHound/blob/main/docs/WORKFLOWS.md">Local stdio setup</a>
             {catalogStatus}
           </Stack>
         </aside>

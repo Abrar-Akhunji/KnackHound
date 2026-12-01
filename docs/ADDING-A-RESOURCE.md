@@ -67,7 +67,7 @@ npm run validate
 npm run docs
 ```
 
-4. Confirm the rendered row: `node bin/vibe-skills.js resources <category> <query>`.
+4. Confirm the rendered row: `node bin/knackhound.js resources <category> <query>`.
 
 ## Quality bar
 

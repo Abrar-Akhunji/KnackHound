@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * vibe-skills MCP server — exposes the curated catalog over the Model Context
+ * knackhound MCP server — exposes the curated catalog over the Model Context
  * Protocol (stdio).
  *
  * Tools:
@@ -359,7 +359,7 @@ async function callTool(name, args, remote, root, endpoint) {
       const files = [inventory.provenance.name, ...inventory.files];
       if (!inventory.noticeFiles.length) files.push(inventory.fallback().file);
       files.sort();
-      const commandArgs = [path.join(REPO_ROOT, 'bin', 'vibe-skills.js'), 'export', '--target', target, '--ids', skill.id, '--out', project];
+      const commandArgs = [path.join(REPO_ROOT, 'bin', 'knackhound.js'), 'export', '--target', target, '--ids', skill.id, '--out', project];
 
       return textResult({
         id: skill.id,
@@ -419,7 +419,7 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
     tool.name === 'get_skill' ? { ...tool, description: 'Read one exact skill ID, its provenance and a preview of supporting file names.' } : tool) : tools;
   const guidance = remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.';
   const server = new Server(
-    { name: 'vibe-skills', version: require('../package.json').version },
+    { name: 'knackhound', version: require('../package.json').version },
     {
       capabilities: { tools: {}, prompts: {} },
       instructions: guidance,
@@ -432,8 +432,8 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
   }));
 
   const prompt = {
-    name: 'skillkit_start',
-    description: 'Use SkillKit to select and apply skills for the current task.',
+    name: 'knackhound_start',
+    description: 'Use KnackHound to select and apply skills for the current task.',
     arguments: [{ name: 'task', description: 'Optional task brief. Otherwise use the existing conversation.' }],
   };
   server.setRequestHandler(ListPromptsRequestSchema, async () => ({ prompts: [prompt] }));
@@ -468,12 +468,12 @@ async function main() {
   const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(`vibe-skills MCP server ready: ${skills.length} skills, ${domains.length} domains, ${resources.length} resources`);
+  console.error(`knackhound MCP server ready: ${skills.length} skills, ${domains.length} domains, ${resources.length} resources`);
 }
 
 module.exports = { createServer };
 
 if (require.main === module) main().catch((err) => {
-  console.error(`vibe-skills MCP server failed: ${err.stack || err.message}`);
+  console.error(`knackhound MCP server failed: ${err.stack || err.message}`);
   process.exit(1);
 });

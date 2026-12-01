@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../bin/vibe-skills.js', import.meta.url));
+const cli = fileURLToPath(new URL('../bin/knackhound.js', import.meta.url));
 const briefs = [
   'Implement a saved-items list with an empty state in the existing mobile app.',
   'Build an account preferences screen with loading and retry states in the existing mobile app.',
@@ -56,7 +56,7 @@ function summarize(rows, metric) {
   return totals;
 }
 
-const root = mkdtempSync(join(tmpdir(), 'skillkit-project-context-'));
+const root = mkdtempSync(join(tmpdir(), 'knackhound-project-context-'));
 try {
   const empty = mkdirSync(join(root, 'empty control'), { recursive: true });
   const projects = fixtures.map(({ manifest }, index) => {

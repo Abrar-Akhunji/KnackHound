@@ -61,7 +61,7 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
   const sourceUrl = credit?.href;
   const catalogPath = skill.path.split("/").map(encodeURIComponent).join("/");
   const documentBase = credit?.documentBase ??
-    `https://github.com/abrar225/SkillKit/blob/main/${catalogPath}/`;
+    `https://github.com/abrar225/KnackHound/blob/main/${catalogPath}/`;
   const resolveLink = (href: string | undefined) => {
     if (
       !href ||
@@ -113,7 +113,7 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
           feature
         />
         <figcaption>
-          <span>SkillKit catalog artwork</span>
+          <span>KnackHound catalog artwork</span>
           {credit ? (
             <a href={credit.href} target="_blank" rel="noreferrer">
               {credit.label} <ArrowUpRight size={15} aria-hidden="true" />

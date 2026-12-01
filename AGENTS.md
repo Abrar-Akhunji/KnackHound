@@ -35,14 +35,14 @@ Maintained by Abrar Akhunji.
 | `registry/` | Generated indexes: `skills.json`, `domains.json`, `resources.json` |
 | `resources/` | Hand-curated resource sources, one file per category |
 | `scripts/` | Import, registry build, docs build, validation |
-| `bin/vibe-skills.js` | CLI: list, search, info, domains, resources, scan, validate, export, stats |
+| `bin/knackhound.js` | CLI: list, search, info, domains, resources, scan, validate, export, stats |
 | `docs/` | Guides plus generated catalogs |
 
-For agents consuming the library for another project, start with `find_kit` or the compact `llms.txt` task map. The rules below apply to maintaining SkillKit.
+For agents consuming the library for another project, start with `find_kit` or the compact `llms.txt` task map. The rules below apply to maintaining KnackHound.
 
 ## 3. Working protocol
 
-1. **Triage.** For a developer task, call `recommend_workflow` with the existing brief and structured intent, or use `node bin/vibe-skills.js recommend "<task>" --workflow <id>`. Use focused catalog search when no curated route fits.
+1. **Triage.** For a developer task, call `recommend_workflow` with the existing brief and structured intent, or use `node bin/knackhound.js recommend "<task>" --workflow <id>`. Use focused catalog search when no curated route fits.
 2. **Grill ambiguity.** If the request leaves a consequential decision open, ask focused questions one at a time. Use `skills/orchestrator/grill-me` when the decision is architectural.
 3. **Load narrowly.** Read the one `SKILL.md` the task needs, plus the supporting files its body points at. Do not load the repository into context.
 4. **Check provenance.** Before reusing or modifying a skill, read its `SOURCE.json`. `origin: upstream` means read-only. `origin: local-original` means the content belongs to this repository.
@@ -51,13 +51,13 @@ For agents consuming the library for another project, start with `find_kit` or t
 ## 4. Commands
 
 ```bash
-node bin/vibe-skills.js recommend "<task>" --workflow <id> # task stages, skills, resources, and checks
-node bin/vibe-skills.js stats            # totals and license breakdown
-node bin/vibe-skills.js search "<term>"  # skills and resources
-node bin/vibe-skills.js info <id>        # one skill, with provenance
-node bin/vibe-skills.js scan <dir>       # recommend skills for a project
-node bin/vibe-skills.js validate         # registry-vs-disk check
-node bin/vibe-skills.js export --target <claude|cursor|antigravity|agents> (--ids ... | --all)
+node bin/knackhound.js recommend "<task>" --workflow <id> # task stages, skills, resources, and checks
+node bin/knackhound.js stats            # totals and license breakdown
+node bin/knackhound.js search "<term>"  # skills and resources
+node bin/knackhound.js info <id>        # one skill, with provenance
+node bin/knackhound.js scan <dir>       # recommend skills for a project
+node bin/knackhound.js validate         # registry-vs-disk check
+node bin/knackhound.js export --target <claude|cursor|antigravity|agents> (--ids ... | --all)
 
 python3 scripts/build-registry.py        # regenerate registries from disk
 node scripts/build-docs.js               # regenerate catalogs and notices

@@ -6,7 +6,7 @@ const { StdioClientTransport } = require('@modelcontextprotocol/sdk/client/stdio
 const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/client/streamableHttp.js');
 
 async function check(endpoint) {
-  const client = new Client({ name: 'skillkit-check', version: '1.0.0' });
+  const client = new Client({ name: 'knackhound-check', version: '1.0.0' });
   const transport = endpoint
     ? new StreamableHTTPClientTransport(new URL(endpoint))
     : new StdioClientTransport({ command: process.execPath, args: [path.join(__dirname, '../bin/mcp-server.js')] });
@@ -24,7 +24,7 @@ async function check(endpoint) {
     if (expanded.isError || expanded.structuredContent?.skills[0].id !== kit.skills[0].id) throw new Error('The selected card could not be expanded.');
     const detail = await client.callTool({ name: 'get_skill', arguments: { id: kit.skills[0].id } });
     if (detail.isError || !detail.structuredContent?.instructions) throw new Error('Selected instructions could not be read.');
-    console.log('SkillKit ready over ' + (endpoint || 'local stdio') + '. Portfolio redesign returned ' +
+    console.log('KnackHound ready over ' + (endpoint || 'local stdio') + '. Portfolio redesign returned ' +
       kit.skills.length + ' skills and ' + kit.resources.length + ' resources. Read ' + kit.skills[0].id + '.');
   } finally {
     await client.close();

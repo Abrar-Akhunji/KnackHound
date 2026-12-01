@@ -1,8 +1,8 @@
 # Repository Structure
 
 ```
-SkillKit/
-├── bin/vibe-skills.js          CLI: list, search, info, domains, resources, scan, validate, export, stats
+KnackHound/
+├── bin/knackhound.js          CLI: list, search, info, domains, resources, scan, validate, export, stats
 ├── bin/mcp-server.js           stdio MCP tools and startup prompt
 ├── lib/                        shared routing, skill-file reading, and export layout
 ├── workflows/routes.json       task routes, existing skill IDs, resources, and stage checks

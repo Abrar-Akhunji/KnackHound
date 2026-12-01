@@ -13,7 +13,7 @@ test('live discovery requires opt-in and sends only allowlisted catalog vocabula
     return Response.json({ items: [{ full_name: 'example/repo' }, { full_name: '../../unsafe' }] });
   };
   assert.deepEqual(await searchUpstream(contract, gaps, { env: {}, fetchImpl }), []);
-  const enabled = { env: { SKILLKIT_UPSTREAM_SEARCH: '1' }, fetchImpl };
+  const enabled = { env: { KNACKHOUND_UPSTREAM_SEARCH: '1' }, fetchImpl };
   await discoverKitCards({ task: 'Edit an interview in DaVinci Resolve and deliver an editable Resolve timeline' }, enabled);
   assert.equal(urls.length, 0);
   assert.deepEqual(await searchUpstream(contract, gaps, enabled), [

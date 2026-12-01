@@ -8,7 +8,7 @@ const { handoff, handoffLimit, getSkill, reportOutcome, getResource, makeLock, v
 const { handleRequest } = require('../lib/kit-http');
 const { skills } = require('../registry/skills.json');
 const { mayDeliver } = require('../lib/catalog-policy');
-const script = path.resolve(__dirname, '../bin/vibe-skills.js');
+const script = path.resolve(__dirname, '../bin/knackhound.js');
 const publicId = 'frontend/frontend-design';
 const restricted = skills.find(s => !mayDeliver(s));
 const ref = { id: publicId, license: 'Apache-2.0' };
@@ -50,21 +50,21 @@ test('lock verifies exact selections, rejects altered pins and refuses overwrite
   assert.ok(verifyLock(lock).verified);
   lock.skills[0].sha256 = '0'.repeat(64);
   assert.throws(() => verifyLock(lock), /differ/);
-  writeFileSync(path.join(dir,'skillkit.lock.json'),'user-owned');
+  writeFileSync(path.join(dir,'knackhound.lock.json'),'user-owned');
   const result=spawnSync(process.execPath,[script,'use','Redesign my portfolio website','--lock'],{cwd:dir});
   assert.notEqual(result.status,0);
-  assert.equal(readFileSync(path.join(dir,'skillkit.lock.json'),'utf8'),'user-owned');
+  assert.equal(readFileSync(path.join(dir,'knackhound.lock.json'),'utf8'),'user-owned');
 });
 
 test('feedback collection requires consent and an enabled operator sink', t => {
-  const old = process.env.SKILLKIT_OUTCOME_FILE;
-  delete process.env.SKILLKIT_OUTCOME_FILE;
-  t.after(()=>{if(old===undefined) delete process.env.SKILLKIT_OUTCOME_FILE; else process.env.SKILLKIT_OUTCOME_FILE=old;});
+  const old = process.env.KNACKHOUND_OUTCOME_FILE;
+  delete process.env.KNACKHOUND_OUTCOME_FILE;
+  t.after(()=>{if(old===undefined) delete process.env.KNACKHOUND_OUTCOME_FILE; else process.env.KNACKHOUND_OUTCOME_FILE=old;});
   assert.throws(()=>reportOutcome({result:'useful'}),/consent/);
   const args={consent:true,result:'useful',ids:[publicId]};
   assert.equal(reportOutcome(args).recorded,false);
   const dest=path.join(temp(t),'outcomes.jsonl');
-  process.env.SKILLKIT_OUTCOME_FILE=dest;
+  process.env.KNACKHOUND_OUTCOME_FILE=dest;
   assert.ok(reportOutcome(args).recorded);
   const saved=JSON.parse(readFileSync(dest,'utf8'));
   assert.deepEqual(Object.keys(saved).sort(),['date','ids','result']);

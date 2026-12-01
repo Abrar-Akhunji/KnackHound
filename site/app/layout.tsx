@@ -8,7 +8,7 @@ import "@astryxdesign/core/astryx.css";
 import { DesignProvider } from "@/components/DesignProvider";
 import "./globals.css";
 import "./studio.css";
-import "./skillkit.css";
+import "./knackhound.css";
 export const metadata: Metadata = {
   ...(siteOrigin ? { metadataBase: new URL(siteOrigin) } : {}),
   title: `${siteName} — Agent skills and developer resources`,

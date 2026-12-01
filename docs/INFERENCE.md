@@ -2,7 +2,7 @@
 
 Updated: 2026-11-25 (Stage 1b)
 
-SkillKit has migrated off OpenAI Codex (`gpt-6.2-astra`, `gpt-5.4` via Experiential Labs / ChatGPT OAuth) due to quota/access blocks, and retires local `Qwen2.5-1.5B-Instruct` from all scored evaluations.
+KnackHound has migrated off OpenAI Codex (`gpt-6.2-astra`, `gpt-5.4` via Experiential Labs / ChatGPT OAuth) due to quota/access blocks, and retires local `Qwen2.5-1.5B-Instruct` from all scored evaluations.
 
 ## Active Verified Models
 

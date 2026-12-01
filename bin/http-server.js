@@ -3,8 +3,8 @@
 
 const { serve } = require('@hono/node-server');
 const { handleRequest } = require('../lib/kit-http');
-const endpoint = new URL(process.env.SKILLKIT_ORIGIN || 'http://127.0.0.1:' + (process.env.PORT || 3737));
-const hostname = process.env.SKILLKIT_HOST || '127.0.0.1';
+const endpoint = new URL(process.env.KNACKHOUND_ORIGIN || process.env.SKILLKIT_ORIGIN || 'http://127.0.0.1:' + (process.env.PORT || 3737));
+const hostname = process.env.KNACKHOUND_HOST || '127.0.0.1';
 const port = Number(process.env.PORT ?? (endpoint.port || 3737));
 
 serve({
@@ -16,4 +16,4 @@ serve({
     url.protocol = endpoint.protocol;
     return handleRequest(new Request(url, request));
   },
-}, () => console.log('SkillKit listening on ' + hostname + ':' + port + ' · ' + endpoint.origin + '/api/mcp'));
+}, () => console.log('KnackHound listening on ' + hostname + ':' + port + ' · ' + endpoint.origin + '/api/mcp'));

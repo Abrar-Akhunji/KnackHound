@@ -20,7 +20,7 @@ Review the proposed entries and exact source diffs before changing `catalog/fede
 
 The similarity check groups matching or near-matching instruction files and keeps alternate provenance on the highest-ranked entry. The trust score records findings from a bounded static scan for shell commands, network access, credential references, prompt injection patterns, and bundled scripts. Outcome-based quality scores remain unset until evaluated.
 
-Only skills with verified freely redistributable with attribution (or public-domain) SPDX license evidence can deliver instructions by default (including `BSL-1.0` Boost Software License 1.0, and explicitly excluding `BUSL-1.1` Business Source License 1.1). Metadata-only and quarantined rows return a source link and reason. Delivery prefers the individually pinned local mirror, checks its checksum and includes the recorded notices. SkillKit never executes a bundled script. [SPDX license list](https://spdx.org/licenses/)
+Only skills with verified freely redistributable with attribution (or public-domain) SPDX license evidence can deliver instructions by default (including `BSL-1.0` Boost Software License 1.0, and explicitly excluding `BUSL-1.1` Business Source License 1.1). Metadata-only and quarantined rows return a source link and reason. Delivery prefers the individually pinned local mirror, checks its checksum and includes the recorded notices. KnackHound never executes a bundled script. [SPDX license list](https://spdx.org/licenses/)
 
 ## November 25 Stage 1b Atlas expansion and funnel
 
@@ -30,6 +30,6 @@ The fresh disjoint 200-row [fresh Gemini tag audit](../catalog/federated/tag-aud
 
 ## Optional live discovery
 
-Both the operator and caller must enable live search. Start the service with `SKILLKIT_UPSTREAM_SEARCH=1` and pass `upstream: true` to `find_kit`, or use `find-kit --upstream` from the maintainer CLI. Only an uncovered, recognized public catalog category and an allowlisted tool name can leave the process. Incoming briefs, filenames, organization names and benchmark text never become search terms. A result is a link to investigate. It cannot promote a kit to READY or authorize a download. Use `explain_match` for the specialist requirements when a gap remains.
+Both the operator and caller must enable live search. Start the service with `KNACKHOUND_UPSTREAM_SEARCH=1` and pass `upstream: true` to `find_kit`, or use `find-kit --upstream` from the maintainer CLI. Only an uncovered, recognized public catalog category and an allowlisted tool name can leave the process. Incoming briefs, filenames, organization names and benchmark text never become search terms. A result is a link to investigate. It cannot promote a kit to READY or authorize a download. Use `explain_match` for the specialist requirements when a gap remains.
 
 Use `node scripts/atlas-index.js` for the offline inventory summary, append an exact ID for one normalized record or `--json` for local analysis. Null values mean that the field lacks verification. The descriptive tags on discovery pointers are provisional. Document scans omit assets and repository-level permissions. A pointer never enters the router through this inventory view.

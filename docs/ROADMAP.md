@@ -1,4 +1,4 @@
-# SkillKit Roadmap (Atlas, Router v3 & GAT)
+# KnackHound Roadmap (Atlas, Router v3 & GAT)
 
 1. **Stage 1 (Phases 0–2) — Gates, Atlas Ingestion, Quality & Tag Audit**
    - Phase 0: Pre-register GAT filters and `server-only` headline mode, define deterministic blind adjudication (`lib/atlas-taxonomy.js` + `bench/gat/score.mjs`), confirm SPDX freely-redistributable license list (keep `BSL-1.0`, exclude `BUSL-1.1`), split `development.tsv` into tune/validate halves, gitignore `bench/results-private/`.

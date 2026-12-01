@@ -15,8 +15,8 @@ test("MCP catalog tools read real data and return an exact recursive export plan
   const client = new Client({ name: "skills-library-test", version: "1.0.0" });
   const transport = new StdioClientTransport({
     ...JSON.parse(require("node:child_process").execFileSync(process.execPath, [
-      path.join(root, "bin/vibe-skills.js"), "mcp-config",
-    ], { encoding: "utf8" })).mcpServers.skillkit,
+      path.join(root, "bin/knackhound.js"), "mcp-config",
+    ], { encoding: "utf8" })).mcpServers.knackhound,
   });
   try {
     await client.connect(transport);
@@ -41,8 +41,8 @@ test("MCP catalog tools read real data and return an exact recursive export plan
     };
     assert.match(client.getInstructions(), /recommend_workflow first/);
     const { prompts } = await client.listPrompts();
-    assert.ok(prompts.some(({ name }) => name === 'skillkit_start'));
-    const start = await client.getPrompt({ name: 'skillkit_start', arguments: { task: 'Design my portfolio website.' } });
+    assert.ok(prompts.some(({ name }) => name === 'knackhound_start'));
+    const start = await client.getPrompt({ name: 'knackhound_start', arguments: { task: 'Design my portfolio website.' } });
     assert.match(start.messages[0].content.text, /structured intent/);
     assert.equal(start.messages[1].content.text, 'Design my portfolio website.');
 
@@ -53,7 +53,7 @@ test("MCP catalog tools read real data and return an exact recursive export plan
     const intent = { actions: ['new-web-project'], projectState: 'new', deliverables: ['Portfolio site'] };
     const route = await call('recommend_workflow', { task, intent });
     const { execFileSync } = require('node:child_process');
-    const localRoute = execFileSync(process.execPath, [path.join(root, 'bin/vibe-skills.js'),
+    const localRoute = execFileSync(process.execPath, [path.join(root, 'bin/knackhound.js'),
       'recommend', task, '--intent-json', JSON.stringify(intent), '--json'], { encoding: 'utf8' });
     assert.deepEqual(route, JSON.parse(localRoute));
     const constrained = await call('recommend_workflow', { task: 'Do not deploy.',
@@ -111,7 +111,7 @@ test("MCP catalog tools read real data and return an exact recursive export plan
       project,
     });
     const reviewed = require(path.join(root, "catalog/local-assets.json"))["orchestrator/gravitas"];
-    assert.deepEqual(plan.files, [...Object.keys(reviewed), "SOURCE.json", "SKILLKIT-LICENSE.txt"].sort());
+    assert.deepEqual(plan.files, [...Object.keys(reviewed), "SOURCE.json", "KNACKHOUND-LICENSE.txt"].sort());
     assert.ok(
       plan.files.some((file) => file.includes("/")),
       "Must include nested files, not just directory names",

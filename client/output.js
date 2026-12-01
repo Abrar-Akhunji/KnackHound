@@ -7,7 +7,7 @@ async function saveArchive(stream, dir, id) {
   if (!/^[\w./-]+$/.test(id) || id.split('/').some(part => !part || part.startsWith('.'))) throw new Error('Invalid skill ID.');
   const dest = path.resolve(dir, id.split('/').pop() + '.tar.gz');
   await fs.mkdir(path.dirname(dest), { recursive: true });
-  const temp = await fs.mkdtemp(path.join(path.dirname(dest), '.skillkit-'));
+  const temp = await fs.mkdtemp(path.join(path.dirname(dest), '.knackhound-'));
   try {
     const file = path.join(temp, 'asset');
     const handle = await fs.open(file, 'wx', 0o600);

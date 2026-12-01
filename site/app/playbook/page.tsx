@@ -3,7 +3,7 @@ import { motionEntries, motionGroups, motionPath } from "@/lib/motion";
 import { pageMetadata } from "@/lib/seo";
 
 const description = `Motion Playbook is a library of ${motionEntries.length} web animation and interface examples. Browse by technique, try live demos, and reuse implementation prompts with recorded source credit.`;
-export const metadata = pageMetadata("/playbook", "Motion Playbook | Animation examples and prompts | SkillKit", description);
+export const metadata = pageMetadata("/playbook", "Motion Playbook | Animation examples and prompts | KnackHound", description);
 
 export default function MotionPlaybookPage() {
   return (

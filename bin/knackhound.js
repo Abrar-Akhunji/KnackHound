@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 
 /**
- * vibe-skills — browse, search, validate, and export the skills in this repo.
+ * knackhound — browse, search, validate, and export the skills in this repo.
  *
  * Everything is driven by registry/*.json, which is generated from disk by
  * scripts/build-registry.py and checked by scripts/validate-registry.js.
  *
  * Usage:
- *   vibe-skills list [domain] [--featured] [--json]
- *   vibe-skills search <query> [--json]
- *   vibe-skills info <domain/skill>
- *   vibe-skills domains [--json]
- *   vibe-skills resources [category] [query]
- *   vibe-skills scan [directory]
- *   vibe-skills validate [--verbose]
- *   vibe-skills export --target <claude|cursor|antigravity|agents> (--ids a,b | --all) [--out dir] [--force]
+ *   knackhound list [domain] [--featured] [--json]
+ *   knackhound search <query> [--json]
+ *   knackhound info <domain/skill>
+ *   knackhound domains [--json]
+ *   knackhound resources [category] [query]
+ *   knackhound scan [directory]
+ *   knackhound validate [--verbose]
+ *   knackhound export --target <claude|cursor|antigravity|agents> (--ids a,b | --all) [--out dir] [--force]
  */
 
 const fs = require('fs');
@@ -154,7 +154,7 @@ switch (command) {
   case 'list': {
     const domainFilter = positional[0];
     if (domainFilter && !domains.some((d) => d.id === domainFilter)) {
-      fail(`unknown domain "${domainFilter}". Try: vibe-skills domains`);
+      fail(`unknown domain "${domainFilter}". Try: knackhound domains`);
     }
     const selected = skills.filter(
       (s) => (!domainFilter || s.domain === domainFilter) && (!flags.featured || s.featured)
@@ -174,13 +174,13 @@ switch (command) {
       for (const skill of group) console.log(`  ${skillLine(skill)}`);
       console.log('');
     }
-    console.log(dim('★ featured · vibe-skills info <domain/skill> for details'));
+    console.log(dim('★ featured · knackhound info <domain/skill> for details'));
     break;
   }
 
   case 'search': {
     const query = positional.join(' ').toLowerCase();
-    if (!query) fail('usage: vibe-skills search <query>');
+    if (!query) fail('usage: knackhound search <query>');
     const matches = skills.filter((s) =>
       [s.id, s.name, s.displayName, s.description, ...(s.capabilities || [])]
         .join(' ')
@@ -216,7 +216,7 @@ switch (command) {
 
   case 'info': {
     const query = positional[0];
-    if (!query) fail('usage: vibe-skills info <domain/skill>');
+    if (!query) fail('usage: knackhound info <domain/skill>');
     const skill = findSkill(query);
     if (!skill) fail(`no skill matches "${query}"`);
     if (flags.json) {
@@ -353,7 +353,7 @@ switch (command) {
     if (missing.length > 0) {
       console.log(`\n${dim(`not in this repo: ${missing.join(', ')}`)}`);
     }
-    console.log(`\n${dim('Install the list with: vibe-skills export --target claude --ids ' + found.map((s) => s.id).join(','))}\n`);
+    console.log(`\n${dim('Install the list with: knackhound export --target claude --ids ' + found.map((s) => s.id).join(','))}\n`);
     break;
   }
 
@@ -373,7 +373,7 @@ switch (command) {
     const { readCuratedAssets, writeAsset } = require('../lib/curated-assets');
     const target = flags.target;
     if (!Object.hasOwn(targets, target)) {
-      fail(`usage: vibe-skills export --target <${Object.keys(targets).join('|')}> (--ids a,b | --all) [--out dir] [--force]`);
+      fail(`usage: knackhound export --target <${Object.keys(targets).join('|')}> (--ids a,b | --all) [--out dir] [--force]`);
     }
     if (flags.all && flags.ids !== undefined) fail('Choose --ids or --all.');
     if (!flags.all && flags.ids === undefined) fail('Select skills with --ids domain/skill. Use --all for an intentional full export.');
@@ -414,7 +414,7 @@ switch (command) {
         fail(`source and destination overlap: ${dest}`);
       }
     }
-    const manifestPath = path.join(outRoot, 'vibe-skills.export.json');
+    const manifestPath = path.join(outRoot, 'knackhound.export.json');
     let previous = { skills: [] };
     if (fs.existsSync(manifestPath)) {
       try {
@@ -431,7 +431,7 @@ switch (command) {
     const previousDigests = new Map((Array.isArray(previous.verified) ? previous.verified : []).map(record => [record?.id, record?.sha256]));
     fs.mkdirSync(outRoot, { recursive: true });
     function prepareSkill(skill) {
-      const staging = fs.mkdtempSync(path.join(outRoot, '.vibe-skills-stage-'));
+      const staging = fs.mkdtempSync(path.join(outRoot, '.knackhound-stage-'));
       const directory = path.join(staging, 'skill');
       try {
         const { assets, generatedNotice } = readCuratedAssets(repoRoot, skill.id);
@@ -513,7 +513,7 @@ switch (command) {
       skipped,
       unverified,
     };
-    const manifestTemp = path.join(outRoot, `.vibe-skills-manifest-${process.pid}.tmp`);
+    const manifestTemp = path.join(outRoot, `.knackhound-manifest-${process.pid}.tmp`);
     fs.writeFileSync(manifestTemp, `${JSON.stringify(manifest, null, 2)}\n`);
     fs.renameSync(manifestTemp, manifestPath);
     if (flags.json) console.log(JSON.stringify(manifest, null, 2));
@@ -525,7 +525,7 @@ switch (command) {
   }
 
   case 'verify-lock': {
-    const result = require('../lib/kit-delivery').verifyLock(JSON.parse(fs.readFileSync(positional[0] || 'skillkit.lock.json', 'utf8')));
+    const result = require('../lib/kit-delivery').verifyLock(JSON.parse(fs.readFileSync(positional[0] || 'knackhound.lock.json', 'utf8')));
     console.log(JSON.stringify(result));
     break;
   }
@@ -576,7 +576,7 @@ switch (command) {
         const explained = ['handoff','explain'].includes(command) ? explainKit(input) : null;
         const kit = explained ? explained.kit : findKit(input);
         const delivery = require('../lib/kit-delivery');
-        if (flags.lock) fs.writeFileSync('skillkit.lock.json', JSON.stringify(delivery.makeLock(kit), null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+        if (flags.lock) fs.writeFileSync('knackhound.lock.json', JSON.stringify(delivery.makeLock(kit), null, 2) + '\n', { flag: 'wx', mode: 0o600 });
         if (command === 'handoff') console.log(await delivery.handoff(kit, repoRoot, explained.packs, task));
         else if (command === 'explain') console.log(JSON.stringify(explained, null, 2));
         else console.log(flags.json || command === 'use' ? JSON.stringify(kit) : formatKit(kit));
@@ -612,10 +612,10 @@ switch (command) {
     const serverPath = path.join(__dirname, 'mcp-server.js');
     const node = process.execPath;
     if (client === 'codex') {
-      console.log(`[mcp_servers.skillkit]\ncommand = ${JSON.stringify(node)}\nargs = ${JSON.stringify([serverPath])}`);
+      console.log(`[mcp_servers.knackhound]\ncommand = ${JSON.stringify(node)}\nargs = ${JSON.stringify([serverPath])}`);
     } else if (['json', 'claude', 'cursor', 'antigravity'].includes(client)) {
-      console.log(JSON.stringify({ mcpServers: { skillkit: { command: node, args: [serverPath] } } }, null, 2));
-    } else fail('usage: vibe-skills mcp-config [--target json|claude|cursor|antigravity|codex]');
+      console.log(JSON.stringify({ mcpServers: { knackhound: { command: node, args: [serverPath] } } }, null, 2));
+    } else fail('usage: knackhound mcp-config [--target json|claude|cursor|antigravity|codex]');
     break;
   }
 
@@ -657,35 +657,35 @@ switch (command) {
   case 'help':
   default: {
     console.log(`
-vibe-skills — ${skills.length} skills, ${resources.length} resources, ${domains.length} domains
+knackhound — ${skills.length} skills, ${resources.length} resources, ${domains.length} domains
 
 Usage:
-  vibe-skills list [domain] [--featured] [--json]   List skills
-  vibe-skills search <query> [--json]               Search skills and resources
-  vibe-skills info <domain/skill> [--json]          Show one skill
-  vibe-skills domains [--json]                      List domains and counts
-  vibe-skills resources [category] [query]          Browse the resource catalog
-  vibe-skills scan [directory] [--json]             Recommend skills for a project
-  vibe-skills validate [--verbose]                  Verify registries against disk
-  vibe-skills find "<brief>" [--workflow id | --intent-json json] [--json]
+  knackhound list [domain] [--featured] [--json]   List skills
+  knackhound search <query> [--json]               Search skills and resources
+  knackhound info <domain/skill> [--json]          Show one skill
+  knackhound domains [--json]                      List domains and counts
+  knackhound resources [category] [query]          Browse the resource catalog
+  knackhound scan [directory] [--json]             Recommend skills for a project
+  knackhound validate [--verbose]                  Verify registries against disk
+  knackhound find "<brief>" [--workflow id | --intent-json json] [--json]
                                                     Select a kit without installing files
-  vibe-skills find-motion "<visual brief>"          Search Motion Playbook examples
-  vibe-skills get-motion <id>                       Read a prompt and its recorded source credit
-  vibe-skills find-kit "<brief>"                    Print compact cards for the brief
-  vibe-skills get-kit <kit-id> "<brief>"             Expand a card using the original routing arguments
-  vibe-skills recommend [task] [--workflow id | --intent-json json] [--stack stack] [--json]
+  knackhound find-motion "<visual brief>"          Search Motion Playbook examples
+  knackhound get-motion <id>                       Read a prompt and its recorded source credit
+  knackhound find-kit "<brief>"                    Print compact cards for the brief
+  knackhound get-kit <kit-id> "<brief>"             Expand a card using the original routing arguments
+  knackhound recommend [task] [--workflow id | --intent-json json] [--stack stack] [--json]
                                                     Choose skills, resources, and verification steps
-  vibe-skills use "<brief>" [--lock] [--project dir]  Print a small JSON kit
-  vibe-skills handoff "<brief>"                       Copyable instructions and verification checks
-  vibe-skills get <id> [--out directory]              Read one skill or request its archive
-  vibe-skills explain "<brief>"                       Explain coverage and constraints
-  vibe-skills verify-lock [file]                      Check selected content against its pins
-  vibe-skills mcp-config [--target json|codex]       Print local MCP settings
-  vibe-skills mcp-check [endpoint]                  Verify stdio or Streamable HTTP kit discovery
-  vibe-skills agent-rule                            Print the project routing instruction
-  vibe-skills mcp                                   Run the MCP server over stdio
-  vibe-skills stats                                 Totals and license breakdown
-  vibe-skills export --target <claude|cursor|antigravity|agents>
+  knackhound use "<brief>" [--lock] [--project dir]  Print a small JSON kit
+  knackhound handoff "<brief>"                       Copyable instructions and verification checks
+  knackhound get <id> [--out directory]              Read one skill or request its archive
+  knackhound explain "<brief>"                       Explain coverage and constraints
+  knackhound verify-lock [file]                      Check selected content against its pins
+  knackhound mcp-config [--target json|codex]       Print local MCP settings
+  knackhound mcp-check [endpoint]                  Verify stdio or Streamable HTTP kit discovery
+  knackhound agent-rule                            Print the project routing instruction
+  knackhound mcp                                   Run the MCP server over stdio
+  knackhound stats                                 Totals and license breakdown
+  knackhound export --target <claude|cursor|antigravity|agents>
                       (--ids a,b | --all) [--out dir] [--force]
                                                     Copy skills into an agent layout
 

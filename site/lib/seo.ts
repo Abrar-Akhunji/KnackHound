@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { siteName } from "./brand";
 
 function configuredOrigin() {
-  const raw = process.env.SKILLKIT_SITE_URL || process.env.SKILLKIT_ORIGIN;
+  const raw = process.env.KNACKHOUND_SITE_URL || process.env.KNACKHOUND_ORIGIN ||
+    // Deployments configured before the rename still set the old names.
+    process.env.SKILLKIT_SITE_URL || process.env.SKILLKIT_ORIGIN;
   if (!raw) return undefined;
   const url = new URL(raw);
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password ||
       url.pathname !== "/" || url.search || url.hash) {
-    throw new Error("Set SKILLKIT_SITE_URL to a full site origin with no path, credentials, query or fragment.");
+    throw new Error("Set KNACKHOUND_SITE_URL to a full site origin with no path, credentials, query or fragment.");
   }
   return url.origin;
 }

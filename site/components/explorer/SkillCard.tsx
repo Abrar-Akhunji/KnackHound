@@ -86,7 +86,7 @@ export function SkillCard({ skill, onOpen, views }: Props) {
           <CopyButton
             compact
             label={`Copy export command for ${skill.displayName}`}
-            value={`node bin/vibe-skills.js export --target claude --ids ${skill.id}`}
+            value={`node bin/knackhound.js export --target claude --ids ${skill.id}`}
           />
         </div>
       </div>

@@ -8,7 +8,7 @@ const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/cli
 const { findKit } = require('../lib/task-kit');
 const { handleRequest } = require('../lib/kit-http');
 
-const brief = 'I want to redesign my entire portfolio website. Use SkillKit to find the best skills and resources for my task.';
+const brief = 'I want to redesign my entire portfolio website. Use KnackHound to find the best skills and resources for my task.';
 const cases = [
   [brief, 'web-redesign', ['frontend/frontend-design', 'ui-ux/refactoring-ui'], ['refactoring-ui', 'mdn']],
   ['Design a festival poster using only free resources', 'graphic-design', ['ui-ux/canvas-design'], ['google-fonts']],
@@ -56,9 +56,9 @@ test('known stack and explicit constraints change the selection', () => {
 });
 
 test('CLI, web API, and Streamable HTTP MCP return the same kit without project files', async (t) => {
-  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'skillkit-consumer-'));
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'knackhound-consumer-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const cli = execFileSync(process.execPath, [path.resolve(__dirname, '../bin/vibe-skills.js'), 'find', brief, '--json'], { cwd: dir });
+  const cli = execFileSync(process.execPath, [path.resolve(__dirname, '../bin/knackhound.js'), 'find', brief, '--json'], { cwd: dir });
   const kit = JSON.parse(cli);
   const url = new URL('http://localhost/api/mcp');
   const fetch = (url, init) => handleRequest(new Request(url, init));
@@ -106,7 +106,7 @@ test('HTTP rejects invalid inputs, crossed origins, private file paths and overs
 
 test('native download contains only the requested skill, including recursive notices and source bytes', async (t) => {
   const url = 'http://localhost/api/kit?id=backend-api/prisma-client-api&format=archive';
-  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'skillkit-archive-'));
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'knackhound-archive-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const archive = await handleRequest(new Request(url));
   assert.equal(archive.status, 200);

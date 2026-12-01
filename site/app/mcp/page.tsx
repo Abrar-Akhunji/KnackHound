@@ -3,7 +3,7 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { IntegrationPage } from "@/components/mcp/IntegrationPage";
 import snapshot from "../../../catalog/federated/snapshot.json";
 
-export const metadata = pageMetadata("/mcp", "Find a task kit | SkillKit", "Select skills and resources for your brief and connect your agent to SkillKit.");
+export const metadata = pageMetadata("/mcp", "Find a task kit | KnackHound", "Select skills and resources for your brief and connect your agent to KnackHound.");
 
 export default async function Page({ searchParams }: {
   searchParams: Promise<{ task?: string | string[] }>;
@@ -66,7 +66,7 @@ function CatalogStatus() {
           ))}
         </ul>
       </details>
-      <a className="text-link" href="https://github.com/abrar225/SkillKit/blob/main/docs/SOURCES.md">Source policy and counts</a>
+      <a className="text-link" href="https://github.com/abrar225/KnackHound/blob/main/docs/SOURCES.md">Source policy and counts</a>
     </Stack>
   );
 }

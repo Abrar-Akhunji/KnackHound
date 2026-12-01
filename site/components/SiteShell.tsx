@@ -42,7 +42,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <Link href="/mcp">Connect with MCP</Link>
             <a href="/llms.txt">Agent guide</a>
             <a
-              href="https://github.com/abrar225/SkillKit"
+              href="https://github.com/abrar225/KnackHound"
               target="_blank"
               rel="noreferrer"
             >

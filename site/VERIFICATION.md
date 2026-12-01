@@ -41,7 +41,7 @@ No production deployment or external agent configuration was performed. Existing
 
 ```text
 
-> @abrar225/skills-site@1.0.0 build
+> knackhound-site@1.0.0 build
 > next build
 
    ▲ Next.js 15.5.29

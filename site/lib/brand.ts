@@ -1,1 +1,1 @@
-export const siteName = "SkillKit";
+export const siteName = "KnackHound";

@@ -10,7 +10,7 @@ The 12 original fictional briefs were sent unchanged to the public keyword/searc
 | Superpowers, packaged host-driven development workflow | N/A | N/A |
 | Tessl, documented public CLI/MCP discovery and separate evaluation service | N/A | N/A |
 
-Raw search payload sizes differ because the endpoints include different amounts of metadata and list lengths. Search latency ends when the result list arrives. These values are recorded in the JSON, and do not measure time to read a usable skill. Search interfaces do not issue SkillKit-style READY claims, ask clarification questions or declare tool/budget/format compliance. Those routing metrics are unavailable for the search products.
+Raw search payload sizes differ because the endpoints include different amounts of metadata and list lengths. Search latency ends when the result list arrives. These values are recorded in the JSON, and do not measure time to read a usable skill. Search interfaces do not issue KnackHound-style READY claims, ask clarification questions or declare tool/budget/format compliance. Those routing metrics are unavailable for the search products.
 
 - **skills.sh** returned some result on 6/12 original cases. The full-brief Resolve and LinkedIn regressions did not surface a frozen component match. The CLI has its own query fallback and a selected-skill activation flow, which this endpoint-only check did not exercise. [Official CLI implementation](https://github.com/vercel-labs/skills/blob/main/src/find.ts)
 - **SkillsMP** returned some result on 12/12 original cases. The anonymous search API was exercised within its documented quota. The API also supports discovery filters and authenticated search modes that were not exercised here. [Official API docs](https://skillsmp.com/docs/api)

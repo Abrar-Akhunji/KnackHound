@@ -4,8 +4,8 @@ const { entries } = require('../../catalog/motion-playbook.json');
 const { skills } = require('../../registry/skills.json');
 const { resources } = require('../../registry/resources.json');
 
-const origin = process.env.SKILLKIT_TEST_ORIGIN;
-if (!origin) throw new Error('Set SKILLKIT_TEST_ORIGIN to the running production build URL.');
+const origin = process.env.KNACKHOUND_TEST_ORIGIN;
+if (!origin) throw new Error('Set KNACKHOUND_TEST_ORIGIN to the running production build URL.');
 
 async function text(path) {
   const response = await fetch(origin + path);

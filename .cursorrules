@@ -1,1 +1,1 @@
-Read `AGENTS.md` for the repository rules and verification commands. For a task in another project, start with SkillKit’s `find_kit` tool or the `llms.txt` task map. Read the selected skill for the current stage.
+Read `AGENTS.md` for the repository rules and verification commands. For a task in another project, start with KnackHound’s `find_kit` tool or the `llms.txt` task map. Read the selected skill for the current stage.

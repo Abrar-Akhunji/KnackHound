@@ -1,4 +1,4 @@
-# SkillKit catalog attribution
+# KnackHound catalog attribution
 
 Reviewed November 19, 2026 against the catalog registry, local source records, and public project files.
 
@@ -11,4 +11,4 @@ Reviewed November 19, 2026 against the catalog registry, local source records, a
 
 ## Motion reference
 
-Reviewed the [Awwwards Animation gallery](https://www.awwwards.com/websites/animation/) after scrolling and the opening sequence on [Patike](https://www.patike.ch/). Patike uses its own brand mark as part of the opening experience. SkillKit's intro uses the approved SkillKit wordmark with a short GSAP reveal, once per browsing session. Catalog covers reveal as they enter the viewport in grid view.
+Reviewed the [Awwwards Animation gallery](https://www.awwwards.com/websites/animation/) after scrolling and the opening sequence on [Patike](https://www.patike.ch/). Patike uses its own brand mark as part of the opening experience. KnackHound's intro uses the approved KnackHound wordmark with a short GSAP reveal, once per browsing session. Catalog covers reveal as they enter the viewport in grid view.

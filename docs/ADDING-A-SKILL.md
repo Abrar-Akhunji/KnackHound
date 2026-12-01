@@ -4,7 +4,7 @@ This catalog preserves existing skills. Do not author a new skill or rewrite ups
 
 ## Before adding
 
-1. Search: `node bin/vibe-skills.js search "<topic>"`.
+1. Search: `node bin/knackhound.js search "<topic>"`.
 2. Find the actual source directory and verify its declared license, including any more specific parent or per-skill license.
 3. Pick an existing domain and read the current registry entry and `SOURCE.json` when replacing an entry.
 4. If no portable skill exists, add the official documentation as a resource. A host's built-in command is not automatically a portable skill.

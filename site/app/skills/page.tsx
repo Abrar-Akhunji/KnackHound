@@ -9,8 +9,8 @@ import {
   resources,
   skills,
 } from "@/lib/registry";
-const description = "SkillKit skills are reusable instructions for coding agents. Browse by domain and open a skill to read its instructions, source, license and supporting files.";
-export const metadata = pageMetadata("/skills", "Agent skills directory | SkillKit", description);
+const description = "KnackHound skills are reusable instructions for coding agents. Browse by domain and open a skill to read its instructions, source, license and supporting files.";
+export const metadata = pageMetadata("/skills", "Agent skills directory | KnackHound", description);
 export default function SkillsPage() {
   return (
     <>

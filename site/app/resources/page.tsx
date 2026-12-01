@@ -9,8 +9,8 @@ import {
   resources,
   skills,
 } from "@/lib/registry";
-const description = "SkillKit resources are tools, libraries and references for building software. Browse by category to compare their purpose and visit the original source.";
-export const metadata = pageMetadata("/resources", "Developer resources directory | SkillKit", description);
+const description = "KnackHound resources are tools, libraries and references for building software. Browse by category to compare their purpose and visit the original source.";
+export const metadata = pageMetadata("/resources", "Developer resources directory | KnackHound", description);
 export default function ResourcesPage() {
   return (
     <>

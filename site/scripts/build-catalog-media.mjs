@@ -16,7 +16,7 @@ const reportPath = process.env.MEDIA_REPORT_PATH || '/private/tmp/skills-catalog
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 8000;
 const CONCURRENCY = 8;
-const headers = { 'User-Agent': 'SkillsLibraryCatalogMedia/1.0 (+https://github.com/abrar225/SkillKit)', Accept: 'text/html,image/*;q=0.9,*/*;q=0.5' };
+const headers = { 'User-Agent': 'SkillsLibraryCatalogMedia/1.0 (+https://github.com/abrar225/KnackHound)', Accept: 'text/html,image/*;q=0.9,*/*;q=0.5' };
 const [skillsFile, resourcesFile, verifiedSkills] = await Promise.all([
   ...['skills', 'resources'].map(name => fs.readFile(path.join(repoDir, `registry/${name}.json`), 'utf8').then(JSON.parse)),
   fs.readFile(path.join(siteDir, 'lib/verified-skill-sources.json'), 'utf8').then(JSON.parse),

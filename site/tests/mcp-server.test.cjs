@@ -71,7 +71,7 @@ test("MCP catalog tools read real data and return an exact recursive export plan
       project,
     });
     const reviewed = require(path.join(root, "catalog/local-assets.json"))["orchestrator/gravitas"];
-    assert.deepEqual(plan.files, [...Object.keys(reviewed), "SOURCE.json", "SKILLKIT-LICENSE.txt"].sort());
+    assert.deepEqual(plan.files, [...Object.keys(reviewed), "SOURCE.json", "KNACKHOUND-LICENSE.txt"].sort());
     assert.ok(
       plan.files.some((file) => file.includes("/")),
       "Must include nested files, not just directory names",

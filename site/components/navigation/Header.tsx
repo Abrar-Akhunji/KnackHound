@@ -86,7 +86,7 @@ export function Header() {
       <div className="header-actions">
         <MotionPlaybookToggle />
         <a
-          href="https://github.com/abrar225/SkillKit"
+          href="https://github.com/abrar225/KnackHound"
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub repository"

@@ -1,10 +1,10 @@
-# Use SkillKit from your coding agent
+# Use KnackHound from your coding agent
 
-Tell your agent what you want to build, change, or check. The agent interprets your request and supplies structured intent. SkillKit validates that intent and recommends an ordered set of stages with the relevant skill IDs, resource links, and verification steps. The agent can read them over MCP while working in your project.
+Tell your agent what you want to build, change, or check. The agent interprets your request and supplies structured intent. KnackHound validates that intent and recommends an ordered set of stages with the relevant skill IDs, resource links, and verification steps. The agent can read them over MCP while working in your project.
 
 ## Choose a connection
 
-| What the client can do | How to use SkillKit |
+| What the client can do | How to use KnackHound |
 | --- | --- |
 | Connect to a remote MCP server | Add the running service’s HTTPS `/api/mcp` endpoint. Call `find_kit`, select an eligible card and pass its ID and original request to `get_kit`. Read one stage with `get_skill`. |
 | Read web links | Share the repository and its [task map](../llms.txt), or the running service’s `/llms.txt` guide. |
@@ -20,7 +20,7 @@ npm ci
 npm run serve
 ```
 
-The default listener is `127.0.0.1:3737`. To serve remote clients, put it behind HTTPS with `SKILLKIT_ORIGIN` set to the public origin. Use `SKILLKIT_HOST` for the bind address and `PORT` for the listening port. Forward the public Host header and set the same canonical origin on the website when mounting its HTTP routes. The endpoint serves discovery, explanations, single-item reads, and an opt-in outcome tool. Collection is disabled until an operator configures a feedback file. Local export planning stays in the stdio server.
+The default listener is `127.0.0.1:3737`. To serve remote clients, put it behind HTTPS with `KNACKHOUND_ORIGIN` set to the public origin. Use `KNACKHOUND_HOST` for the bind address and `PORT` for the listening port. Forward the public Host header and set the same canonical origin on the website when mounting its HTTP routes. The endpoint serves discovery, explanations, single-item reads, and an opt-in outcome tool. Collection is disabled until an operator configures a feedback file. Local export planning stays in the stdio server.
 
 ```bash
 curl --get http://127.0.0.1:3737/api/kit --data-urlencode 'task=Redesign my existing portfolio website'
@@ -33,24 +33,24 @@ Use JSON POST to `/api/kit` for long briefs or structured intent. Supply the tas
 
 ## Local stdio setup
 
-Clone SkillKit and run these commands inside its checkout. Use Node.js 20 or newer for the MCP server.
+Clone KnackHound and run these commands inside its checkout. Use Node.js 20 or newer for the MCP server.
 
 ```bash
 npm ci
-node bin/vibe-skills.js mcp-config
-node bin/vibe-skills.js mcp-check
+node bin/knackhound.js mcp-config
+node bin/knackhound.js mcp-check
 ```
 
-The generated configuration uses the absolute Node executable and server paths. Merge its `skillkit` entry into your existing settings. The command prints settings to stdout.
+The generated configuration uses the absolute Node executable and server paths. Merge its `knackhound` entry into your existing settings. The command prints settings to stdout.
 
 - **Cursor** uses `.cursor/mcp.json` for project settings. [Cursor MCP documentation](https://cursor.com/docs/mcp)
-- **Claude Code** supports a project `.mcp.json`. Alternatively, register the entry with `claude mcp add --transport stdio skillkit -- <absolute-node-path> <absolute-server-path>`. Claude Desktop uses its local MCP configuration file. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
+- **Claude Code** supports a project `.mcp.json`. Alternatively, register the entry with `claude mcp add --transport stdio knackhound -- <absolute-node-path> <absolute-server-path>`. Claude Desktop uses its local MCP configuration file. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
 - **Antigravity** accepts the JSON in its MCP settings. The workspace file is `.agents/mcp_config.json` on supported surfaces. [Antigravity MCP documentation](https://antigravity.google/docs/mcp)
-- **Codex** uses TOML. Run `node bin/vibe-skills.js mcp-config --target codex` and merge the generated table into the appropriate Codex config. [Codex MCP documentation](https://developers.openai.com/codex/mcp)
+- **Codex** uses TOML. Run `node bin/knackhound.js mcp-config --target codex` and merge the generated table into the appropriate Codex config. [Codex MCP documentation](https://developers.openai.com/codex/mcp)
 
-The check starts the local server over stdio and verifies tool discovery, a portfolio routing call and a selected skill read. Pass an endpoint to run the same check over HTTP, for example `node bin/vibe-skills.js mcp-check http://127.0.0.1:3737/api/mcp`. Reload the MCP servers or start a new session. Verify that your host lists `recommend_workflow`, `get_skill`, and `read_skill_file`. If the server cannot start, run `npm ci` in the checkout and check that the generated paths exist on the machine where your agent runs.
+The check starts the local server over stdio and verifies tool discovery, a portfolio routing call and a selected skill read. Pass an endpoint to run the same check over HTTP, for example `node bin/knackhound.js mcp-check http://127.0.0.1:3737/api/mcp`. Reload the MCP servers or start a new session. Verify that your host lists `recommend_workflow`, `get_skill`, and `read_skill_file`. If the server cannot start, run `npm ci` in the checkout and check that the generated paths exist on the machine where your agent runs.
 
-To make consultation part of ordinary tasks, run `node bin/vibe-skills.js agent-rule` and add the output to the target project's agent instructions, such as `AGENTS.md`, `CLAUDE.md`, or a Cursor project rule. The server also advertises the same guidance and a `skillkit_start` prompt. Whether a host uses the server instructions automatically depends on the client. If your host omits them, the project rule or explicit start prompt supplies the instruction.
+To make consultation part of ordinary tasks, run `node bin/knackhound.js agent-rule` and add the output to the target project's agent instructions, such as `AGENTS.md`, `CLAUDE.md`, or a Cursor project rule. The server also advertises the same guidance and a `knackhound_start` prompt. Whether a host uses the server instructions automatically depends on the client. If your host omits them, the project rule or explicit start prompt supplies the instruction.
 
 ## Build a portfolio
 
@@ -59,7 +59,7 @@ Tell your agent, “Design my portfolio website with three project case studies 
 The route starts with a brief, then selects frontend design, incremental implementation, and browser testing. It includes references such as MDN and Playwright. The design should reflect the actual work, audience, and content. A useful review checks hierarchy, mobile layout, navigation, keyboard behavior, and the contact flow. Add your actual copy and images as they become available. Keep the spec proportional to the site.
 
 ```bash
-node bin/vibe-skills.js recommend "Design my portfolio website with three case studies" --workflow new-web-project --json
+node bin/knackhound.js recommend "Design my portfolio website with three case studies" --workflow new-web-project --json
 ```
 
 ## Improve an existing feature
@@ -79,8 +79,8 @@ The agent should identify the delivery target, run the project checks, and docum
 Describe the visible behavior in your reference and the desired interaction. In MCP, use `find_motion` with `query` and, where needed, `interaction`, `includeTech` or `excludeTech`. Keep your site's framework separate from the implementation requirements for the animation. Use `get_motion` with one result ID to retrieve the default prompt, technique, dependencies and attribution. Directly supported web motion briefs can also produce motion IDs in `find_kit` and references in the expanded kit.
 
 ```sh
-node bin/vibe-skills.js find-motion "scroll-driven text reveal"
-node bin/vibe-skills.js get-motion scroll-text-fill
+node bin/knackhound.js find-motion "scroll-driven text reveal"
+node bin/knackhound.js get-motion scroll-text-fill
 curl --get http://127.0.0.1:3737/api/kit --data-urlencode 'motion=scroll-text-fill' --data-urlencode 'format=markdown'
 ```
 
@@ -88,7 +88,7 @@ The website's `/playbook/<id>` page links to the supplied demo when available. C
 
 ## When the brief is incomplete
 
-If the user supplied only a role or hasn’t stated a task, the router asks what they want to do. For a vague request, it can return one focused clarification. The agent should reuse the original brief and the answer together. When the purpose is clear and the catalog has no curated route, send an empty action list with the deliverables and topics. SkillKit returns up to three relevant skills and three resources, or an empty list when the catalog has no fit.
+If the user supplied only a role or hasn’t stated a task, the router asks what they want to do. For a vague request, it can return one focused clarification. The agent should reuse the original brief and the answer together. When the purpose is clear and the catalog has no curated route, send an empty action list with the deliverables and topics. KnackHound returns up to three relevant skills and three resources, or an empty list when the catalog has no fit.
 
 ## Structured intent
 

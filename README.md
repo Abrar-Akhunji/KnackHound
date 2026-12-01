@@ -1,45 +1,45 @@
-# SkillKit
+# KnackHound
 
-Describe the work to your agent. SkillKit selects instructions, references, and checks from **192 skills and 168 resources across 14 domains**. For web motion, search **237 Motion Playbook entries** and retrieve their implementation prompts and source credits. Discovery writes zero files to the consuming project. You can request a single asset or a lockfile. [SkillKit website](https://skilllkit.vercel.app/)
+Describe the work to your agent. KnackHound selects instructions, references, and checks from **192 skills and 168 resources across 14 domains**. For web motion, search **237 Motion Playbook entries** and retrieve their implementation prompts and source credits. Discovery writes zero files to the consuming project. You can request a single asset or a lockfile. [KnackHound website](https://skilllkit.vercel.app/)
 
 ## Start with one task
 
-From a maintainer checkout, run `node bin/vibe-skills.js use "Redesign my portfolio website"`. A connected agent calls `find_kit`. The first response names the current stage, selected items, and any missing capabilities. Use `explain_match` for decision evidence. For a consuming project, the separate dependency-free CLI talks to an existing server and downloads one asset only on request. [Delivery and setup](docs/DELIVERY.md) · [Routing benchmark](bench/README.md) · [Federated catalog](docs/FEDERATION.md)
+From a maintainer checkout, run `node bin/knackhound.js use "Redesign my portfolio website"`. A connected agent calls `find_kit`. The first response names the current stage, selected items, and any missing capabilities. Use `explain_match` for decision evidence. For a consuming project, the separate dependency-free CLI talks to an existing server and downloads one asset only on request. [Delivery and setup](docs/DELIVERY.md) · [Routing benchmark](bench/README.md) · [Federated catalog](docs/FEDERATION.md)
 
 ## Use it from a chat
 
 Give a browsing assistant this prompt alongside your brief:
 
-> Use SkillKit at https://github.com/abrar225/SkillKit. Read its llms.txt task map, select the route for my deliverable and read the skill for the current stage. Use the linked resources where they fit. I want to redesign my existing portfolio website.
+> Use KnackHound at https://github.com/abrar225/KnackHound. Read its llms.txt task map, select the route for my deliverable and read the skill for the current stage. Use the linked resources where they fit. I want to redesign my existing portfolio website.
 
 The map works directly from GitHub. Each skill has its own instructions and source record. If a chat cannot open links, the website’s **Find my task kit** page can prepare the selected instructions and links as one copyable handoff. [Agent task map](llms.txt)
 
 ## Connect an agent
 
-On a running SkillKit service, copy the **MCP URL** from the integration page into a client that accepts remote Streamable HTTP. Give the agent a task and ask it to call `find_kit`. The server returns skill IDs, resource purposes, pricing and checks. The agent retrieves instructions and supporting text as needed. Discovery and reading write zero files to the consuming project.
+On a running KnackHound service, copy the **MCP URL** from the integration page into a client that accepts remote Streamable HTTP. Give the agent a task and ask it to call `find_kit`. The server returns skill IDs, resource purposes, pricing and checks. The agent retrieves instructions and supporting text as needed. Discovery and reading write zero files to the consuming project.
 
 A portfolio redesign starts with frontend design and UI refactoring. A brief that identifies React can add React-specific implementation guidance. A print brief can return a partial kit if a native format or verified instruction is missing. A footage trim can use FFmpeg on its own. An ambiguous format prompts a focused question.
 
 ## Try it from this checkout
 
 ```bash
-node bin/vibe-skills.js find "Redesign my portfolio website in React"
-node bin/vibe-skills.js find "Create a print poster using only free resources" --json
-node bin/vibe-skills.js find "Trim my interview footage"
+node bin/knackhound.js find "Redesign my portfolio website in React"
+node bin/knackhound.js find "Create a print poster using only free resources" --json
+node bin/knackhound.js find "Trim my interview footage"
 ```
 
-The CLI runs with Node.js 18+. To host MCP locally, use Node.js 20+, run `npm ci` once in a separate SkillKit checkout, then `npm run serve`. Use `http://127.0.0.1:3737/api/mcp` from a local client. For cloud clients, the operator must make the service reachable over HTTPS. The standalone server also serves a short web-reader guide at `/llms.txt` and the task API at `/api/kit`. The website adds the interactive finder. [Connection options and examples](docs/WORKFLOWS.md)
+The CLI runs with Node.js 18+. To host MCP locally, use Node.js 20+, run `npm ci` once in a separate KnackHound checkout, then `npm run serve`. Use `http://127.0.0.1:3737/api/mcp` from a local client. For cloud clients, the operator must make the service reachable over HTTPS. The standalone server also serves a short web-reader guide at `/llms.txt` and the task API at `/api/kit`. The website adds the interactive finder. [Connection options and examples](docs/WORKFLOWS.md)
 
 ## Motion Playbook
 
-Search the Playbook with `skillkit find-motion "<visual brief>"` or the MCP tool `find_motion`. Read a result's default prompt, preview path, and source credit with `skillkit get-motion <id>` or `get_motion`. The catalog includes 221 runnable demos and 16 concepts. [Motion workflow](docs/WORKFLOWS.md#find-a-web-animation-or-component)
+Search the Playbook with `knackhound find-motion "<visual brief>"` or the MCP tool `find_motion`. Read a result's default prompt, preview path, and source credit with `knackhound get-motion <id>` or `get_motion`. The catalog includes 221 runnable demos and 16 concepts. [Motion workflow](docs/WORKFLOWS.md#find-a-web-animation-or-component)
 
 ## Install a selected skill
 
 Reading a skill over MCP or the web is sufficient for instruction-only use. For fonts, scripts or other assets, choose **Download this skill** on a kit result. Each archive contains one skill folder with its provenance and bundled notices. From a maintainer checkout, you can also export selected IDs to an agent’s native layout:
 
 ```bash
-node bin/vibe-skills.js export --target claude \
+node bin/knackhound.js export --target claude \
   --ids frontend/frontend-design --out ~/code/my-portfolio
 ```
 
@@ -88,7 +88,7 @@ Curated and maintained by [Abrar Akhunji](https://github.com/abrar225). Reposito
 
 ## Measured performance
 
-On the frozen 40-brief holdout, SkillKit returned six fully usable kits, respected all scored constraints on 38 briefs, and made zero confidently wrong recommendations. In 15 paired artifact trials, the treatment recorded three wins and twelve ties. Two of the wins followed a no-match handoff. [Release evaluation](docs/RELEASE-EVALUATION.md)
+On the frozen 40-brief holdout, KnackHound returned six fully usable kits, respected all scored constraints on 38 briefs, and made zero confidently wrong recommendations. In 15 paired artifact trials, the treatment recorded three wins and twelve ties. Two of the wins followed a no-match handoff. [Release evaluation](docs/RELEASE-EVALUATION.md)
 
 ## Atlas snapshot
 

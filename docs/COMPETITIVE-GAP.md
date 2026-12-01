@@ -1,4 +1,4 @@
-# SkillKit competitive audit
+# KnackHound competitive audit
 
 Reviewed 24 November 2026. The starting implementation is commit `99a5430`. The ratings in the preceding review were a product judgment. The following are documented capabilities, gaps and experiments. Ranking first would require a comparable independent evaluation.
 

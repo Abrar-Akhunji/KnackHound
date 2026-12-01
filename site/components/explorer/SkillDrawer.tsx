@@ -127,7 +127,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
   const credit = detail?.skill.credit ?? skill?.credit;
   const sourceHref = credit?.href;
   const command = skill
-    ? `node bin/vibe-skills.js export --target claude --ids ${skill.id}`
+    ? `node bin/knackhound.js export --target claude --ids ${skill.id}`
     : "";
 
   return (

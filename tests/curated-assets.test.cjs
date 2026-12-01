@@ -11,7 +11,7 @@ const { makeLock } = require('../lib/kit-delivery');
 const catalog = path.resolve(__dirname, '..');
 
 function fixture(t, id) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'skillkit-curated-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'knackhound-curated-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const dir = path.join(root, 'skills', id);
   fs.mkdirSync(path.dirname(dir), { recursive: true });
@@ -67,6 +67,6 @@ test('reviewed local archives omit original workstation paths and keep fallback 
   const skill = path.join(extracted, 'vercel-react-best-practices');
   const provenance = JSON.parse(fs.readFileSync(path.join(skill, 'SOURCE.json'), 'utf8'));
   assert.ok(!Object.hasOwn(provenance, 'originalPath'));
-  assert.match(fs.readFileSync(path.join(skill, 'SKILLKIT-LICENSE.txt'), 'utf8'), /MIT license declared/);
+  assert.match(fs.readFileSync(path.join(skill, 'KNACKHOUND-LICENSE.txt'), 'utf8'), /MIT license declared/);
   assert.equal(fs.existsSync(path.join(skill, 'private.md')), false);
 });

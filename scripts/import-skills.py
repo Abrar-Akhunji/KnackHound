@@ -80,7 +80,7 @@ def archive_for(repo, cache, offline=False):
             raise ValueError(f'missing offline archive: {file}')
         request = urllib.request.Request(
             f"https://codeload.github.com/{repo['repo']}/tar.gz/{sha}",
-            headers={'User-Agent': 'vibe-skills-source-import/2'},
+            headers={'User-Agent': 'knackhound-source-import/2'},
         )
         with urllib.request.urlopen(request, timeout=120) as response:
             data = response.read()

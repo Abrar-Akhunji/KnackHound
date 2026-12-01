@@ -8,7 +8,7 @@ const test = require('node:test');
 const { detect } = require('../lib/project-context');
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'skillkit-project-context-test-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'knackhound-project-context-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   return root;
 }

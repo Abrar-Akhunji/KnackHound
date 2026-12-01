@@ -22,7 +22,7 @@ Product candidates are in PRODUCT_NAMES.md; no brand replacement was applied and
 
 ```text
 
-> @abrar225/skills-site@1.0.0 build
+> knackhound-site@1.0.0 build
 > next build
 
    ▲ Next.js 15.5.29

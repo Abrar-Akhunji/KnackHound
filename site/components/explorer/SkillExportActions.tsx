@@ -44,7 +44,7 @@ export function SkillExportActions({ id, slug }: { id: string; slug: string }) {
     return () => controller.abort();
   }, [id, manualOpen, instructions]);
   const selected = targets.find((entry) => entry.id === target) ?? targets[0];
-  const command = `node bin/vibe-skills.js export --target ${selected.id} --ids ${id}`;
+  const command = `node bin/knackhound.js export --target ${selected.id} --ids ${id}`;
   return (
     <section
       className="detail-export"

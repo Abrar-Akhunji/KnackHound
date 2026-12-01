@@ -42,7 +42,7 @@ test('motion discovery fits the compact task card and exact prompts are availabl
 });
 
 test('motion CLI is available alongside the task kit and handoff commands', () => {
-  const cli = (...args) => execFileSync(process.execPath, [path.join(__dirname, '../bin/vibe-skills.js'), ...args], { encoding: 'utf8' });
+  const cli = (...args) => execFileSync(process.execPath, [path.join(__dirname, '../bin/knackhound.js'), ...args], { encoding: 'utf8' });
   assert.equal(JSON.parse(cli('find-motion', 'button ripple')).matches[0].id, 'classic-ripple-click');
   assert.match(JSON.parse(cli('get-motion', 'classic-ripple-click')).prompt, /Implement: Ripple click/);
   const task = 'Add a scroll-driven text reveal animation to the website';
