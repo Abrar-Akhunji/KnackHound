@@ -1,0 +1,24 @@
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath, URL } from "node:url";
+import { resolve } from "node:path";
+
+// Two entry pages: the Playbook shell (index.html) and the isolated preview host (preview.html).
+// Tailwind v4 is only imported by the Dithercn preview chunk, so it never touches the shell's hand-written CSS.
+export default defineConfig({
+  base: "./",
+  plugins: [tailwindcss()],
+  resolve: {
+    alias: [
+      // The Dithercn docs examples target Next.js; in the preview host `next/link` is a plain anchor.
+      { find: /^next\/link$/, replacement: fileURLToPath(new URL("./src/preview/shims/next-link.tsx", import.meta.url)) },
+      { find: /^@\//, replacement: fileURLToPath(new URL("./src", import.meta.url)) + "/" },
+    ],
+  },
+  build: {
+    target: "es2022",
+    chunkSizeWarningLimit: 900,
+    rollupOptions: { input: { index: resolve(__dirname, "index.html"), preview: resolve(__dirname, "preview.html") } },
+  },
+  server: { host: "0.0.0.0" },
+});

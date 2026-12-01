@@ -1,0 +1,2135 @@
+[
+ {
+  "id": "classic-smooth-scroll",
+  "previewId": "classic-smooth-scroll",
+  "title": "Smooth scroll",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-parallax-layers",
+  "previewId": "classic-parallax-layers",
+  "title": "Parallax layers",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-horizontal-scroll",
+  "previewId": "classic-horizontal-scroll",
+  "title": "Horizontal scroll",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-scroll-scrub",
+  "previewId": "classic-scroll-scrub",
+  "title": "Scroll scrub",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-svg-path-drawing",
+  "previewId": "classic-svg-path-drawing",
+  "title": "SVG path drawing",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-velocity-marquee",
+  "previewId": "classic-velocity-marquee",
+  "title": "Velocity marquee",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pinned-sections",
+  "previewId": "classic-pinned-sections",
+  "title": "Pinned sections",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-stacking-cards",
+  "previewId": "classic-stacking-cards",
+  "title": "Stacking cards",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-highlighter-sweep",
+  "previewId": "classic-highlighter-sweep",
+  "title": "Highlighter sweep",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-spinning-scroll-badge",
+  "previewId": "classic-spinning-scroll-badge",
+  "title": "Spinning scroll badge",
+  "group": "scroll",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-split-text-reveal",
+  "previewId": "classic-split-text-reveal",
+  "title": "Split text reveal",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-scroll-text-fill",
+  "previewId": "classic-scroll-text-fill",
+  "title": "Scroll text fill",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-text-scramble",
+  "previewId": "classic-text-scramble",
+  "title": "Text scramble",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-kinetic-typography",
+  "previewId": "classic-kinetic-typography",
+  "title": "Kinetic typography",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-rolling-text-hover",
+  "previewId": "classic-rolling-text-hover",
+  "title": "Rolling text hover",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-shine-text",
+  "previewId": "classic-shine-text",
+  "title": "Shine text",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-variable-font-hover",
+  "previewId": "classic-variable-font-hover",
+  "title": "Variable font hover",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-curved-text-ticker",
+  "previewId": "classic-curved-text-ticker",
+  "title": "Curved text ticker",
+  "group": "type",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-custom-cursor-and-morph",
+  "previewId": "classic-custom-cursor-and-morph",
+  "title": "Custom cursor and morph",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-magnetic-button",
+  "previewId": "classic-magnetic-button",
+  "title": "Magnetic button",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-spotlight-reveal",
+  "previewId": "classic-spotlight-reveal",
+  "title": "Spotlight reveal",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-image-trail",
+  "previewId": "classic-image-trail",
+  "title": "Image trail",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-fluid-blob-cursor",
+  "previewId": "classic-fluid-blob-cursor",
+  "title": "Fluid blob cursor",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-ribbon-trail",
+  "previewId": "classic-ribbon-trail",
+  "title": "Ribbon trail",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-image-reveal",
+  "previewId": "classic-image-reveal",
+  "title": "Image reveal",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-ken-burns",
+  "previewId": "classic-ken-burns",
+  "title": "Ken Burns",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-image-parallax",
+  "previewId": "classic-image-parallax",
+  "title": "Image parallax",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-infinite-image-marquee",
+  "previewId": "classic-infinite-image-marquee",
+  "title": "Infinite image marquee",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-image-sequence-scrub",
+  "previewId": "classic-image-sequence-scrub",
+  "title": "Image sequence scrub",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-displacement-hover",
+  "previewId": "classic-displacement-hover",
+  "title": "Displacement hover",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-blinds-reveal",
+  "previewId": "classic-blinds-reveal",
+  "title": "Blinds reveal",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-mask-shape-morph",
+  "previewId": "classic-mask-shape-morph",
+  "title": "Mask shape morph",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-zoom-out-gallery",
+  "previewId": "classic-zoom-out-gallery",
+  "title": "Zoom-out gallery",
+  "group": "gallery",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-push-in-zoom",
+  "previewId": "classic-push-in-zoom",
+  "title": "Push-in zoom",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-rack-focus",
+  "previewId": "classic-rack-focus",
+  "title": "Rack focus",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-fly-through",
+  "previewId": "classic-fly-through",
+  "title": "Fly-through",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-orbit-camera",
+  "previewId": "classic-orbit-camera",
+  "title": "Orbit camera",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-camera-pan",
+  "previewId": "classic-camera-pan",
+  "title": "Camera pan",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-handheld-shake",
+  "previewId": "classic-handheld-shake",
+  "title": "Handheld shake",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-particle-field",
+  "previewId": "classic-particle-field",
+  "title": "Particle field",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-shader-gradient",
+  "previewId": "classic-shader-gradient",
+  "title": "Shader gradient",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-3d-card-tilt",
+  "previewId": "classic-3d-card-tilt",
+  "title": "3D card tilt",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-3d-flip-card",
+  "previewId": "classic-3d-flip-card",
+  "title": "3D flip card",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-holographic-foil",
+  "previewId": "classic-holographic-foil",
+  "title": "Holographic foil",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-interactive-3d-scene",
+  "previewId": "classic-interactive-3d-scene",
+  "title": "Interactive 3D scene",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-physics-and-fluid",
+  "previewId": "classic-physics-and-fluid",
+  "title": "Physics and fluid",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-3d-ring-carousel",
+  "previewId": "classic-3d-ring-carousel",
+  "title": "3D ring carousel",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-exploded-isometric-layers",
+  "previewId": "classic-exploded-isometric-layers",
+  "title": "Exploded isometric layers",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-gyroscope-rings",
+  "previewId": "classic-gyroscope-rings",
+  "title": "Gyroscope rings",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-dotted-globe",
+  "previewId": "classic-dotted-globe",
+  "title": "Dotted globe",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-extruded-3d-type",
+  "previewId": "classic-extruded-3d-type",
+  "title": "Extruded 3D type",
+  "group": "3d",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-gooey-liquid-blobs",
+  "previewId": "classic-gooey-liquid-blobs",
+  "title": "Gooey liquid blobs",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-mesh-gradient-drift",
+  "previewId": "classic-mesh-gradient-drift",
+  "title": "Mesh gradient drift",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-liquid-marble",
+  "previewId": "classic-liquid-marble",
+  "title": "Liquid marble",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-starfield-warp",
+  "previewId": "classic-starfield-warp",
+  "title": "Starfield warp",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-dot-grid-wave",
+  "previewId": "classic-dot-grid-wave",
+  "title": "Dot-grid wave",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-contour-lines",
+  "previewId": "classic-contour-lines",
+  "title": "Contour lines",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pointer-glow-grid",
+  "previewId": "classic-pointer-glow-grid",
+  "title": "Pointer glow grid",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-torn-paper-strip",
+  "previewId": "classic-torn-paper-strip",
+  "title": "Torn paper strip",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-papercut-diorama",
+  "previewId": "classic-papercut-diorama",
+  "title": "Papercut diorama",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pop-open-card",
+  "previewId": "classic-pop-open-card",
+  "title": "Pop-open card",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-page-peel",
+  "previewId": "classic-page-peel",
+  "title": "Page peel",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-polaroid-fan",
+  "previewId": "classic-polaroid-fan",
+  "title": "Polaroid fan",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-cut-paper-lettering",
+  "previewId": "classic-cut-paper-lettering",
+  "title": "Cut-paper lettering",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-cutout-collage",
+  "previewId": "classic-cutout-collage",
+  "title": "Cutout collage",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-papercut-layers",
+  "previewId": "classic-papercut-layers",
+  "title": "Papercut layers",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-image-filled-text",
+  "previewId": "classic-image-filled-text",
+  "title": "Image-filled text",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-svg-text-cutout",
+  "previewId": "classic-svg-text-cutout",
+  "title": "SVG text cutout",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-blend-mode-text",
+  "previewId": "classic-blend-mode-text",
+  "title": "Blend-mode text",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-glassmorphism",
+  "previewId": "classic-glassmorphism",
+  "title": "Glassmorphism",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-neo-brutalism",
+  "previewId": "classic-neo-brutalism",
+  "title": "Neo-brutalism",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-film-grain",
+  "previewId": "classic-film-grain",
+  "title": "Film grain",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-animated-halftone",
+  "previewId": "classic-animated-halftone",
+  "title": "Animated halftone",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-die-cut-sticker",
+  "previewId": "classic-die-cut-sticker",
+  "title": "Die-cut sticker",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-crumpled-paper-light",
+  "previewId": "classic-crumpled-paper-light",
+  "title": "Crumpled paper light",
+  "group": "webgl",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pixel-pet",
+  "previewId": "classic-pixel-pet",
+  "title": "Pixel pet",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-googly-buddies",
+  "previewId": "classic-googly-buddies",
+  "title": "Googly buddies",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-bubble-burst-button",
+  "previewId": "classic-bubble-burst-button",
+  "title": "Bubble burst button",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-rising-bubbles",
+  "previewId": "classic-rising-bubbles",
+  "title": "Rising bubbles",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-jelly-button",
+  "previewId": "classic-jelly-button",
+  "title": "Jelly button",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-confetti-burst",
+  "previewId": "classic-confetti-burst",
+  "title": "Confetti burst",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pixel-dissolve",
+  "previewId": "classic-pixel-dissolve",
+  "title": "Pixel dissolve",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-pixel-type-resolve",
+  "previewId": "classic-pixel-type-resolve",
+  "title": "Pixel type resolve",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-caterpillar-scroll-indicator",
+  "previewId": "classic-caterpillar-scroll-indicator",
+  "title": "Caterpillar scroll indicator",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-hold-to-confirm",
+  "previewId": "classic-hold-to-confirm",
+  "title": "Hold to confirm",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-letters-flee-the-cursor",
+  "previewId": "classic-letters-flee-the-cursor",
+  "title": "Letters flee the cursor",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-swarm-that-chases",
+  "previewId": "classic-swarm-that-chases",
+  "title": "Swarm that chases",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "canvas"
+ },
+ {
+  "id": "classic-modal-pop-up",
+  "previewId": "classic-modal-pop-up",
+  "title": "Modal pop-up",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-toast-notification",
+  "previewId": "classic-toast-notification",
+  "title": "Toast notification",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-bottom-sheet",
+  "previewId": "classic-bottom-sheet",
+  "title": "Bottom sheet",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-tooltip",
+  "previewId": "classic-tooltip",
+  "title": "Tooltip",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-accordion",
+  "previewId": "classic-accordion",
+  "title": "Accordion",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-sliding-tabs",
+  "previewId": "classic-sliding-tabs",
+  "title": "Sliding tabs",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-toggle-switch",
+  "previewId": "classic-toggle-switch",
+  "title": "Toggle switch",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-before-and-after-slider",
+  "previewId": "classic-before-and-after-slider",
+  "title": "Before and after slider",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-dynamic-island-pill",
+  "previewId": "classic-dynamic-island-pill",
+  "title": "Dynamic island pill",
+  "group": "ui",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-preloader",
+  "previewId": "classic-preloader",
+  "title": "Preloader",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-page-transition",
+  "previewId": "classic-page-transition",
+  "title": "Page transition",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-fullscreen-menu",
+  "previewId": "classic-fullscreen-menu",
+  "title": "Fullscreen menu",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-shared-element-transition",
+  "previewId": "classic-shared-element-transition",
+  "title": "Shared element transition",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-bento-grid",
+  "previewId": "classic-bento-grid",
+  "title": "Bento grid",
+  "group": "sections",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-oversized-typography",
+  "previewId": "classic-oversized-typography",
+  "title": "Oversized typography",
+  "group": "sections",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "scroll"
+ },
+ {
+  "id": "classic-project-hover-preview",
+  "previewId": "classic-project-hover-preview",
+  "title": "Project hover preview",
+  "group": "sections",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-asymmetric-layout",
+  "previewId": "classic-asymmetric-layout",
+  "title": "Asymmetric layout",
+  "group": "sections",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-split-screen",
+  "previewId": "classic-split-screen",
+  "title": "Split screen",
+  "group": "sections",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-button-fill-hover",
+  "previewId": "classic-button-fill-hover",
+  "title": "Button fill hover",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-spring-physics",
+  "previewId": "classic-spring-physics",
+  "title": "Spring physics",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-stagger-list-reveal",
+  "previewId": "classic-stagger-list-reveal",
+  "title": "Stagger list reveal",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-counters",
+  "previewId": "classic-counters",
+  "title": "Counters",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-ripple-click",
+  "previewId": "classic-ripple-click",
+  "title": "Ripple click",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-gsap-timeline",
+  "previewId": "classic-gsap-timeline",
+  "title": "GSAP timeline",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-stagger-from-center",
+  "previewId": "classic-stagger-from-center",
+  "title": "Stagger from center",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-flip-layout-transition",
+  "previewId": "classic-flip-layout-transition",
+  "title": "FLIP layout transition",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-astro-view-transitions",
+  "previewId": "classic-astro-view-transitions",
+  "title": "Astro view transitions",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-astro-islands",
+  "previewId": "classic-astro-islands",
+  "title": "Astro islands",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-framer-motion-layout",
+  "previewId": "classic-framer-motion-layout",
+  "title": "Framer Motion layout",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "classic-lottie-and-rive",
+  "previewId": "classic-lottie-and-rive",
+  "title": "Lottie and Rive",
+  "group": "motion",
+  "source": "playbook",
+  "origin": "legacy",
+  "render": "dom"
+ },
+ {
+  "id": "infinity-ribbon",
+  "previewId": "infinity-ribbon",
+  "title": "Infinity Loop Ribbon Carousel",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "kinetic-type",
+  "previewId": "kinetic-type",
+  "title": "Kinetic, Oversized & Stretched Type",
+  "group": "type",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "orbit-gallery",
+  "previewId": "orbit-gallery",
+  "title": "3D Orbit & Cylindrical Gallery",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "character-sphere",
+  "previewId": "character-sphere",
+  "title": "Interactive Character Sphere",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "image-displacement",
+  "previewId": "image-displacement",
+  "title": "WebGL Image Displacement & Radial Blur",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "scroll-text-distortion",
+  "previewId": "scroll-text-distortion",
+  "title": "Scroll Text Distortion",
+  "group": "scroll",
+  "source": "video",
+  "origin": "effect",
+  "render": "scroll"
+ },
+ {
+  "id": "water-caustics",
+  "previewId": "water-caustics",
+  "title": "Water Caustics, Ripples & Refraction",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "exploded-head",
+  "previewId": "exploded-head",
+  "title": "Interactive Exploded Head Reveal",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "perspective-grid-gallery",
+  "previewId": "perspective-grid-gallery",
+  "title": "3D Perspective Grid & Depth Wall",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "scroll-notebook",
+  "previewId": "scroll-notebook",
+  "title": "Scroll-Driven 3D Notebook",
+  "group": "scroll",
+  "source": "video",
+  "origin": "effect",
+  "render": "scroll"
+ },
+ {
+  "id": "diorama-navigation",
+  "previewId": "diorama-navigation",
+  "title": "Paper-Cut Diorama Navigation",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "product-tumble",
+  "previewId": "product-tumble",
+  "title": "Floating Product Tumble (Duotone)",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "lowpoly-world",
+  "previewId": "lowpoly-world",
+  "title": "Low-Poly World & Isometric City",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "route-follow",
+  "previewId": "route-follow",
+  "title": "Vehicle Route with Follow & Fly-through Camera",
+  "group": "3d",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "curved-carousel",
+  "previewId": "curved-carousel",
+  "title": "Curved Image Carousel",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "stacked-carousel",
+  "previewId": "stacked-carousel",
+  "title": "Stacked Project Carousel",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "bookshelf-carousel",
+  "previewId": "bookshelf-carousel",
+  "title": "3D Bookshelf Carousel",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "polaroid-gallery",
+  "previewId": "polaroid-gallery",
+  "title": "Interactive Polaroid Gallery",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "sticker-collage",
+  "previewId": "sticker-collage",
+  "title": "Cutout Collage & Sticker Canvas",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "expanding-grid",
+  "previewId": "expanding-grid",
+  "title": "Expanding Editorial Grid",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "floating-cards",
+  "previewId": "floating-cards",
+  "title": "Floating Image Cards",
+  "group": "gallery",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "scroll-text-fill",
+  "previewId": "scroll-text-fill",
+  "title": "Scroll Text Fill & Progressive Highlight",
+  "group": "scroll",
+  "source": "video",
+  "origin": "effect",
+  "render": "scroll"
+ },
+ {
+  "id": "stacked-type",
+  "previewId": "stacked-type",
+  "title": "Stacked & Layered Typography Reveal",
+  "group": "type",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "tunnel-zoom",
+  "previewId": "tunnel-zoom",
+  "title": "Radial Tunnel, Eye Portal & Infinite Zoom",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "tile-reveal",
+  "previewId": "tile-reveal",
+  "title": "Grid Tile Reveal & Block Mask Transition",
+  "group": "motion",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "pixel-mosaic",
+  "previewId": "pixel-mosaic",
+  "title": "Pixel Mosaic Animation",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "point-cloud-portrait",
+  "previewId": "point-cloud-portrait",
+  "title": "Point Cloud Portrait: Dispersion & Reconstruction",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "floating-leaves",
+  "previewId": "floating-leaves",
+  "title": "Floating Leaves on Water",
+  "group": "webgl",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "shared-element",
+  "previewId": "shared-element",
+  "title": "Shared-Element Transition: Card to Fullscreen",
+  "group": "motion",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "mask-reveal",
+  "previewId": "mask-reveal",
+  "title": "Image Mask Reveal & Layered Transition",
+  "group": "motion",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "color-theme",
+  "previewId": "color-theme",
+  "title": "Dynamic Colour-Theme Transition",
+  "group": "motion",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "card-flip",
+  "previewId": "card-flip",
+  "title": "3D Card Flip, Perspective Tilt & Staggered Entrance",
+  "group": "ui",
+  "source": "video",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "sunburst-logo",
+  "previewId": "sunburst-logo",
+  "title": "Animated Sunburst & Logo Scale Reveal",
+  "group": "motion",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "page-curl",
+  "previewId": "page-curl",
+  "title": "3D Page Curl & Realistic Page Flip",
+  "group": "ui",
+  "source": "video",
+  "origin": "effect",
+  "render": "webgl"
+ },
+ {
+  "id": "crt-showcase",
+  "previewId": "crt-showcase",
+  "title": "Retro CRT Computer Showcase & Screen-in-Screen Push",
+  "group": "ui",
+  "source": "video",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "scroll-story",
+  "previewId": "scroll-story",
+  "title": "Scroll-Driven Storytelling Chapters",
+  "group": "scroll",
+  "source": "video",
+  "origin": "effect",
+  "render": "scroll"
+ },
+ {
+  "id": "hero-portfolio",
+  "previewId": "hero-portfolio",
+  "title": "Portfolio Hero: Collage & Folio",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "hero-vinyl",
+  "previewId": "hero-vinyl",
+  "title": "Vinyl Record Hero",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "hero-prompt",
+  "previewId": "hero-prompt",
+  "title": "Prompt Hero: Parlor, Horizon & Murmur",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "pricing-section",
+  "previewId": "pricing-section",
+  "title": "Pricing Section: Studio, Choice, Licence & Tiers",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "story-focus",
+  "previewId": "story-focus",
+  "title": "Scroll Story: Signal & Transmission",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "story-develop",
+  "previewId": "story-develop",
+  "title": "Scroll Story: Condensation, Cyanotype & Pigment",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "story-botanical",
+  "previewId": "story-botanical",
+  "title": "Scroll Story: Florilegium, Rootsong, Phototropism & Herbarium",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "story-joiner",
+  "previewId": "story-joiner",
+  "title": "Scroll Story: One Tree, Many Looks (Joiner)",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "canvas"
+ },
+ {
+  "id": "hero-split",
+  "previewId": "hero-split",
+  "title": "Split Hero: Home, Product & Blog",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "features-section",
+  "previewId": "features-section",
+  "title": "Features Section: Grid, Bento, Zigzag, Values, Tabs & Showcase",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "integrations-section",
+  "previewId": "integrations-section",
+  "title": "Integrations Section: Searchable Grid & Orbit",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "use-cases-section",
+  "previewId": "use-cases-section",
+  "title": "Use Cases Section: Persona Tabs & Case Studies",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "how-it-works-section",
+  "previewId": "how-it-works-section",
+  "title": "How It Works Section: Progress Rail",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "team-section",
+  "previewId": "team-section",
+  "title": "Team Section: Portrait Grid with Filters",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "blog-section",
+  "previewId": "blog-section",
+  "title": "Blog Section: Featured, Filters, Search & Load More",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "contact-section",
+  "previewId": "contact-section",
+  "title": "Contact Section: Validated Form & Office Cards",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "footer-section",
+  "previewId": "footer-section",
+  "title": "Footer Section: Newsletter, Link Columns & Wordmark",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "cta-section",
+  "previewId": "cta-section",
+  "title": "CTA Section: Band, Split & Spotlight",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "nav-section",
+  "previewId": "nav-section",
+  "title": "Navigation Section: Sticky Bar, Menus & Drawer",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "faq-section",
+  "previewId": "faq-section",
+  "title": "FAQ Section: Accordion, Search & Categories",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "about-stats",
+  "previewId": "about-stats",
+  "title": "About Section: Count-up Stats & Timeline",
+  "group": "sections",
+  "source": "oversight",
+  "origin": "effect",
+  "render": "dom"
+ },
+ {
+  "id": "dc-aurora",
+  "previewId": "aurora",
+  "title": "Aurora",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-beams",
+  "previewId": "beams",
+  "title": "Beams",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-black-hole",
+  "previewId": "black-hole",
+  "title": "Black Hole",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-contours",
+  "previewId": "contours",
+  "title": "Contours",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-fade",
+  "previewId": "dither-fade",
+  "title": "Dither fade",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-globe",
+  "previewId": "dither-globe",
+  "title": "Dither globe",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-glow",
+  "previewId": "dither-glow",
+  "title": "Dither glow",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-gradient",
+  "previewId": "dither-gradient",
+  "title": "Dither gradient",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-orb",
+  "previewId": "dither-orb",
+  "title": "Dither orb",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dot-map",
+  "previewId": "dot-map",
+  "title": "Dot map",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-eclipse",
+  "previewId": "eclipse",
+  "title": "Eclipse",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-fire",
+  "previewId": "fire",
+  "title": "Fire",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-flow-field",
+  "previewId": "flow-field",
+  "title": "Flow field",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-galaxy",
+  "previewId": "galaxy",
+  "title": "Galaxy",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-halftone",
+  "previewId": "halftone",
+  "title": "Halftone",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-horizon",
+  "previewId": "horizon",
+  "title": "Horizon",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-mesh-gradient",
+  "previewId": "mesh-gradient",
+  "title": "Mesh gradient",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-metaballs",
+  "previewId": "metaballs",
+  "title": "Metaballs",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-moire",
+  "previewId": "moire",
+  "title": "Moiré",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-noise-field",
+  "previewId": "noise-field",
+  "title": "Noise field",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-plasma",
+  "previewId": "plasma",
+  "title": "Plasma",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-rain",
+  "previewId": "rain",
+  "title": "Rain",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-retro-grid",
+  "previewId": "retro-grid",
+  "title": "Retro grid",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-ridgelines",
+  "previewId": "ridgelines",
+  "title": "Ridgelines",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-ripples",
+  "previewId": "ripples",
+  "title": "Ripples",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-silk",
+  "previewId": "silk",
+  "title": "Silk",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-smoke",
+  "previewId": "smoke",
+  "title": "Smoke",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-starfield",
+  "previewId": "starfield",
+  "title": "Starfield",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-tunnel",
+  "previewId": "tunnel",
+  "title": "Tunnel",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-voronoi",
+  "previewId": "voronoi",
+  "title": "Voronoi Cells",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-waves",
+  "previewId": "waves",
+  "title": "Waves",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-area-chart",
+  "previewId": "area-chart",
+  "title": "Area chart",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-bar-chart",
+  "previewId": "bar-chart",
+  "title": "Bar chart",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-donut-chart",
+  "previewId": "donut-chart",
+  "title": "Donut chart",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-gauge",
+  "previewId": "gauge",
+  "title": "Gauge",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-heatmap",
+  "previewId": "heatmap",
+  "title": "Heatmap",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-line-chart",
+  "previewId": "line-chart",
+  "title": "Line chart",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-progress-bar",
+  "previewId": "progress-bar",
+  "title": "Progress bar",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-radar-chart",
+  "previewId": "radar-chart",
+  "title": "Radar chart",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-sparkline",
+  "previewId": "sparkline",
+  "title": "Sparkline",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-stat-card",
+  "previewId": "stat-card",
+  "title": "Stat card",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-uptime-bar",
+  "previewId": "uptime-bar",
+  "title": "Uptime bar",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-image",
+  "previewId": "dither-image",
+  "title": "Dither image",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dithered-logo",
+  "previewId": "dithered-logo",
+  "title": "Dithered logo",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-image-compare",
+  "previewId": "image-compare",
+  "title": "Image compare",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-logo-marquee",
+  "previewId": "logo-marquee",
+  "title": "Logo marquee",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-scroll-reveal-image",
+  "previewId": "scroll-reveal-image",
+  "title": "Scroll reveal image",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-avatar",
+  "previewId": "avatar",
+  "title": "Avatar",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-button",
+  "previewId": "dither-button",
+  "title": "Dither button",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-card",
+  "previewId": "dither-card",
+  "title": "Dither card",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-slider",
+  "previewId": "dither-slider",
+  "title": "Dither slider",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-switch",
+  "previewId": "dither-switch",
+  "title": "Dither switch",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-tabs",
+  "previewId": "dither-tabs",
+  "title": "Dither tabs",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-divider",
+  "previewId": "divider",
+  "title": "Divider",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dropzone",
+  "previewId": "dropzone",
+  "title": "Dropzone",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-empty-state",
+  "previewId": "empty-state",
+  "title": "Empty state",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-loader",
+  "previewId": "loader",
+  "title": "Loader",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-not-found",
+  "previewId": "not-found",
+  "title": "Not found",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-skeleton",
+  "previewId": "skeleton",
+  "title": "Skeleton",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dissolve-text",
+  "previewId": "dissolve-text",
+  "title": "Dissolve text",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-number",
+  "previewId": "dither-number",
+  "title": "Dither number",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-dither-text",
+  "previewId": "dither-text",
+  "title": "Dither text",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ },
+ {
+  "id": "dc-scramble-text",
+  "previewId": "scramble-text",
+  "title": "Scramble text",
+  "group": "dither",
+  "source": "dithercn",
+  "origin": "dither",
+  "render": "react"
+ }
+]

@@ -1,0 +1,1644 @@
+{
+  "collectedAt": "2026-11-17",
+  "count": 116,
+  "repositories": [
+    {
+      "name": "3D-CARDS",
+      "url": "https://github.com/Animmaster/3D-CARDS",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/3D-CARDS/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/3D-CARDS/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/3D-CARDS/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/3D-CARDS/main/package.json"
+      ]
+    },
+    {
+      "name": "3D-Cars",
+      "url": "https://github.com/Animmaster/3D-Cars",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/3D-Cars/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/3D-Cars/main/package.json"
+      ]
+    },
+    {
+      "name": "3D-hover-Effects",
+      "url": "https://github.com/Animmaster/3D-hover-Effects",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/3D-hover-Effects/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/3D-hover-Effects/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/3D-hover-Effects/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/3D-hover-Effects/main/package.json"
+      ]
+    },
+    {
+      "name": "3d-scroll-effect",
+      "url": "https://github.com/Animmaster/3d-scroll-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/3d-scroll-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/3d-scroll-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/3d-scroll-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "3D-sticky-cards",
+      "url": "https://github.com/Animmaster/3D-sticky-cards",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/3D-sticky-cards/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/3D-sticky-cards/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/3D-sticky-cards/main/script.js"
+      ]
+    },
+    {
+      "name": "accordions-frames",
+      "url": "https://github.com/Animmaster/accordions-frames",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/accordions-frames/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/accordions-frames/main/package.json"
+      ]
+    },
+    {
+      "name": "AidEasy",
+      "url": "https://github.com/Animmaster/AidEasy",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/AidEasy/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/AidEasy/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "AnimeV",
+      "url": "https://github.com/Animmaster/AnimeV",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/AnimeV/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/AnimeV/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "ARK",
+      "url": "https://github.com/Animmaster/ARK",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/ARK/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/ARK/main/index.html"
+      ]
+    },
+    {
+      "name": "Awwwards-nav-rebuild",
+      "url": "https://github.com/Animmaster/Awwwards-nav-rebuild",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Awwwards-nav-rebuild/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Awwwards-nav-rebuild/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Awwwards-nav-rebuild/main/script.js"
+      ]
+    },
+    {
+      "name": "aww_Hafex",
+      "url": "https://github.com/Animmaster/aww_Hafex",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/aww_Hafex/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/aww_Hafex/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "Blur-Slider",
+      "url": "https://github.com/Animmaster/Blur-Slider",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Blur-Slider/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Blur-Slider/main/script.js"
+      ]
+    },
+    {
+      "name": "bounce-hover",
+      "url": "https://github.com/Animmaster/bounce-hover",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/bounce-hover/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/bounce-hover/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/bounce-hover/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/bounce-hover/main/package.json"
+      ]
+    },
+    {
+      "name": "Circular-Effect",
+      "url": "https://github.com/Animmaster/Circular-Effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Circular-Effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Circular-Effect/main/index.html"
+      ]
+    },
+    {
+      "name": "Circular-Gallery",
+      "url": "https://github.com/Animmaster/Circular-Gallery",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Circular-Gallery/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Circular-Gallery/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Circular-Gallery/main/script.js"
+      ]
+    },
+    {
+      "name": "circular-widget",
+      "url": "https://github.com/Animmaster/circular-widget",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/circular-widget/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/circular-widget/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/circular-widget/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/circular-widget/main/package.json"
+      ]
+    },
+    {
+      "name": "Cornelia",
+      "url": "https://github.com/Animmaster/Cornelia",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Cornelia/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Cornelia/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Cornelia/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Creative-Clutter",
+      "url": "https://github.com/Animmaster/Creative-Clutter",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Creative-Clutter/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Creative-Clutter/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Creative-Clutter/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Creative-Clutter/main/package.json"
+      ]
+    },
+    {
+      "name": "CRISMATH_GIFT",
+      "url": "https://github.com/Animmaster/CRISMATH_GIFT",
+      "description": "Special gift for my friend =)",
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/CRISMATH_GIFT/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/CRISMATH_GIFT/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "cube-efffect",
+      "url": "https://github.com/Animmaster/cube-efffect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/cube-efffect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/cube-efffect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/cube-efffect/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/cube-efffect/main/package.json"
+      ]
+    },
+    {
+      "name": "curve-gallary",
+      "url": "https://github.com/Animmaster/curve-gallary",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/curve-gallary/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/curve-gallary/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/curve-gallary/main/src/main.js",
+        "https://raw.githubusercontent.com/Animmaster/curve-gallary/main/package.json"
+      ]
+    },
+    {
+      "name": "CustomWheels",
+      "url": "https://github.com/Animmaster/CustomWheels",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/CustomWheels/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/CustomWheels/main/package.json"
+      ]
+    },
+    {
+      "name": "cyber-menu",
+      "url": "https://github.com/Animmaster/cyber-menu",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/cyber-menu/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/cyber-menu/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/cyber-menu/main/script.js"
+      ]
+    },
+    {
+      "name": "DecathlonYestalgia-Menu",
+      "url": "https://github.com/Animmaster/DecathlonYestalgia-Menu",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/DecathlonYestalgia-Menu/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/DecathlonYestalgia-Menu/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/DecathlonYestalgia-Menu/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/DecathlonYestalgia-Menu/main/package.json"
+      ]
+    },
+    {
+      "name": "deformation-effect",
+      "url": "https://github.com/Animmaster/deformation-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/deformation-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/deformation-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/deformation-effect/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/deformation-effect/main/package.json"
+      ]
+    },
+    {
+      "name": "Dexter-Morgan-Portfolio",
+      "url": "https://github.com/Animmaster/Dexter-Morgan-Portfolio",
+      "description": null,
+      "license": "MIT",
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Dexter-Morgan-Portfolio/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Dexter-Morgan-Portfolio/main/package.json"
+      ]
+    },
+    {
+      "name": "Discovermarket-Sticky-Cards-",
+      "url": "https://github.com/Animmaster/Discovermarket-Sticky-Cards-",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Discovermarket-Sticky-Cards-/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Discovermarket-Sticky-Cards-/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Discovermarket-Sticky-Cards-/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Discovermarket-Sticky-Cards-/main/package.json"
+      ]
+    },
+    {
+      "name": "Dive-in-effect",
+      "url": "https://github.com/Animmaster/Dive-in-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Dive-in-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Dive-in-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Dive-in-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "docs",
+      "url": "https://github.com/Animmaster/docs",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/docs/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/docs/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/docs/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Draggable-menu",
+      "url": "https://github.com/Animmaster/Draggable-menu",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Draggable-menu/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Draggable-menu/main/index.html"
+      ]
+    },
+    {
+      "name": "Dragon-Scroll-Effect",
+      "url": "https://github.com/Animmaster/Dragon-Scroll-Effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Dragon-Scroll-Effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Dragon-Scroll-Effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Dragon-Scroll-Effect/main/script.js"
+      ]
+    },
+    {
+      "name": "Dynamic-font-weight",
+      "url": "https://github.com/Animmaster/Dynamic-font-weight",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Dynamic-font-weight/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Dynamic-font-weight/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Dynamic-font-weight/main/script.js"
+      ]
+    },
+    {
+      "name": "Flatter",
+      "url": "https://github.com/Animmaster/Flatter",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Flatter/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Flatter/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "FlexUI",
+      "url": "https://github.com/Animmaster/FlexUI",
+      "description": "Beginner-friendly responsive landing page with easy show animations (HTML, SCSS, JavaScript)",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/FlexUI/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/FlexUI/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/FlexUI/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "flip-effect",
+      "url": "https://github.com/Animmaster/flip-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/flip-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/flip-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "floating-videos",
+      "url": "https://github.com/Animmaster/floating-videos",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/floating-videos/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/floating-videos/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/floating-videos/main/script.js"
+      ]
+    },
+    {
+      "name": "Fullscreen-slider",
+      "url": "https://github.com/Animmaster/Fullscreen-slider",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Fullscreen-slider/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Fullscreen-slider/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Fullscreen-slider/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Fullscreen-slider/main/package.json"
+      ]
+    },
+    {
+      "name": "Furniking",
+      "url": "https://github.com/Animmaster/Furniking",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Furniking/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Furniking/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Furniking/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "FURROW-rebuild",
+      "url": "https://github.com/Animmaster/FURROW-rebuild",
+      "description": "The design is copied from the Awwwards winning website built by Furrow Studio.",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/FURROW-rebuild/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/FURROW-rebuild/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/FURROW-rebuild/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "Gabriel-Contassot-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Gabriel-Contassot-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Gabriel-Contassot-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Gabriel-Contassot-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Gabriel-Contassot-Scroll-Animation/main/script.js"
+      ]
+    },
+    {
+      "name": "GAMELAND",
+      "url": "https://github.com/Animmaster/GAMELAND",
+      "description": "GAME LANDING PAGE WITH 3D ANIMATIONS",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/GAMELAND/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/GAMELAND/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/GAMELAND/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "GRADIENT",
+      "url": "https://github.com/Animmaster/GRADIENT",
+      "description": "Stylish portfolio site with smooth animations, dynamic gradient effects  \u2014 perfect for creatives.\"",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/GRADIENT/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/GRADIENT/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/GRADIENT/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "gray_nudes",
+      "url": "https://github.com/Animmaster/gray_nudes",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/gray_nudes/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/gray_nudes/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "Grid-Motion",
+      "url": "https://github.com/Animmaster/Grid-Motion",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Grid-Motion/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Grid-Motion/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Grid-Motion/main/script.js"
+      ]
+    },
+    {
+      "name": "gsap-flip-effect",
+      "url": "https://github.com/Animmaster/gsap-flip-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/gsap-flip-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/gsap-flip-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/gsap-flip-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "gsap-hover-effect",
+      "url": "https://github.com/Animmaster/gsap-hover-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/gsap-hover-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/gsap-hover-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/gsap-hover-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "Headphones",
+      "url": "https://github.com/Animmaster/Headphones",
+      "description": "Frontend project for beginners \u2014 HTML, SCSS (BEM), and JavaScript",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Headphones/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Headphones/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Headphones/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "hero-animation",
+      "url": "https://github.com/Animmaster/hero-animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/hero-animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/hero-animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/hero-animation/main/script.js"
+      ]
+    },
+    {
+      "name": "hidden-marquee",
+      "url": "https://github.com/Animmaster/hidden-marquee",
+      "description": "Demo",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/hidden-marquee/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/hidden-marquee/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/hidden-marquee/main/script.js"
+      ]
+    },
+    {
+      "name": "Image-Flock",
+      "url": "https://github.com/Animmaster/Image-Flock",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Image-Flock/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Image-Flock/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Image-Flock/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Image-Flock/main/package.json"
+      ]
+    },
+    {
+      "name": "infinity-scroll-animation",
+      "url": "https://github.com/Animmaster/infinity-scroll-animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/infinity-scroll-animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/infinity-scroll-animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/infinity-scroll-animation/main/script.js"
+      ]
+    },
+    {
+      "name": "Insane-PRELOADER",
+      "url": "https://github.com/Animmaster/Insane-PRELOADER",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Insane-PRELOADER/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Insane-PRELOADER/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Insane-PRELOADER/main/script.js"
+      ]
+    },
+    {
+      "name": "Interactive-ASCII",
+      "url": "https://github.com/Animmaster/Interactive-ASCII",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Interactive-ASCII/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Interactive-ASCII/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Interactive-ASCII/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Interactive-ASCII/main/package.json"
+      ]
+    },
+    {
+      "name": "Inversa-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Inversa-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Inversa-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Inversa-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Inversa-Scroll-Animation/main/script.js"
+      ]
+    },
+    {
+      "name": "Ironhill-section-rebuild",
+      "url": "https://github.com/Animmaster/Ironhill-section-rebuild",
+      "description": "Original website - https://ironhill.au/",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Ironhill-section-rebuild/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Ironhill-section-rebuild/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Ironhill-section-rebuild/main/script.js"
+      ]
+    },
+    {
+      "name": "ITcompany",
+      "url": "https://github.com/Animmaster/ITcompany",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/ITcompany/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/ITcompany/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/ITcompany/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Landing-Page-Reveal-Animation-",
+      "url": "https://github.com/Animmaster/Landing-Page-Reveal-Animation-",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Landing-Page-Reveal-Animation-/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Landing-Page-Reveal-Animation-/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Landing-Page-Reveal-Animation-/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Landing-Page-Reveal-Animation-/main/package.json"
+      ]
+    },
+    {
+      "name": "LandingPage-Reveal",
+      "url": "https://github.com/Animmaster/LandingPage-Reveal",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/LandingPage-Reveal/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/LandingPage-Reveal/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/LandingPage-Reveal/main/script.js"
+      ]
+    },
+    {
+      "name": "LandoNorris-Effect",
+      "url": "https://github.com/Animmaster/LandoNorris-Effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/LandoNorris-Effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/LandoNorris-Effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/LandoNorris-Effect/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/LandoNorris-Effect/main/package.json"
+      ]
+    },
+    {
+      "name": "Larevoltosa-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Larevoltosa-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Larevoltosa-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Larevoltosa-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Larevoltosa-Scroll-Animation/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Larevoltosa-Scroll-Animation/main/package.json"
+      ]
+    },
+    {
+      "name": "LeoParpeix-Scroll-Animation-",
+      "url": "https://github.com/Animmaster/LeoParpeix-Scroll-Animation-",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/LeoParpeix-Scroll-Animation-/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/LeoParpeix-Scroll-Animation-/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/LeoParpeix-Scroll-Animation-/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/LeoParpeix-Scroll-Animation-/main/package.json"
+      ]
+    },
+    {
+      "name": "magnetic-marquee",
+      "url": "https://github.com/Animmaster/magnetic-marquee",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/magnetic-marquee/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/magnetic-marquee/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/magnetic-marquee/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/magnetic-marquee/main/package.json"
+      ]
+    },
+    {
+      "name": "mask-image-hover",
+      "url": "https://github.com/Animmaster/mask-image-hover",
+      "description": "DEMO",
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/mask-image-hover/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/mask-image-hover/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Mat-Voyce-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Mat-Voyce-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Mat-Voyce-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Mat-Voyce-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Mat-Voyce-Scroll-Animation/main/script.js"
+      ]
+    },
+    {
+      "name": "Nvg8-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Nvg8-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Nvg8-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Nvg8-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Nvg8-Scroll-Animation/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Nvg8-Scroll-Animation/main/package.json"
+      ]
+    },
+    {
+      "name": "Obys-clone",
+      "url": "https://github.com/Animmaster/Obys-clone",
+      "description": "Almost same clone website Obys agancy with no frameworks",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Obys-clone/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Obys-clone/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Obys-clone/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "online_shop",
+      "url": "https://github.com/Animmaster/online_shop",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/online_shop/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/online_shop/main/index.html"
+      ]
+    },
+    {
+      "name": "ORBITS-CARDS",
+      "url": "https://github.com/Animmaster/ORBITS-CARDS",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/ORBITS-CARDS/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/ORBITS-CARDS/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/ORBITS-CARDS/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/ORBITS-CARDS/main/package.json"
+      ]
+    },
+    {
+      "name": "Parallax-website",
+      "url": "https://github.com/Animmaster/Parallax-website",
+      "description": "DEMO",
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Parallax-website/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Parallax-website/main/js/luxy.js",
+        "https://raw.githubusercontent.com/Animmaster/Parallax-website/main/js/js.js"
+      ]
+    },
+    {
+      "name": "Particle-logo-simulation",
+      "url": "https://github.com/Animmaster/Particle-logo-simulation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Particle-logo-simulation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Particle-logo-simulation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Particle-logo-simulation/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Pixel-Page-Reveal",
+      "url": "https://github.com/Animmaster/Pixel-Page-Reveal",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Pixel-Page-Reveal/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Pixel-Page-Reveal/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Pixel-Page-Reveal/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Pixel-Page-Reveal/main/package.json"
+      ]
+    },
+    {
+      "name": "portfolio-hover-effect",
+      "url": "https://github.com/Animmaster/portfolio-hover-effect",
+      "description": "Demo",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/portfolio-hover-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/portfolio-hover-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/portfolio-hover-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "portfolio-menu",
+      "url": "https://github.com/Animmaster/portfolio-menu",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/portfolio-menu/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/portfolio-menu/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/portfolio-menu/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/portfolio-menu/main/package.json"
+      ]
+    },
+    {
+      "name": "Prototype-studio-rebuilt",
+      "url": "https://github.com/Animmaster/Prototype-studio-rebuilt",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Prototype-studio-rebuilt/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Prototype-studio-rebuilt/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Prototype-studio-rebuilt/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Prototype-studio-rebuilt/main/package.json"
+      ]
+    },
+    {
+      "name": "Realevate-Landing-Page-",
+      "url": "https://github.com/Animmaster/Realevate-Landing-Page-",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Realevate-Landing-Page-/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Realevate-Landing-Page-/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Realevate-Landing-Page-/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/Realevate-Landing-Page-/main/package.json"
+      ]
+    },
+    {
+      "name": "Sakura-Effect",
+      "url": "https://github.com/Animmaster/Sakura-Effect",
+      "description": "DEMO",
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Sakura-Effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Sakura-Effect/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Samurai",
+      "url": "https://github.com/Animmaster/Samurai",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Samurai/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Samurai/main/js/index.min.js"
+      ]
+    },
+    {
+      "name": "Scroll-Animation-WonJyou",
+      "url": "https://github.com/Animmaster/Scroll-Animation-WonJyou",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Scroll-Animation-WonJyou/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Scroll-Animation-WonJyou/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Scroll-Animation-WonJyou/main/script.js"
+      ]
+    },
+    {
+      "name": "Scroll-Effect",
+      "url": "https://github.com/Animmaster/Scroll-Effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Scroll-Effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Scroll-Effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Scroll-Effect/main/script.js"
+      ]
+    },
+    {
+      "name": "scroll-section-animation",
+      "url": "https://github.com/Animmaster/scroll-section-animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/scroll-section-animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/scroll-section-animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/scroll-section-animation/main/script.js"
+      ]
+    },
+    {
+      "name": "scroll-tunel",
+      "url": "https://github.com/Animmaster/scroll-tunel",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/scroll-tunel/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/scroll-tunel/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/scroll-tunel/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/scroll-tunel/main/package.json"
+      ]
+    },
+    {
+      "name": "shader-gallary",
+      "url": "https://github.com/Animmaster/shader-gallary",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/shader-gallary/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/shader-gallary/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/shader-gallary/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/shader-gallary/main/package.json"
+      ]
+    },
+    {
+      "name": "shop.co",
+      "url": "https://github.com/Animmaster/shop.co",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/shop.co/main/index.html"
+      ]
+    },
+    {
+      "name": "Show-case",
+      "url": "https://github.com/Animmaster/Show-case",
+      "description": "DEMO",
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Show-case/main/index.html"
+      ]
+    },
+    {
+      "name": "Show-case-effect",
+      "url": "https://github.com/Animmaster/Show-case-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Show-case-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Show-case-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Show-case-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "site-CryptoPunks",
+      "url": "https://github.com/Animmaster/site-CryptoPunks",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": []
+    },
+    {
+      "name": "site-DigAgancy",
+      "url": "https://github.com/Animmaster/site-DigAgancy",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-DigAgancy/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-DigAgancy/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-DigAgancy/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-gloria",
+      "url": "https://github.com/Animmaster/site-gloria",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-gloria/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-gloria/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-gloria/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-Hounter",
+      "url": "https://github.com/Animmaster/site-Hounter",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-Hounter/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-Hounter/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-Hounter/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-Meestup",
+      "url": "https://github.com/Animmaster/site-Meestup",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-Meestup/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-Meestup/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-Meestup/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-podcast",
+      "url": "https://github.com/Animmaster/site-podcast",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-podcast/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-podcast/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-podcast/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-Themebaue",
+      "url": "https://github.com/Animmaster/site-Themebaue",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-Themebaue/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-Themebaue/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-Themebaue/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "site-unixstudio",
+      "url": "https://github.com/Animmaster/site-unixstudio",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/site-unixstudio/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/site-unixstudio/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/site-unixstudio/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Smooth-scroll-Slider",
+      "url": "https://github.com/Animmaster/Smooth-scroll-Slider",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Smooth-scroll-Slider/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Smooth-scroll-Slider/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Smooth-scroll-Slider/main/script.js"
+      ]
+    },
+    {
+      "name": "Smooth-slider",
+      "url": "https://github.com/Animmaster/Smooth-slider",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Smooth-slider/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Smooth-slider/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Smooth-slider/main/script.js"
+      ]
+    },
+    {
+      "name": "SOS",
+      "url": "https://github.com/Animmaster/SOS",
+      "description": "Beginner-friendly responsive gaming landing page with smooth parallax animations (HTML, SCSS, JavaScript)",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/SOS/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/SOS/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/SOS/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "space-bg",
+      "url": "https://github.com/Animmaster/space-bg",
+      "description": "Demo",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/space-bg/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/space-bg/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/space-bg/main/script.js"
+      ]
+    },
+    {
+      "name": "SPLICE",
+      "url": "https://github.com/Animmaster/SPLICE",
+      "description": "Frontend project for beginners \u2014 HTML, SCSS (BEM), and JavaScript",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/SPLICE/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/SPLICE/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/SPLICE/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Starfield-Scroll-Animation",
+      "url": "https://github.com/Animmaster/Starfield-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Starfield-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Starfield-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Starfield-Scroll-Animation/main/script.js"
+      ]
+    },
+    {
+      "name": "stiky-cards",
+      "url": "https://github.com/Animmaster/stiky-cards",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/stiky-cards/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/stiky-cards/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/stiky-cards/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/stiky-cards/main/package.json"
+      ]
+    },
+    {
+      "name": "StreamVibe",
+      "url": "https://github.com/Animmaster/StreamVibe",
+      "description": "Movies multypage website",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/StreamVibe/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/StreamVibe/main/index.html"
+      ]
+    },
+    {
+      "name": "SVG-Page-transition",
+      "url": "https://github.com/Animmaster/SVG-Page-transition",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/SVG-Page-transition/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/SVG-Page-transition/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/SVG-Page-transition/main/script.js"
+      ]
+    },
+    {
+      "name": "sweaty-shop-loading",
+      "url": "https://github.com/Animmaster/sweaty-shop-loading",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/sweaty-shop-loading/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/sweaty-shop-loading/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/sweaty-shop-loading/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/sweaty-shop-loading/main/package.json"
+      ]
+    },
+    {
+      "name": "text-animation",
+      "url": "https://github.com/Animmaster/text-animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/text-animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/text-animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/text-animation/main/script.js"
+      ]
+    },
+    {
+      "name": "TrevorNoah-Scroll-Animation",
+      "url": "https://github.com/Animmaster/TrevorNoah-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/TrevorNoah-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/TrevorNoah-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/TrevorNoah-Scroll-Animation/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/TrevorNoah-Scroll-Animation/main/package.json"
+      ]
+    },
+    {
+      "name": "trxlv",
+      "url": "https://github.com/Animmaster/trxlv",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/trxlv/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/trxlv/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/trxlv/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Valentin-GIFT",
+      "url": "https://github.com/Animmaster/Valentin-GIFT",
+      "description": "DEMO",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Valentin-GIFT/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Valentin-GIFT/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Valentin-GIFT/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "variable-fonts-on-srcoll",
+      "url": "https://github.com/Animmaster/variable-fonts-on-srcoll",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/variable-fonts-on-srcoll/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/variable-fonts-on-srcoll/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/variable-fonts-on-srcoll/main/script.js"
+      ]
+    },
+    {
+      "name": "water-effect",
+      "url": "https://github.com/Animmaster/water-effect",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/water-effect/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/water-effect/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/water-effect/main/script.js"
+      ]
+    },
+    {
+      "name": "Webgl-sexsy-Slider",
+      "url": "https://github.com/Animmaster/Webgl-sexsy-Slider",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Webgl-sexsy-Slider/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Webgl-sexsy-Slider/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Webgl-sexsy-Slider/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "Webgl-Shader-for-BG",
+      "url": "https://github.com/Animmaster/Webgl-Shader-for-BG",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Webgl-Shader-for-BG/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Webgl-Shader-for-BG/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Webgl-Shader-for-BG/main/shaders.js",
+        "https://raw.githubusercontent.com/Animmaster/Webgl-Shader-for-BG/main/script.js"
+      ]
+    },
+    {
+      "name": "Webgl-Shaders",
+      "url": "https://github.com/Animmaster/Webgl-Shaders",
+      "description": "Webgl Shaders For bg",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Webgl-Shaders/main/README.md"
+      },
+      "inspectedSourceUrls": []
+    },
+    {
+      "name": "WeroWallet-Scroll-Animation",
+      "url": "https://github.com/Animmaster/WeroWallet-Scroll-Animation",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/WeroWallet-Scroll-Animation/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/WeroWallet-Scroll-Animation/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/WeroWallet-Scroll-Animation/main/script.js",
+        "https://raw.githubusercontent.com/Animmaster/WeroWallet-Scroll-Animation/main/package.json"
+      ]
+    },
+    {
+      "name": "Wildsoul",
+      "url": "https://github.com/Animmaster/Wildsoul",
+      "description": "Beginner responsive project (HTML, SCSS, JavaScript)",
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/Wildsoul/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/Wildsoul/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/Wildsoul/main/js/app.min.js"
+      ]
+    },
+    {
+      "name": "words-preloader",
+      "url": "https://github.com/Animmaster/words-preloader",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "read",
+        "url": "https://raw.githubusercontent.com/Animmaster/words-preloader/main/README.md"
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/words-preloader/main/index.html",
+        "https://raw.githubusercontent.com/Animmaster/words-preloader/main/script.js"
+      ]
+    },
+    {
+      "name": "YourBank",
+      "url": "https://github.com/Animmaster/YourBank",
+      "description": null,
+      "license": null,
+      "readme": {
+        "status": "not_found",
+        "url": null
+      },
+      "inspectedSourceUrls": [
+        "https://raw.githubusercontent.com/Animmaster/YourBank/main/index.html"
+      ]
+    }
+  ]
+}
