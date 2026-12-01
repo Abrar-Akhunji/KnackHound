@@ -169,6 +169,14 @@ for (const skill of unverified.sort((a, b) => a.id.localeCompare(b.id))) {
   );
 }
 noticeLines.push('');
+const modelManifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'models', 'potion-base-8M', 'manifest.json'), 'utf8'));
+noticeLines.push('## Bundled embedding model', '');
+noticeLines.push(
+  `- [${modelManifest.source.repo}](${modelManifest.source.url}) by MinishLab, ${modelManifest.source.license} license, distilled from ${modelManifest.source.distilledFrom}.`,
+  `- Pinned revision \`${modelManifest.source.revision}\`; original weights SHA-256 \`${modelManifest.source.weightsSha256}\`.`,
+  '- Shipped in `models/potion-base-8M/` as int8-quantized rows derived by `scripts/build-embedding-model.py`. The license text is in `models/potion-base-8M/LICENSE`.',
+  ''
+);
 noticeLines.push('## Not vendored', '');
 noticeLines.push(
   'Paid products, unlicensed repositories, and system-prompt collections with unclear terms are linked from `registry/resources.json` rather than copied. See `docs/LICENSING.md` for the inclusion rules.'

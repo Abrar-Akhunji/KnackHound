@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "potion-base-8M",
+  "source": {
+    "repo": "minishlab/potion-base-8M",
+    "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+    "url": "https://huggingface.co/minishlab/potion-base-8M/tree/bf8b056651a2c21b8d2565580b8569da283cab23",
+    "weightsSha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+    "license": "MIT",
+    "distilledFrom": "BAAI/bge-base-en-v1.5 (MIT)"
+  },
+  "tokenizer": {
+    "type": "WordPiece",
+    "lowercase": true,
+    "stripAccents": true,
+    "continuingSubwordPrefix": "##",
+    "maxInputCharsPerWord": 100,
+    "unkToken": "[UNK]"
+  },
+  "rows": 29528,
+  "dims": 256,
+  "quantization": "int8-per-row-symmetric",
+  "maxTokens": 512,
+  "files": {
+    "vocab.txt": "1394523a67ddd404a825428018c0582a6998bcfa044ecbcbf1f4d71adb94c61c",
+    "weights.bin": "cdb4071b01be3afc51c88a939079cc03e72cb0c0d70f630cec8551f80477e8a0"
+  }
+}

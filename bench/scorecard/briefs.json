@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "description": "Stratified routing briefs. Each group shares one gold label: `accept` lists case-insensitive regular expressions over skill IDs, any of which is a correct answer. `expect: none` means no skill in the catalog fits, so READY is wrong. Optional `forbid` patterns must never appear in a returned skill. The tune/test split is assigned by a hash of the brief text, never by hand.",
+  "groups": [
+    {
+      "area": "infra", "topic": "kubernetes", "expect": "match",
+      "accept": ["k8s-review", "azure-kubernetes", "devops-skills/(security|upgrade)-review"],
+      "briefs": [
+        "Review my Kubernetes manifests for misconfigurations before we go to production",
+        "Check our Helm chart for missing resource limits and liveness probes",
+        "Audit the k8s deployment YAML in deploy/ for security problems",
+        "Our pods keep getting OOMKilled, review the Kubernetes resource requests and limits",
+        "Review the Kustomize overlays for staging and prod and flag risky differences",
+        "Deploy my containerized app to Azure Kubernetes Service",
+        "We are upgrading the cluster from Kubernetes 1.27 to 1.30, find deprecated APIs in our manifests",
+        "Is this Kubernetes ingress and network policy setup secure?",
+        "Set up an AKS cluster for a small web app with sensible defaults",
+        "Give me a prioritized findings list for our Helm values files",
+        "Check whether our Kubernetes workloads run as root or have privileged containers",
+        "Review the HorizontalPodAutoscaler and PodDisruptionBudget config for our API deployment",
+        "Find Helm chart problems that would break a zero-downtime rollout"
+      ]
+    },
+    {
+      "area": "infra", "topic": "terraform", "expect": "match",
+      "accept": ["terraform-review", "devops-skills/(security|upgrade)-review"],
+      "briefs": [
+        "Review my Terraform modules for security issues and bad practices",
+        "Audit our OpenTofu code before we apply it to production",
+        "Check this Terraform for an AWS VPC and RDS setup for misconfigurations",
+        "Find hardcoded secrets and overly broad IAM policies in our Terraform",
+        "Review the infrastructure-as-code in infra/ and give a prioritized findings table",
+        "We are upgrading the AWS provider in Terraform, find breaking changes",
+        "Is our Terraform state and backend configuration safe for a team of five?",
+        "Review this Terraform S3 bucket module for public access risks",
+        "Check our Terraform for missing tags, encryption and deletion protection",
+        "Look over the Terraform plan for our GCP project and flag anything risky",
+        "Senior-level review of our Terraform layout, variables and module boundaries"
+      ]
+    },
+    {
+      "area": "infra", "topic": "docker", "expect": "match",
+      "accept": ["dockerize-anything", "docker-review", "dockerfile-hardening", "dockerfile-sandbox-gen", "skills/containers$", "docker-and-compose", "cogni-ai-agent-skills/dockerfile", "build-context-audit"],
+      "briefs": [
+        "Write a production Dockerfile and docker-compose.yml for my Node API",
+        "Dockerize this Python Flask app with a small secure image",
+        "Harden our Dockerfile, it runs as root and uses latest tags",
+        "Review our docker-compose setup for local development and production",
+        "My Docker image is 2 GB, make it smaller with a multi-stage build",
+        "Containerize this Go service and add a health check",
+        "Is my container secure? Review the Dockerfile and base image choice",
+        "Add a .dockerignore and fix the slow Docker build context",
+        "Create a Dockerfile for a Next.js app that works on Fly.io",
+        "Review the Dockerfiles across our monorepo for best practices",
+        "Package this Rust CLI in a minimal distroless Docker image",
+        "Set up Docker Compose with Postgres and Redis for local development"
+      ]
+    },
+    {
+      "area": "infra", "topic": "ci-cd", "expect": "match",
+      "accept": ["ci-pipeline-synthesizer", "ci-security-gate", "reproducing-ci-locally", "ci-pipeline-and-gates"],
+      "briefs": [
+        "Set up GitHub Actions CI to build and test my npm library on every pull request",
+        "Create a GitHub Actions workflow that runs lint, tests and build for a Python package",
+        "Add security scanning as a blocking gate in our CI before merge",
+        "Our GitHub Actions build fails in CI but passes locally, help me reproduce it",
+        "Write a CI pipeline that tests the library on Node 18, 20 and 22",
+        "Stop insecure code from shipping by adding SAST and dependency checks to GitHub Actions",
+        "Generate a CI/CD workflow for a TypeScript package that publishes on tag",
+        "Add a matrix build to our GitHub Actions for Linux, macOS and Windows",
+        "Set up CI gates for my Flutter app: analyze, test and build",
+        "Make the GitHub Actions workflow fail when a secret is committed",
+        "Create CI for a Rust crate with cargo test, clippy and fmt checks"
+      ]
+    },
+    {
+      "area": "infra", "topic": "azure", "expect": "match",
+      "accept": ["microsoft/azure-skills/"],
+      "briefs": [
+        "Deploy my web app to Azure App Service",
+        "Migrate our on-prem app to Azure, help me plan it",
+        "Diagnose why our Azure deployment is failing",
+        "Add Application Insights instrumentation to our Azure-hosted service",
+        "Check our Azure resources for compliance issues",
+        "Prepare this Python app for deployment to Azure",
+        "Plan the Azure infrastructure for a new enterprise workload",
+        "Set up an Azure AI gateway in front of our model endpoints",
+        "Deploy a FastAPI app to Azure App Service",
+        "Validate our Azure deployment configuration before we ship"
+      ]
+    },
+    {
+      "area": "infra", "topic": "observability", "expect": "match",
+      "accept": ["observability-and-instrumentation", "devops-skills/observability", "api-health-monitoring", "release-readiness", "appinsights-instrumentation", "redis-observability"],
+      "briefs": [
+        "Add structured logging, metrics and tracing to our Node service",
+        "Instrument our API so we can see latency and error rates per endpoint",
+        "Set up health monitoring and alerts for our public API",
+        "Review our observability: are we logging and alerting on the right things?",
+        "Add OpenTelemetry tracing to the checkout service",
+        "Check whether our service is ready for production: SLOs, alerts, rollback",
+        "We have no idea why requests are slow in prod, add instrumentation",
+        "Define the metrics and alerts we need before launching this service",
+        "Review our dashboards and alerting for gaps before on-call starts"
+      ]
+    },
+    {
+      "area": "security", "topic": "web-appsec", "expect": "match",
+      "accept": ["security-and-hardening", "anthropic-security-review", "input-validation-review", "owasp-web-review", "secure-code-review", "cloudflare/security-audit-skill"],
+      "briefs": [
+        "Audit my web app for XSS vulnerabilities",
+        "Check our Express API for SQL injection",
+        "Review this pull request for security vulnerabilities before merge",
+        "Do an OWASP Top 10 review of our web application",
+        "Find injection bugs in our Python backend: SQL, command injection, SSRF",
+        "Is this PR safe to merge from a security point of view?",
+        "Harden our Next.js app against common web attacks",
+        "Look for path traversal and open redirect bugs in the file download handler",
+        "Security review of the new user upload endpoint",
+        "Check our web app for IDOR and broken access control",
+        "Review our input validation for the signup and search forms",
+        "Find unsafe deserialization or eval usage in the codebase",
+        "Do a security pass over our Django views before the pentest",
+        "Our app reflects query parameters into HTML, check for cross-site scripting"
+      ]
+    },
+    {
+      "area": "security", "topic": "secrets-deps", "expect": "match",
+      "accept": ["secrets-scan", "secscan", "secret-rotation", "env-hygiene", "dependency-audit", "security-and-hardening", "incident-response-playbook"],
+      "briefs": [
+        "Scan the repository for leaked API keys and secrets",
+        "We accidentally committed an AWS key, what do we do now?",
+        "Audit our npm dependencies for known vulnerabilities",
+        "Rotate the secrets that were exposed in our Git history",
+        "Check our .env handling and make sure no secrets reach the client bundle",
+        "Run a dependency audit on our Python requirements and flag risky packages",
+        "Find hardcoded tokens and passwords anywhere in the codebase",
+        "Review our supply chain risk: lockfiles, unpinned dependencies, install scripts",
+        "Set up secret scanning for the repository",
+        "A Stripe secret key leaked in a public repo, help me respond"
+      ]
+    },
+    {
+      "area": "security", "topic": "threat-model", "expect": "match",
+      "accept": ["threat-model", "threat-modeling", "security-model"],
+      "briefs": [
+        "Threat model our new payments microservice",
+        "Create a STRIDE threat model for our mobile banking app",
+        "Help me threat model the file sharing feature before we build it",
+        "What are the attack surfaces of our multi-tenant SaaS? Do a threat model",
+        "Write a threat model document for the new OAuth integration",
+        "Identify threats and mitigations for our IoT device backend",
+        "Run a threat modeling session for the admin dashboard"
+      ]
+    },
+    {
+      "area": "security", "topic": "auth-review", "expect": "match",
+      "accept": ["auth-session-review", "security-and-hardening", "owasp-web-review", "secure-code-review", "dreitagebart/skills/auth", "neon-auth"],
+      "briefs": [
+        "Review our login and session handling for security problems",
+        "Check our JWT implementation for common mistakes",
+        "Audit the password reset flow for account takeover risks",
+        "Are our session cookies configured securely?",
+        "Review the authentication middleware in our API",
+        "Check our OAuth callback handling for CSRF and token leakage",
+        "Review how we store passwords and handle MFA"
+      ]
+    },
+    {
+      "area": "payments", "topic": "stripe-angular", "expect": "match",
+      "accept": ["ngx-stripe"],
+      "briefs": [
+        "Add Stripe payments to my Angular app",
+        "Integrate Stripe Elements card input in an Angular checkout page",
+        "Use ngx-stripe to take payments in our Angular storefront",
+        "Set up the Stripe payment element in Angular with ngx-stripe",
+        "Add Stripe checkout to an Angular 17 standalone component app"
+      ]
+    },
+    {
+      "area": "payments", "topic": "payments-uncovered", "expect": "none",
+      "accept": [],
+      "briefs": [
+        "Add Stripe subscription billing to my Next.js app",
+        "Integrate PayPal checkout into our Django store",
+        "Set up Stripe webhooks for subscription renewals in a Rails app",
+        "Add Paddle billing with usage-based pricing to our SaaS",
+        "Implement Stripe Connect payouts for a marketplace in Node",
+        "Add Apple Pay and Google Pay to our Laravel checkout",
+        "Handle failed Stripe payments and dunning emails in FastAPI",
+        "Integrate Razorpay into our Express backend"
+      ]
+    },
+    {
+      "area": "ml", "topic": "hf-training", "expect": "match",
+      "accept": ["huggingface-llm-trainer", "huggingface/skills/", "tao-"],
+      "briefs": [
+        "Fine-tune a small language model on our support tickets with Hugging Face",
+        "Train a LoRA adapter for Llama on our own instruction dataset",
+        "Run DPO on a 7B model using TRL",
+        "Fine-tune a vision-language model on our product photos",
+        "Set up supervised fine-tuning with Unsloth on Hugging Face Jobs",
+        "Load a dataset from the Hugging Face Hub and fine-tune a model on it",
+        "Evaluate our fine-tuned model on standard benchmarks",
+        "Deploy a Hugging Face model to SageMaker",
+        "Port a Hugging Face computer vision model into NVIDIA TAO for TensorRT deployment",
+        "Fine-tune a text classifier with Hugging Face transformers"
+      ]
+    },
+    {
+      "area": "ml", "topic": "embeddings-rag", "expect": "match",
+      "accept": ["train-sentence-transformers", "redis-(search|semantic-cache)", "qdrant", "elasticsearch-(search-relevance|index-design)"],
+      "briefs": [
+        "Build semantic search over our docs with a vector database",
+        "Fine-tune a sentence-transformers embedding model for our domain",
+        "Add a semantic cache for our LLM calls using Redis",
+        "Set up Qdrant for a RAG pipeline in production",
+        "Improve search relevance in our Elasticsearch product search",
+        "Train an embedding model for retrieval on our support articles",
+        "Use Redis vector search for retrieval-augmented generation",
+        "Our RAG results are poor, improve the retrieval quality"
+      ]
+    },
+    {
+      "area": "ml", "topic": "gradio", "expect": "match",
+      "accept": ["huggingface-gradio"],
+      "briefs": [
+        "Build a Gradio demo for our image captioning model",
+        "Create a Gradio UI with file upload and a chat interface",
+        "Fix the event listeners in my Gradio app",
+        "Make a quick Gradio web interface for this Python function"
+      ]
+    },
+    {
+      "area": "ml", "topic": "mcp", "expect": "match",
+      "accept": ["backend-api/mcp-builder", "configuring-dbt-mcp-server"],
+      "briefs": [
+        "Build an MCP server that exposes our internal API as tools",
+        "Create a Model Context Protocol server in TypeScript for our database",
+        "Write an MCP server in Python so Claude can query our CRM",
+        "Design the tools and schemas for a new MCP server",
+        "Turn our REST API into an MCP server for AI agents",
+        "Build a remote MCP server with HTTP transport"
+      ]
+    },
+    {
+      "area": "agents", "topic": "skill-authoring", "expect": "match",
+      "accept": ["agent-tooling/(skill-creator|writing-skills|writing-for-agents)"],
+      "briefs": [
+        "Write a new SKILL.md for our deployment process",
+        "Create an agent skill that teaches Claude our code review checklist",
+        "Improve the description of my skill so agents trigger it correctly",
+        "Package our team's onboarding steps as an agent skill",
+        "Write instructions for AI agents working in this repository"
+      ]
+    },
+    {
+      "area": "mobile", "topic": "flutter", "expect": "match",
+      "accept": ["zakariaf/flutter-skills/"],
+      "briefs": [
+        "Build a Flutter login screen",
+        "Structure my Flutter app with a feature-first architecture",
+        "Add localization and RTL support to our Flutter app",
+        "Set up CI for a Flutter project with analyze and test gates",
+        "Review my Flutter widget code for accessibility",
+        "Make my Flutter layout adaptive for tablets and phones",
+        "Add in-app purchases and ads to a Flutter app",
+        "Scaffold a new feature module in our Flutter codebase",
+        "Fix async misuse and setState after dispose warnings in Flutter",
+        "Persist data locally in Flutter with Drift and run migrations",
+        "Clean up our Flutter dependencies and pubspec",
+        "Follow Effective Dart naming conventions across our Flutter project",
+        "Create a custom painter with gestures in Flutter"
+      ]
+    },
+    {
+      "area": "mobile", "topic": "react-native-expo", "expect": "match",
+      "accept": ["mobile/(react-native-skills|animate-expo|mobile-native)", "expo/skills/"],
+      "briefs": [
+        "Build a React Native screen with a list and pull to refresh",
+        "Add smooth Reanimated animations to my Expo app",
+        "Set up a new Expo project with a good folder structure",
+        "Upgrade our Expo SDK version without breaking the app",
+        "Publish our Expo app to the App Store and Play Store with EAS",
+        "Improve the performance of our React Native FlatList",
+        "Write a native module for our Expo app",
+        "Create a design system for our React Native app",
+        "Add Stripe payments to our Expo app using the official example",
+        "Convert our web app into a native Expo app"
+      ]
+    },
+    {
+      "area": "mobile", "topic": "ios-swift", "expect": "match",
+      "accept": ["mobile/(write-swift|mobile-native)", "ui-ux/apple-design", "bjornmelin/dev-skills/native-"],
+      "briefs": [
+        "Write a SwiftUI settings screen with toggles and navigation",
+        "Build an iOS onboarding flow in SwiftUI",
+        "Review my Swift code for idiomatic patterns",
+        "Make our SwiftUI app feel native with proper transitions",
+        "Add accessibility support to our iOS SwiftUI views",
+        "Design an iPhone app screen that follows Apple's Human Interface Guidelines"
+      ]
+    },
+    {
+      "area": "mobile", "topic": "aso", "expect": "match",
+      "accept": ["appeeky/aso-skills/"],
+      "briefs": [
+        "Optimize our App Store listing keywords and screenshots",
+        "Improve our Google Play store listing to get more installs",
+        "Write better app store metadata for our fitness app",
+        "Plan an in-app rating prompt strategy",
+        "Analyze competitor apps in the App Store for our category"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "react-perf", "expect": "match",
+      "accept": ["vercel-react-best-practices", "debug-optimize-lcp", "performance-optimization", "composition-patterns", "vercel-composition-patterns"],
+      "briefs": [
+        "My React app re-renders too much, make it faster",
+        "Improve the Largest Contentful Paint on our Next.js homepage",
+        "Review our Next.js app against React performance best practices",
+        "Our Core Web Vitals are bad, fix the LCP",
+        "Reduce the JavaScript bundle size of our React app",
+        "Refactor our React components to use better composition patterns",
+        "Find waterfalls and slow data fetching in our Next.js App Router pages",
+        "Speed up page load for our React dashboard"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "accessibility", "expect": "match",
+      "accept": ["fixing-accessibility", "a11y-debugging", "web-quality-skills/(accessibility|web-quality-audit)", "accessibility-skill", "accessibility-audit", "accessibility-test-plan", "frontend-ui-engineering", "accessible-animation"],
+      "briefs": [
+        "Audit our website for WCAG 2.2 accessibility issues",
+        "Fix keyboard navigation and focus order on our signup form",
+        "Make our React components accessible to screen readers",
+        "Check color contrast across our marketing site",
+        "Our modal traps focus incorrectly, fix the accessibility",
+        "Write an accessibility test plan for our checkout",
+        "Find missing labels and ARIA problems on the dashboard",
+        "Make our animations respect reduced motion preferences",
+        "Do an accessibility review of the navigation menu"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "threejs", "expect": "match",
+      "accept": ["threejs"],
+      "briefs": [
+        "Build a Three.js 3D product viewer",
+        "Create an interactive 3D scene with orbit controls in Three.js",
+        "Add particle effects to our Three.js landing page",
+        "Our Three.js scene drops frames, profile and fix it",
+        "Make a small browser game with Three.js",
+        "Load a GLTF model and animate it with Three.js",
+        "Build a WebGL hero section with shaders using Three.js"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "ui-animation", "expect": "match",
+      "accept": ["ui-ux/(animate|improve-animations|review-animations|fixing-motion-performance|animation-vocabulary|emil-design-eng|gestures|find-animation-opportunities|framer-motion-animator)", "react-view-transitions", "web-animation-skills", "animate-expo", "expo-animation"],
+      "briefs": [
+        "Add subtle micro-interactions to our buttons and cards",
+        "Animate the page transitions in our Next.js app",
+        "Review the animations in our app and make them feel smoother",
+        "Add a drag-to-dismiss gesture to our bottom sheet",
+        "Our CSS animations are janky on mobile, fix the motion performance",
+        "Find places in our UI where animation would help users",
+        "Use Framer Motion to animate a list reorder",
+        "Add shared element transitions between the list and detail pages"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "ui-design", "expect": "match",
+      "accept": ["ui-ux/", "frontend/(frontend-design|frontend-ui-engineering|web-artifacts-builder)", "refactoring-ui"],
+      "briefs": [
+        "Redesign my portfolio website so it looks more professional",
+        "Improve the visual hierarchy of our pricing page",
+        "Our dashboard looks cluttered, make the UI cleaner",
+        "Design a landing page for our developer tool",
+        "Make our settings page look less generic and more polished",
+        "Create a wireframe for a mobile onboarding flow",
+        "Pick a UI component library for our new React app",
+        "Create a consistent theme with colors and typography for our app",
+        "Write a design system document for our product",
+        "Critique the UI of our signup page and suggest improvements"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "dataviz", "expect": "match",
+      "accept": ["frontend/(dataviz|generative-ui)", "chart-type-and-library-selection", "antvis/ava", "build-data-report"],
+      "briefs": [
+        "Build a dashboard with charts for our sales data",
+        "Pick the right chart type to show revenue by region over time",
+        "Make our analytics charts accessible and readable in dark mode",
+        "Create a line chart and bar chart component for our React app",
+        "Visualize this CSV of survey results",
+        "Choose a charting library for a data-heavy web app"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "seo", "expect": "match",
+      "accept": ["fixing-metadata", "seo", "web-quality-audit"],
+      "briefs": [
+        "Fix the meta tags and Open Graph images on our Next.js site",
+        "Do an SEO audit of our marketing website",
+        "Our pages are not showing up in Google, check the technical SEO",
+        "Add canonical URLs and a sitemap to our site",
+        "Optimize our blog for search engines and AI answer engines",
+        "Plan an SEO keyword cluster for our product pages"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "angular", "expect": "match",
+      "accept": ["angular/skills/", "ngx-stripe"],
+      "briefs": [
+        "Create a new Angular app with routing and standalone components",
+        "Write an Angular service that calls our REST API",
+        "Review our Angular code for best practices",
+        "Add a reactive form with validation in Angular",
+        "Use Angular signals for state in our dashboard"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "migrations", "expect": "match",
+      "accept": ["migration-wizard", "deprecation-and-migration"],
+      "briefs": [
+        "Migrate our codebase from JavaScript to TypeScript incrementally",
+        "Move our tests from Jest to Vitest",
+        "Migrate our Next.js app from the Pages Router to the App Router",
+        "Upgrade our app from Vue 2 to Vue 3",
+        "Convert our React class components to hooks across the codebase",
+        "Plan the deprecation and removal of our old v1 API",
+        "Migrate our React app from Create React App to Vite"
+      ]
+    },
+    {
+      "area": "backend", "topic": "postgres-orm", "expect": "match",
+      "accept": ["backend-api/(supabase|neon|prisma)", "prisma/skills/prisma-(postgres|client|driver|compute|mongodb)", "neondatabase/"],
+      "briefs": [
+        "Set up Prisma with Postgres in my Node project",
+        "Design a Postgres schema for a multi-tenant SaaS on Supabase",
+        "Add row level security policies to our Supabase tables",
+        "Optimize slow Postgres queries in our Supabase project",
+        "Write Prisma queries for pagination and filtering",
+        "Set up a Neon Postgres database with branching for previews",
+        "Add authentication with Neon Auth",
+        "Upgrade Prisma ORM to the latest major version",
+        "Configure Prisma Postgres for a serverless app",
+        "Use Supabase realtime and storage in our app"
+      ]
+    },
+    {
+      "area": "backend", "topic": "redis", "expect": "match",
+      "accept": ["redis/agent-skills/"],
+      "briefs": [
+        "Choose the right Redis data structures for a leaderboard and sessions",
+        "Configure Redis connections and pooling for our Node API",
+        "Set up Redis Cluster for high availability",
+        "Secure our Redis deployment",
+        "Monitor Redis memory and latency in production",
+        "Use Redis as a job queue with streams"
+      ]
+    },
+    {
+      "area": "data", "topic": "elasticsearch", "expect": "match",
+      "accept": ["elastic/agent-skills/"],
+      "briefs": [
+        "Write ES|QL queries to analyze our application logs",
+        "Design an Elasticsearch index mapping for product search",
+        "Our Elasticsearch cluster health is yellow, diagnose it",
+        "Set up an ingest pipeline in Elasticsearch",
+        "Speed up slow Elasticsearch queries",
+        "Reindex our Elasticsearch data with a new mapping",
+        "Create Kibana alerting rules for error spikes"
+      ]
+    },
+    {
+      "area": "data", "topic": "dbt", "expect": "match",
+      "accept": ["dbt"],
+      "briefs": [
+        "Build dbt models for our orders and customers tables",
+        "Add dbt tests to our staging models",
+        "Our dbt Cloud job failed overnight, troubleshoot it",
+        "Write dbt unit tests for a revenue model",
+        "Upgrade our dbt project to the latest version",
+        "Create a Mermaid DAG of our dbt project",
+        "Migrate our dbt project from Snowflake to BigQuery"
+      ]
+    },
+    {
+      "area": "data", "topic": "duckdb", "expect": "match",
+      "accept": ["duckdb"],
+      "briefs": [
+        "Query a folder of Parquet files with DuckDB",
+        "Use DuckDB in Python to analyze a large CSV",
+        "Profile a slow DuckDB query",
+        "Set up a local lakehouse with DuckDB",
+        "Write DuckDB SQL to clean and join two datasets"
+      ]
+    },
+    {
+      "area": "data", "topic": "pipelines", "expect": "match",
+      "accept": ["airflow", "etl", "data-engineering-agent-skills/", "spark-observability-skills/", "lakehouse-agent-skills/"],
+      "briefs": [
+        "Write an Airflow DAG that loads data from an API into our warehouse daily",
+        "Design an ELT pipeline from Postgres to our data warehouse",
+        "Our Spark job is slow, find out why",
+        "Debug a failing Spark job in production",
+        "Set up change data capture from MySQL with Debezium and Kafka Connect",
+        "Plan data quality checks and SLAs for our pipelines",
+        "Modernize our legacy ETL jobs",
+        "Migrate our data platform to a new warehouse with a safe cutover"
+      ]
+    },
+    {
+      "area": "backend", "topic": "go", "expect": "match",
+      "accept": ["spf13/go-skills/"],
+      "briefs": [
+        "Write a Go HTTP service with graceful shutdown",
+        "Review my Go code for idiomatic error handling",
+        "Refactor this Go package to use interfaces properly",
+        "Plan a v2 release of our Go module",
+        "Debug a goroutine leak in our Go server"
+      ]
+    },
+    {
+      "area": "backend", "topic": "api-design", "expect": "match",
+      "accept": ["architecture/api-and-interface-design", "api-versioning-helper"],
+      "briefs": [
+        "Design a REST API for our booking system",
+        "Review our API design for consistency and versioning",
+        "Design the public interface for our new SDK",
+        "Plan API versioning so we can change endpoints without breaking clients",
+        "Design a GraphQL schema for our blog platform"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "debugging", "expect": "match",
+      "accept": ["engineering-ops/(systematic-debugging|debugging-and-error-recovery|diagnosing-bugs|anthropic-debug|memory-leak-debugging)"],
+      "briefs": [
+        "Our tests fail intermittently on CI, find the root cause",
+        "Users report a crash when they upload large files, debug it",
+        "Fix a memory leak in my Node.js server",
+        "The checkout total is sometimes wrong, track down the bug",
+        "Debug why our API returns 500 errors under load",
+        "Something broke after the last deploy, help me find what",
+        "My Python script hangs forever with no error",
+        "The page goes blank in Safari only, debug it",
+        "Heap usage keeps growing in our Electron renderer, find the leak",
+        "Find the root cause of a race condition in our job queue",
+        "Our cron job silently stopped running last week, investigate"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "code-review", "expect": "match",
+      "accept": ["engineering-ops/(code-review|code-review-and-quality|anthropic-code-review|review-agent|requesting-code-review|receiving-code-review)", "secure-code-review"],
+      "briefs": [
+        "Review my pull request before I merge it",
+        "Do a thorough code review of the changes on this branch",
+        "Review this diff for bugs and readability",
+        "Give me feedback on the quality of this module",
+        "I got review comments on my PR, help me respond to them",
+        "Review the new payment service code for correctness",
+        "Act as a senior reviewer on this TypeScript change"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "testing", "expect": "match",
+      "accept": ["test-driven-development", "react-frontend-skills/(vitest|tdd|playwright)", "durable-test-collateral", "dbt-unit-testing", "connorgriffin/skills/tdd", "property-testing", "webapp-testing", "test-scenarios"],
+      "briefs": [
+        "Write unit tests for my Python FastAPI service",
+        "Add tests for the date parsing utility using TDD",
+        "Write Vitest unit tests with mocks for our API client",
+        "Increase test coverage for the billing module",
+        "Add property-based tests for our serializer",
+        "Write tests first, then implement the discount calculator",
+        "Our codebase has no tests, add a meaningful first test suite",
+        "Write regression tests for the bug we just fixed"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "e2e-browser", "expect": "match",
+      "accept": ["webapp-testing", "playwright", "e2e-", "cypress", "browser-testing-with-devtools", "chrome-devtools", "agent-browser"],
+      "briefs": [
+        "Write Playwright end-to-end tests for our signup flow",
+        "Our Cypress tests are flaky, fix them",
+        "Test our web app in a real browser and take screenshots",
+        "Generate Playwright tests for the checkout page",
+        "Debug a failing end-to-end test in CI",
+        "Automate a browser to verify our login works after deploy",
+        "Write component tests with Cypress for our React app"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "refactoring", "expect": "match",
+      "accept": ["code-simplification", "anthropic-simplify", "improve-codebase-architecture", "karpathy-guidelines", "sepia-refactor", "codebase-design", "deep-modules"],
+      "briefs": [
+        "Simplify this overly complex function without changing behavior",
+        "Refactor our codebase to reduce duplication",
+        "Our architecture is a mess, suggest how to improve module boundaries",
+        "Clean up this file, it has grown to 2000 lines",
+        "Make this code easier to read and maintain",
+        "Find shallow modules in our TypeScript code and deepen them"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "planning", "expect": "match",
+      "accept": ["planning/", "create-prd", "prd-generator", "user-stories", "to-tickets", "outcome-roadmap", "pre-mortem"],
+      "briefs": [
+        "Write a PRD for a team calendar feature",
+        "Break this feature into tickets with acceptance criteria",
+        "Help me plan the implementation of offline sync",
+        "Turn our meeting notes into a product spec",
+        "Write user stories for the new onboarding flow",
+        "Brainstorm product ideas for a habit tracker",
+        "Create an outcome-based roadmap for next quarter",
+        "Run a pre-mortem on our launch plan"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "architecture", "expect": "match",
+      "accept": ["architecture/", "clean-architecture-layers"],
+      "briefs": [
+        "Write an ADR for choosing Postgres over MongoDB",
+        "Model the domain for our insurance claims system",
+        "Design the architecture for a new event-driven order service",
+        "Document the architecture decisions we made this quarter",
+        "Design module boundaries for our growing monolith"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "git", "expect": "match",
+      "accept": ["git-(guardrails|workflow-and-versioning)", "using-git-worktrees", "finishing-a-development-branch", "setup-pre-commit", "engineering-ops/pr$", "branches-and-pull-requests"],
+      "briefs": [
+        "Set up pre-commit hooks with Husky and lint-staged",
+        "Use git worktrees to work on two branches at once",
+        "Define a branching and versioning strategy for our team",
+        "Finish this feature branch: rebase, clean up commits and open a PR",
+        "Prevent dangerous git commands like force push to main"
+      ]
+    },
+    {
+      "area": "writing", "topic": "docs", "expect": "match",
+      "accept": ["documentation-and-adrs", "timonwa/writing-skills/(docs-|api-reference|internal-docs|codebase-research)", "writing-for-agents", "anthropic-docs", "project-presentation"],
+      "briefs": [
+        "Write a README for my open source CLI",
+        "Write API reference documentation for our SDK",
+        "Audit our docs for outdated and missing pages",
+        "Plan the documentation structure for our developer portal",
+        "Write internal docs for our on-call process",
+        "Review a docs pull request for clarity and accuracy"
+      ]
+    },
+    {
+      "area": "writing", "topic": "release-notes", "expect": "match",
+      "accept": ["release-notes"],
+      "briefs": [
+        "Write release notes for version 2.4 from these merged PRs",
+        "Draft a changelog entry for our latest release",
+        "Turn this list of commits into customer-friendly release notes",
+        "Write the release notes for our mobile app update"
+      ]
+    },
+    {
+      "area": "content", "topic": "linkedin", "expect": "match",
+      "accept": ["writing-linkedin-posts", "publora/skills/linkedin-post", "linkedin-growth-manager", "sergebulaev/linkedin-skills/", "caption-writer", "carousel-writer"],
+      "forbid": ["linkedin-prospecting"],
+      "briefs": [
+        "Write a LinkedIn post about my startup",
+        "Draft a LinkedIn post announcing our product launch",
+        "Turn this blog article into a LinkedIn carousel",
+        "Rewrite my LinkedIn post so it sounds less like AI",
+        "Write a LinkedIn post about lessons from my first year as a founder",
+        "Improve my LinkedIn profile headline and about section"
+      ]
+    },
+    {
+      "area": "content", "topic": "cold-email", "expect": "match",
+      "accept": ["cold-email", "email-sequence-design", "subject-line-optimization", "personalization-at-scale", "reply-handling"],
+      "briefs": [
+        "Write a cold email sequence for selling to CTOs",
+        "Improve the subject lines of our outbound emails",
+        "Write a personalized cold email to a potential agency client",
+        "Handle replies to our cold outreach professionally",
+        "Write a three-step follow-up email sequence for B2B leads",
+        "Our cold emails get no replies, rewrite them"
+      ]
+    },
+    {
+      "area": "content", "topic": "blog-newsletter", "expect": "match",
+      "accept": ["timonwa/writing-skills/", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter"],
+      "briefs": [
+        "Write a blog post explaining our new feature",
+        "Edit my article for clarity and flow",
+        "Plan a content calendar for our engineering blog",
+        "Write this week's newsletter from these notes",
+        "Refresh an old blog post so it is accurate again",
+        "Make my essay sound less robotic and more human",
+        "Repurpose our Substack post into shorter pieces"
+      ]
+    },
+    {
+      "area": "media", "topic": "video-edit", "expect": "match",
+      "accept": ["ffmpeg", "captions", "davinci", "resolve", "video-framing", "video-tighten", "makemyclip", "descript", "capcut"],
+      "briefs": [
+        "Trim the first ten seconds off this video and export it as MP4",
+        "Add burned-in subtitles to my interview video",
+        "Convert this MOV file to WebM for the web",
+        "Cut the silences out of my podcast recording",
+        "Reframe a landscape video into vertical 9:16 for Reels",
+        "Clean up the audio in my YouTube video",
+        "Edit my raw footage into a tight two-minute video in DaVinci Resolve",
+        "Generate SRT captions for a lecture recording",
+        "Turn a long podcast into short clips with captions"
+      ]
+    },
+    {
+      "area": "media", "topic": "remotion", "expect": "match",
+      "accept": ["remotion"],
+      "briefs": [
+        "Create a Remotion video intro for our product",
+        "Render an animated explainer video with Remotion",
+        "Build a programmatic video template in Remotion",
+        "Make a data-driven video in React with Remotion"
+      ]
+    },
+    {
+      "area": "media", "topic": "print-design", "expect": "match",
+      "accept": ["poster", "ui-ux/canvas-design", "folio", "designprint", "zine"],
+      "briefs": [
+        "Design a poster for our community meetup",
+        "Make a print-ready flyer for a bake sale",
+        "Design a magazine-style brochure for our agency",
+        "Create a minimal event poster as a PDF",
+        "Design an A3 poster for a music festival"
+      ]
+    },
+    {
+      "area": "media", "topic": "brand", "expect": "match",
+      "accept": ["brand", "logo", "ui-ux/(theme-factory|brand-guidelines)"],
+      "briefs": [
+        "Create a brand identity for my coffee shop",
+        "Write brand guidelines for our startup",
+        "Design a logo concept for a fintech app",
+        "Define a brand voice and visual identity for our agency"
+      ]
+    },
+    {
+      "area": "office", "topic": "documents", "expect": "match",
+      "accept": ["anthropics/skills/(pdf|docx|xlsx|pptx)", "dsh-data-analysis-mode/pdf", "spreadsheet-integrity", "slidev"],
+      "briefs": [
+        "Merge these PDFs and extract the tables into a spreadsheet",
+        "Create a Word document report from this data",
+        "Fix the formulas in this Excel spreadsheet",
+        "Build a PowerPoint deck from these notes",
+        "Fill in a PDF form programmatically",
+        "Edit this .docx contract template and keep the formatting",
+        "Clean up a messy .xlsx file with broken headers",
+        "Make a pitch deck as a .pptx file"
+      ]
+    },
+    {
+      "area": "automation", "topic": "scraping", "expect": "match",
+      "accept": ["apify", "web-scraping-lead-data", "playwright-skill", "agent-browser", "google-maps-lead-scraping"],
+      "briefs": [
+        "Scrape product prices from Amazon",
+        "Extract job postings from several job boards every day",
+        "Scrape Reddit threads about our product",
+        "Collect local business leads from Google Maps",
+        "Build a scraper for competitor pricing pages",
+        "Our scraper keeps getting blocked, fix it",
+        "Extract structured company data from a list of websites"
+      ]
+    },
+    {
+      "area": "media", "topic": "manim", "expect": "match",
+      "accept": ["manim"],
+      "briefs": [
+        "Animate a proof of the Pythagorean theorem with Manim",
+        "Make a math explainer video about derivatives using Manim",
+        "Render a Manim scene that visualizes a sorting algorithm",
+        "Fix my Manim Community Edition scene that renders the wrong colors",
+        "Create an educational animation of matrix multiplication in Manim"
+      ]
+    },
+    {
+      "area": "media", "topic": "generative-art", "expect": "match",
+      "accept": ["algorithmic-art", "paint-mv-animate"],
+      "briefs": [
+        "Create generative art with p5.js using flow fields",
+        "Make an algorithmic artwork with seeded randomness I can reproduce",
+        "Write a p5.js sketch that draws an evolving particle pattern",
+        "Generate abstract art from code for a gallery print"
+      ]
+    },
+    {
+      "area": "media", "topic": "3d-dcc", "expect": "match",
+      "accept": ["dima-rdnv/claude-skills/"],
+      "briefs": [
+        "Set up a pyro smoke simulation in Houdini",
+        "Render a product shot in Cinema 4D with Redshift",
+        "Control the Unreal Engine editor with Python scripts",
+        "Rig a character in Cinema 4D",
+        "Move a Houdini particle setup into Cinema 4D"
+      ]
+    },
+    {
+      "area": "frontend", "topic": "web-motion-libs", "expect": "match",
+      "accept": ["lottie", "gsap", "motion-design", "web-animation-skills/"],
+      "briefs": [
+        "Add a scroll-triggered GSAP animation to our hero section",
+        "Embed a Lottie animation on our landing page and make it performant",
+        "Our GSAP timeline stutters, improve the performance",
+        "Create a Lottie loading animation for our app",
+        "Build a pinned scroll storytelling section with GSAP ScrollTrigger"
+      ]
+    },
+    {
+      "area": "content", "topic": "short-form-social", "expect": "match",
+      "accept": ["social-media-skills/skills/", "reel-export", "posteyai", "n1arko/redaktura-skills/post"],
+      "forbid": ["linkedin-prospecting"],
+      "briefs": [
+        "Write Instagram captions for a week of posts for my bakery",
+        "Plan a month of TikTok content for a fitness coach",
+        "Write hooks and captions for short-form videos about cooking",
+        "Create a content pillar plan for our brand's social accounts",
+        "Write an Instagram carousel explaining our app's features"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "performance", "expect": "match",
+      "accept": ["performance-optimization", "django-perf-review", "hotspot-optimizer", "debug-slow-spark-job", "elasticsearch-query-optimization", "supabase-postgres-best-practices"],
+      "briefs": [
+        "Profile our API and fix the slowest endpoints",
+        "Our Django views are slow, find N+1 queries and fix them",
+        "Find the hot path in this CPU-heavy function and optimize it",
+        "Measure and reduce the p95 latency of our search service"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "launch", "expect": "match",
+      "accept": ["shipping-and-launch", "release-readiness", "finishing-a-development-branch"],
+      "briefs": [
+        "Prepare our app for launch next week: checklist, rollback plan, monitoring",
+        "Check that this release is ready to ship to production",
+        "Plan a staged rollout with a rollback trigger for the new feature"
+      ]
+    },
+    {
+      "area": "engineering", "topic": "devtools", "expect": "match",
+      "accept": ["chrome-devtools", "browser-testing-with-devtools", "a11y-debugging", "debug-optimize-lcp"],
+      "briefs": [
+        "Use Chrome DevTools to find why the page layout shifts on load",
+        "Inspect network requests in Chrome DevTools to debug a failing API call",
+        "Record a performance trace in Chrome and explain the long tasks"
+      ]
+    },
+    {
+      "area": "uncovered", "topic": "uncovered-stacks-2", "expect": "none",
+      "accept": [],
+      "briefs": [
+        "Build a gRPC service in Rust with tonic",
+        "Write a WebSocket chat server in Node",
+        "Model our data in Cassandra for time-series writes",
+        "Build a Tableau dashboard for our sales team",
+        "Automate our lead routing with Zapier",
+        "Write a Google Apps Script that emails a weekly sheet summary",
+        "Write an Excel VBA macro that formats a report",
+        "Create a Minecraft mod with Fabric",
+        "Build a Slack bot that posts standup reminders",
+        "Make a hybrid mobile app with Ionic and Capacitor"
+      ]
+    },
+    {
+      "area": "uncovered", "topic": "uncovered-stacks", "expect": "none",
+      "accept": [],
+      "briefs": [
+        "Build a Laravel admin panel with Livewire",
+        "Write a WordPress plugin that adds a custom post type",
+        "Make a 2D platformer in Godot",
+        "Build a desktop app with Tauri and Svelte",
+        "Model a low-poly character in Blender",
+        "Create a Chrome extension that blocks ads",
+        "Write a Firefox browser extension for saving tabs",
+        "Speed up our webpack build",
+        "Write a Solidity smart contract for an NFT drop",
+        "Program an Arduino to read a temperature sensor",
+        "Build a Phoenix LiveView app in Elixir",
+        "Write a Haskell parser for a config format",
+        "Maintain a COBOL batch job on the mainframe",
+        "Set up a Jenkins pipeline for our Java project",
+        "Write Ansible playbooks to provision our servers",
+        "Manage our infrastructure with Pulumi in TypeScript",
+        "Set up Storybook for our component library",
+        "Build a SvelteKit blog with Markdown posts",
+        "Create a Nuxt 3 e-commerce storefront",
+        "Add Firebase authentication to my web app",
+        "Integrate Auth0 login into a Remix app",
+        "Send SMS notifications with Twilio",
+        "Build a Discord bot that moderates messages",
+        "Write a Spring Boot REST API in Java",
+        "Build a Unity game with C# scripts for player movement",
+        "Write a Ruby on Rails app with Hotwire",
+        "Configure Nginx as a reverse proxy with TLS",
+        "Write a Kotlin Jetpack Compose screen for Android",
+        "Set up Prometheus and Grafana dashboards for our cluster",
+        "Train a scikit-learn model to predict customer churn"
+      ]
+    },
+    {
+      "area": "out-of-scope", "topic": "non-software", "expect": "none",
+      "accept": [],
+      "briefs": [
+        "Give me a recipe for vegan lasagna",
+        "Help me file my taxes this year",
+        "Plan a seven-day trip to Japan",
+        "What medication should I take for a headache?",
+        "Write a wedding speech for my brother",
+        "Make me a workout plan to lose weight",
+        "Help me negotiate my salary",
+        "Explain how to grow tomatoes on a balcony",
+        "Draft a lease agreement for my apartment",
+        "Should I invest in index funds or crypto?",
+        "Teach me to play guitar chords",
+        "Help me write a cover letter for a teaching job"
+      ]
+    },
+    {
+      "area": "constraints", "topic": "constrained", "expect": "match",
+      "accept": ["ui-ux/", "frontend/frontend-design", "refactoring-ui"],
+      "forbid": ["deploy", "shipping-and-launch", "incremental-implementation", "engineering-ops/implement"],
+      "briefs": [
+        "Redesign our pricing page. Design only, do not implement anything",
+        "Propose a new visual direction for our dashboard without writing code",
+        "Create a wireframe for the checkout. No implementation and no deployment",
+        "Critique and redesign our landing page as a design proposal only"
+      ]
+    }
+  ]
+}

@@ -183,6 +183,12 @@ These entries are legacy local copies, local installations, or attributed page e
 | `social-media/x-autoposting` | unverified | local-agent-skills | local copy without a declared license |
 | `ui-ux/framer-motion-animator` | unverified | local-agent-skills | local copy without a declared license |
 
+## Bundled embedding model
+
+- [minishlab/potion-base-8M](https://huggingface.co/minishlab/potion-base-8M/tree/bf8b056651a2c21b8d2565580b8569da283cab23) by MinishLab, MIT license, distilled from BAAI/bge-base-en-v1.5 (MIT).
+- Pinned revision `bf8b056651a2c21b8d2565580b8569da283cab23`; original weights SHA-256 `f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2`.
+- Shipped in `models/potion-base-8M/` as int8-quantized rows derived by `scripts/build-embedding-model.py`. The license text is in `models/potion-base-8M/LICENSE`.
+
 ## Not vendored
 
 Paid products, unlicensed repositories, and system-prompt collections with unclear terms are linked from `registry/resources.json` rather than copied. See `docs/LICENSING.md` for the inclusion rules.

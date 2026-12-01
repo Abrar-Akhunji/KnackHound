@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Tests and registry validation
+        run: npm test
+      - name: Routing scorecard (516 stratified briefs)
+        run: |
+          set -o pipefail
+          {
+            echo '### Routing scorecard'
+            echo ''
+            node bench/scorecard/run.mjs --check
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open-world and frozen routing benchmarks
+        run: |
+          set -o pipefail
+          {
+            echo ''
+            echo '### Open-world briefs'
+            echo '```json'
+            node bench/adversarial/run.mjs
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          node bench/run.mjs --public-only > frozen.json
+          node -e "const g=require('./frozen.json').groups.all;console.log('Frozen public briefs: usable '+g.usableKit.count+'/'+g.usableKit.total+', confident wrong '+g.confidentWrong.count+', responses under 2 KiB '+g.responsesUnder2KiB.count)" | tee -a "$GITHUB_STEP_SUMMARY"

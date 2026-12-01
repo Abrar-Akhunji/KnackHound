@@ -15,6 +15,8 @@
     "catalog/motion-playbook.json",
     "catalog/federated/snapshot.json",
     "catalog/federated/sources.json",
+    "catalog/search-index/",
+    "models/",
     "scripts/check-mcp.js",
     "llms.txt",
     "THIRD_PARTY_NOTICES.md"
@@ -27,6 +29,10 @@
   },
   "scripts": {
     "build:registry": "python3 scripts/build-registry.py",
+    "build:index": "node -e \"console.log(require('./lib/hybrid-search').writeIndex().count + ' skills indexed')\"",
+    "build:model": "python3 scripts/build-embedding-model.py --download",
+    "scorecard": "node bench/scorecard/run.mjs",
+    "scorecard:check": "node bench/scorecard/run.mjs --check",
     "repair:sources": "python3 scripts/repair-source-descriptions.py",
     "repair:sources:check": "python3 scripts/repair-source-descriptions.py --check",
     "docs": "node scripts/build-docs.js",

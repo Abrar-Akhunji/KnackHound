@@ -24,7 +24,11 @@ for (const [task, route, skillIds, resourceIds] of cases) {
   test('brief selects exactly the expected kit: ' + task, () => {
     const kit = findKit({ task });
     assert.deepEqual(kit.workflows, [route]);
-    assert.deepEqual(kit.skills.map(({ id }) => id), skillIds);
+    // The curated route is exact. Hybrid retrieval may only append a labelled, federated specialist.
+    const specialist = (skill) => skill.id.startsWith('federated/') && skill.reason.startsWith('Closer specialist for this brief.');
+    assert.deepEqual(kit.skills.filter((skill) => !specialist(skill)).map(({ id }) => id), skillIds);
+    assert.deepEqual(kit.skills.slice(0, skillIds.length).map(({ id }) => id), skillIds);
+    assert.ok(kit.skills.filter(specialist).length <= 1);
     assert.deepEqual(kit.resources.map(({ id }) => id), resourceIds);
     assert.ok(kit.stages.every((s) => s.check));
     assert.ok(kit.resources.every((r) => r.url.startsWith('https://') && r.why && r.pricing));

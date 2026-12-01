@@ -1,0 +1,78 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { embed, tokenize } = require('../lib/embedder');
+const { search, indexStatus, analyze, coversRareTerms } = require('../lib/hybrid-search');
+const { findKit } = require('../lib/task-kit');
+const reference = require('./fixtures/model2vec-reference.json');
+
+const cosine = (a, b) => a.reduce((sum, value, index) => sum + value * b[index], 0);
+
+test('the JavaScript encoder reproduces model2vec tokens and embeddings', () => {
+  for (const { text, ids, vector } of reference.cases) {
+    assert.deepEqual(tokenize(text), ids, text);
+    assert.ok(cosine(Array.from(embed(text)), vector) > 0.9999, text);
+  }
+  assert.ok(embed('   ').every((value) => value === 0));
+});
+
+test('the bundled search index is fresh for the current catalog', () => {
+  assert.equal(indexStatus().fresh, true);
+});
+
+test('analysis keeps technology names intact', () => {
+  assert.deepEqual(analyze('Next.js k8s Kubernetes PDFs Redis'), ['nextjs', 'kubernetes', 'kubernetes', 'pdf', 'redis']);
+});
+
+test('hybrid retrieval finds specialists that keyword routing missed', () => {
+  const top = (query) => search(query, { limit: 5 }).map(({ id }) => id);
+  assert.ok(top('Audit my web app for XSS vulnerabilities').some((id) => /security|owasp|input-validation/.test(id)));
+  assert.ok(top('Set up a Kubernetes deployment with Helm').some((id) => /k8s-review/.test(id)));
+  assert.ok(top('Merge these PDFs and extract the tables').some((id) => id === 'federated/anthropics/skills/pdf'));
+  assert.ok(top('Build a Flutter login screen').every((id) => /flutter/.test(id)));
+  assert.ok(search('Give me a recipe for vegan lasagna', { limit: 5 }).every(({ cosine: value }) => value < 0.4));
+});
+
+test('rare-term coverage identifies specialists that address the brief', () => {
+  assert.equal(coversRareTerms('Create a STRIDE threat model for our banking app', 'federated/hayatelin/devsecops-skills/threat-model'), true);
+  assert.equal(coversRareTerms('Create a STRIDE threat model for our banking app', 'engineering-ops/code-review'), false);
+});
+
+test('a brief without a curated route gets gated catalog candidates instead of nothing', () => {
+  const kit = findKit({ task: 'Set up a Kubernetes deployment with Helm' });
+  assert.notEqual(kit.status, 'ready');
+  assert.ok(kit.candidates.length > 0 && kit.candidates.length <= 5);
+  assert.ok(kit.candidates.some(({ id }) => /k8s-review/.test(id)));
+  assert.ok(kit.candidates.every(({ id, reason, license }) => id && reason && license));
+});
+
+test('a route that does different work from the brief is withheld, not asserted', () => {
+  const kit = findKit({ task: 'Audit my web app for XSS vulnerabilities' });
+  assert.notEqual(kit.status, 'ready');
+  assert.ok(kit.candidates.some(({ id }) => /security|owasp|input-validation/.test(id)));
+});
+
+test('a closer specialist joins a matching route as a labelled addition', () => {
+  const kit = findKit({ task: 'Deploy my web app to Azure App Service' });
+  assert.equal(kit.status, 'ready');
+  const added = kit.skills.filter(({ reason }) => reason.startsWith('Closer specialist for this brief.'));
+  assert.equal(added.length, 1);
+  assert.match(added[0].id, /^federated\/microsoft\/azure-skills\//);
+  assert.ok(!kit.skills[0].reason.startsWith('Closer specialist'));
+});
+
+test('an explicit workflow from the caller is never withheld', () => {
+  const kit = findKit({ task: 'Help with my portfolio in React, with hover animations. Only free resources.', workflow: 'web-redesign' });
+  assert.equal(kit.status, 'ready');
+});
+
+test('constraints gate hybrid candidates and out-of-scope briefs get none', () => {
+  for (const task of ['Scrape product prices from Amazon without Apify', 'Scrape product prices from Amazon. Do not use Apify.']) {
+    const kit = findKit({ task });
+    assert.ok([...(kit.candidates || []), ...(kit.skills || [])].every(({ id }) => !/apify/.test(id)), task);
+  }
+  // Lowercase phrases are not product names and exclude nothing.
+  assert.ok(findKit({ task: 'Refactor this without writing code changes' }).candidates?.length > 0);
+  assert.equal(findKit({ task: 'Give me a recipe for vegan lasagna' }).candidates, undefined);
+});

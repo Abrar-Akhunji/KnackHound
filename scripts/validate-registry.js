@@ -504,6 +504,25 @@ const WARNING_LABELS = {
   'resource-license-missing': 'resources without a license',
 };
 
+// --- Embedding model and search index ------------------------------------
+// Required wherever the repository contains the hybrid retriever that depends on them.
+if (fs.existsSync(path.join(repoRoot, 'lib', 'hybrid-search.js'))) {
+  const { createHash } = require('crypto');
+  const modelDir = path.join(repoRoot, 'models', 'potion-base-8M');
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(modelDir, 'manifest.json'), 'utf8'));
+    for (const [file, sha] of Object.entries(manifest.files || {})) {
+      const actual = createHash('sha256').update(fs.readFileSync(path.join(modelDir, file))).digest('hex');
+      if (actual !== sha) error(`models/potion-base-8M/${file} does not match its manifest checksum`);
+    }
+    if (!fs.existsSync(path.join(modelDir, 'LICENSE'))) error('models/potion-base-8M/LICENSE is missing');
+    const status = require('../lib/hybrid-search').indexStatus();
+    if (!status.fresh) error(`catalog/search-index is stale or missing (${status.reason || status.count + ' indexed, ' + status.expected + ' expected'}); run npm run build:index`);
+  } catch (caught) {
+    error('embedding model or search index unreadable: ' + caught.message);
+  }
+}
+
 const grouped = new Map();
 for (const { code, message } of warnings) {
   if (!grouped.has(code)) grouped.set(code, []);

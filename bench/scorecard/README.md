@@ -1,0 +1,54 @@
+# Routing scorecard
+
+516 stratified briefs across 18 areas (infrastructure, security, payments, ML, mobile, frontend, backend, data, engineering process, writing, content, media, office documents, automation), including 60 briefs that no catalog skill fits: 48 for stacks the catalog does not cover (Laravel, Godot, Solidity, Jenkins, Pulumi…) and 12 outside software altogether.
+
+```bash
+node bench/scorecard/run.mjs                 # print the scorecard
+node bench/scorecard/run.mjs --check         # fail on a regression against baseline.json (CI)
+node bench/scorecard/run.mjs --failures tune # list failing tune briefs while developing
+node bench/scorecard/run.mjs --write-baseline
+```
+
+## Gold labels
+
+Briefs are grouped. Every brief in a group shares one label: `accept` is a list of regular expressions over skill IDs, and any matching skill is a correct answer. `expect: none` means no skill fits, so READY is wrong and abstaining is right. `forbid` lists IDs that must never be returned. Before scoring, the runner checks that every `accept` pattern matches at least one routable skill; a pattern that matches nothing is a labeling error and stops the run.
+
+Labels were written from the catalog's skill descriptions before the hybrid retriever was tuned. They were not edited to match router output afterwards.
+
+## Splits
+
+The tune or test split of a brief comes from the first byte of the SHA-256 of its text, so nobody chooses it. Thresholds are calibrated on tune. `--failures` refuses to list test briefs, so the test split stays a fair measurement.
+
+## Metrics
+
+The runner scores the `find_kit` card an agent receives, in reading order: selected skills, then candidates, then alternative kits.
+
+| Metric | Meaning |
+| :--- | :--- |
+| Top-1 | The first returned skill is acceptable. |
+| Recall@5 | An acceptable skill is among the first five returned. |
+| READY correct | READY, and the kit includes an acceptable skill. |
+| False NO_MATCH | NO_MATCH with no acceptable candidate, although one exists. Lower is better. |
+| Confident wrong | READY without an acceptable skill, or READY on a brief nothing fits. Lower is better. |
+| READY precision | Share of READY answers that are correct. |
+| Correct abstain | On briefs nothing fits, the answer is not READY. |
+| Constraints | No returned skill matches a `forbid` pattern. |
+
+## Results
+
+Before the hybrid retriever (commit `7d4409e`) and after it, all 516 briefs:
+
+| Metric | Before | After |
+| :--- | ---: | ---: |
+| Top-1 | 51.3% | 68.2% |
+| Recall@5 | 54.8% | 87.9% |
+| READY correct | 35.1% | 43.6% |
+| False NO_MATCH ↓ | 28.9% | 5.5% |
+| Confident wrong ↓ | 17.1% | 8.1% |
+| READY precision | 64.5% | 82.6% |
+| Correct abstain | 90.0% | 90.0% |
+| Constraint adherence | 100% | 100% |
+
+The held-out test split alone after the change: top-1 63.8%, recall@5 88.3%, confident wrong 7.6%, correct abstain 95.8%.
+
+Limits: groups share labels, so a brief whose best answer differs from its group's is scored against the group. Several "top-1 misses" are kits where a curated process skill leads and the specialist follows it. The 60 no-fit briefs are judged only on not answering READY; returning candidates for them is allowed, because the calling agent judges candidates.
