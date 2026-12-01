@@ -43,3 +43,6 @@ bench/results-private/
 
 # Federated catalog mirror cache
 catalog/federated/mirror/
+
+# Opt-in feedback that may contain user-shared briefs (never commit)
+bench/scorecard/inbox.json

@@ -56,16 +56,56 @@ test('lock verifies exact selections, rejects altered pins and refuses overwrite
   assert.equal(readFileSync(path.join(dir,'knackhound.lock.json'),'utf8'),'user-owned');
 });
 
-test('feedback collection requires consent and an enabled operator sink', t => {
+test('feedback collection requires consent and an enabled operator sink', async t => {
   const old = process.env.KNACKHOUND_OUTCOME_FILE;
   delete process.env.KNACKHOUND_OUTCOME_FILE;
   t.after(()=>{if(old===undefined) delete process.env.KNACKHOUND_OUTCOME_FILE; else process.env.KNACKHOUND_OUTCOME_FILE=old;});
-  assert.throws(()=>reportOutcome({result:'useful'}),/consent/);
+  await assert.rejects(reportOutcome({result:'useful'}),/consent/);
   const args={consent:true,result:'useful',ids:[publicId]};
-  assert.equal(reportOutcome(args).recorded,false);
+  assert.equal((await reportOutcome(args)).recorded,false);
   const dest=path.join(temp(t),'outcomes.jsonl');
   process.env.KNACKHOUND_OUTCOME_FILE=dest;
-  assert.ok(reportOutcome(args).recorded);
+  assert.ok((await reportOutcome(args)).recorded);
   const saved=JSON.parse(readFileSync(dest,'utf8'));
   assert.deepEqual(Object.keys(saved).sort(),['date','ids','result']);
+});
+
+test('feedback records the pick and its rank, and a brief only when shared and scrubbed', async t => {
+  const old = process.env.KNACKHOUND_OUTCOME_FILE;
+  const dest = path.join(temp(t), 'outcomes.jsonl');
+  process.env.KNACKHOUND_OUTCOME_FILE = dest;
+  t.after(()=>{if(old===undefined) delete process.env.KNACKHOUND_OUTCOME_FILE; else process.env.KNACKHOUND_OUTCOME_FILE=old;});
+  const brief = 'Fix login for jane@example.com at https://intranet.acme.test, key sk-live-abcdef1234567890XYZ, call +1 415 555 0100, see /Users/jane/app';
+  const base = { consent: true, result: 'mixed', picked: publicId, offered: ['engineering-ops/code-review', publicId], status: 'ready', read: true };
+  await reportOutcome({ ...base, brief });
+  await reportOutcome({ ...base, brief, shareBrief: true });
+  const [first, second] = readFileSync(dest, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+  assert.equal(first.brief, undefined);
+  assert.equal(first.rank, 2);
+  assert.equal(first.read, true);
+  for (const secret of ['jane@example.com', 'intranet.acme.test', 'sk-live', '415 555', '/Users/jane']) assert.ok(!second.brief.includes(secret), secret);
+  assert.match(second.brief, /\[email\].*\[url\].*\[secret\].*\[number\].*\[path\]/);
+  await assert.rejects(reportOutcome({ ...base, picked: 'not/a-real-skill' }), /picked/);
+  await assert.rejects(reportOutcome({ ...base, offered: ['../../etc/passwd'] }), /offered/);
+});
+
+test('the outcome collector must be HTTPS and failures never throw to the agent', async t => {
+  const saved = { url: process.env.KNACKHOUND_OUTCOME_URL, file: process.env.KNACKHOUND_OUTCOME_FILE };
+  delete process.env.KNACKHOUND_OUTCOME_FILE;
+  t.after(() => {
+    for (const [key, name] of [['url', 'KNACKHOUND_OUTCOME_URL'], ['file', 'KNACKHOUND_OUTCOME_FILE']]) {
+      if (saved[key] === undefined) delete process.env[name]; else process.env[name] = saved[key];
+    }
+  });
+  const args = { consent: true, result: 'useful', ids: [publicId] };
+  process.env.KNACKHOUND_OUTCOME_URL = 'http://collector.example/outcomes';
+  assert.equal((await reportOutcome(args)).recorded, false);
+  process.env.KNACKHOUND_OUTCOME_URL = 'https://collector.example/outcomes';
+  const sent = [];
+  const ok = await reportOutcome(args, { fetchImpl: async (url, init) => { sent.push([String(url), init]); return new Response(null, { status: 204 }); } });
+  assert.equal(ok.recorded, true);
+  assert.equal(sent[0][1].redirect, 'error');
+  assert.deepEqual(Object.keys(JSON.parse(sent[0][1].body)).sort(), ['date', 'ids', 'result']);
+  const down = await reportOutcome(args, { fetchImpl: async () => { throw new Error('offline'); } });
+  assert.equal(down.recorded, false);
 });
