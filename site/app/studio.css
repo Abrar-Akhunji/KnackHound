@@ -2486,3 +2486,73 @@ body {
 @media(max-width:600px){.site-header nav.mobile-open{animation:mobile-nav-enter .32s cubic-bezier(.2,.8,.2,1) both}.site-header nav.mobile-open a{animation:mobile-link-enter .35s both}.site-header nav.mobile-open a:nth-child(2){animation-delay:.035s}.site-header nav.mobile-open a:nth-child(3){animation-delay:.07s}.site-header nav.mobile-open a:nth-child(4){animation-delay:.105s}.site-header nav.mobile-open a:nth-child(5){animation-delay:.14s}}
 @keyframes mobile-nav-enter{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0);opacity:1}}@keyframes mobile-link-enter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.button:not(.kinetic-action):hover,.icon-button:hover{transform:none}}
+
+/* Skill license, tier and quality badges */
+.skill-badges {
+  margin: 18px 0 6px;
+}
+.skill-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.skill-badge {
+  border: 1px solid #333;
+  border-radius: 999px;
+  color: #ddd;
+  font-size: 12px;
+  padding: 4px 11px;
+}
+.skill-badge span {
+  color: #888;
+  margin-right: 4px;
+}
+.skill-badge.is-good {
+  border-color: #3d6b4f;
+}
+.skill-badge.is-warn {
+  border-color: #7a5a2a;
+}
+.skill-quality-breakdown {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #aaa;
+}
+.skill-quality-breakdown summary {
+  cursor: pointer;
+}
+.skill-quality-breakdown dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 20px;
+  margin: 12px 0 8px;
+}
+.skill-quality-breakdown dt {
+  color: #888;
+}
+.skill-quality-breakdown dd {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skill-quality-breakdown meter {
+  width: 100%;
+  max-width: 120px;
+}
+.federated-install {
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.federated-install code {
+  white-space: nowrap;
+}
+.skill-quality-breakdown p {
+  color: #888;
+  margin: 0;
+}

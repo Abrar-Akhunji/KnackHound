@@ -13,6 +13,7 @@ import { isValidElement, Children } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CatalogArtwork } from "./CatalogArtwork";
+import { SkillBadges } from "./SkillBadges";
 import { domainNames, formatDate, skillTitle } from "@/lib/catalog";
 import type { SkillDetail } from "@/lib/registry";
 import {
@@ -56,7 +57,7 @@ function sourceField(
 }
 
 export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
-  const { skill, instructions, provenance } = detail;
+  const { skill, instructions, provenance, quality } = detail;
   const { credit } = skill;
   const sourceUrl = credit?.href;
   const catalogPath = skill.path.split("/").map(encodeURIComponent).join("/");
@@ -128,6 +129,7 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
         </p>
         <h1>{skillTitle(skill.displayName)}</h1>
         <p className="detail-description">{skill.description}</p>
+        <SkillBadges license={license} quality={quality} />
         {sourceUrl && (
           <a href={sourceUrl} target="_blank" rel="noreferrer" className="detail-source-link">
             View original source <ArrowUpRight size={15} />

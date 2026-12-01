@@ -70,6 +70,7 @@ for (let i = 0; i < argv.length; i += 1) {
   else if (arg === '--featured') flags.featured = true;
   else if (arg === '--all') flags.all = true;
   else if (arg === '--force') flags.force = true;
+  else if (arg === '--include-scripts') flags.includeScripts = true;
   else if (arg === '--verbose') flags.verbose = true;
   else if (arg === '--intent-json') { flags.intentJson = flagValue(i, arg); i += 1; }
   else if (arg === '--workflow') { flags.workflow = flagValue(i, arg); i += 1; }
@@ -372,6 +373,31 @@ switch (command) {
     break;
   }
 
+  case 'add': {
+    // Install one skill into the project in the skills-CLI layout (default .agents/skills/<name>).
+    const targets = require('../lib/export-layout');
+    const id = positional[0];
+    if (!id || positional.length > 1) fail(`usage: knackhound add <skill-id> [--target <${Object.keys(targets).join('|')}>] [--out dir] [--force] [--include-scripts]`);
+    flags.target ||= 'agents';
+    if (!Object.hasOwn(targets, flags.target)) fail(`unknown target: ${flags.target}`);
+    if (id.startsWith('federated/')) {
+      const { installFederated } = require('../lib/skill-install');
+      const outRoot = path.resolve(flags.out || process.cwd(), targets[flags.target]);
+      try {
+        const result = await installFederated(id, { outRoot, force: Boolean(flags.force), includeScripts: Boolean(flags.includeScripts) });
+        if (flags.json) console.log(JSON.stringify(result, null, 2));
+        else {
+          console.log(`${bold('Installed')} ${result.id} (${result.license}) → ${path.relative(process.cwd(), result.dest) || result.dest}`);
+          console.log(`  ${result.files.length} files, pinned to ${require('../lib/federation').getFederatedSkill(id).upstream.commit.slice(0, 12)}`);
+          if (result.skippedScripts.length) console.log(`  skipped scripts: ${result.skippedScripts.join(', ')} (pass --include-scripts after reviewing them)`);
+          console.log('  Third-party content: review it before relying on it.');
+        }
+      } catch (error) { fail(error.message); }
+      break;
+    }
+    flags.ids = id;
+  }
+  // falls through: curated skills use the export path, with its staging and ownership checks
   case 'export': {
     const targets = require('../lib/export-layout');
     const { mayDeliver } = require('../lib/catalog-policy');
@@ -677,6 +703,7 @@ Usage:
   knackhound resources [category] [query]          Browse the resource catalog
   knackhound scan [directory] [--json]             Recommend skills for a project
   knackhound validate [--verbose]                  Verify registries against disk
+  knackhound add <skill-id> [--target agents] [--force] Install one skill (.agents/skills/<name>)
   knackhound find "<brief>" [--workflow id | --intent-json json] [--json]
                                                     Select a kit without installing files
   knackhound find-motion "<visual brief>"          Search Motion Playbook examples

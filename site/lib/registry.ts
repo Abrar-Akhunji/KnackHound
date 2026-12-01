@@ -146,11 +146,69 @@ export const stats = {
   categories: resourcesFile.categories.length,
 };
 
+export type Quality = {
+  /** Composite rank from lib/skill-rank.js, as 0–100. */
+  score: number;
+  components: Record<string, number>;
+  deliverable: boolean;
+  tier: "Curated" | "Reviewed" | "Auto-verified" | "Metadata only";
+};
+
 export type SkillDetail = {
   skill: Skill;
   instructions: string;
   provenance: Record<string, unknown> | null;
+  quality: Quality;
 };
+
+const { rankSkill } = require("../../lib/skill-rank") as {
+  rankSkill(skill: unknown): { rank: number; components: Record<string, number> };
+};
+const { mayDeliver } = require("../../lib/catalog-policy") as { mayDeliver(skill: unknown): boolean };
+
+function quality(skill: unknown, deliverable: boolean, tier: Quality["tier"]): Quality {
+  const { rank, components } = rankSkill(skill);
+  return { score: Math.round(rank * 100), components, deliverable, tier: deliverable ? tier : "Metadata only" };
+}
+
+export type FederatedSkill = {
+  id: string;
+  title: string;
+  description: string;
+  license: string;
+  url: string;
+  upstream: { repo: string; path: string; commit: string; url: string };
+  stage: string;
+  tools: string[];
+  files: { name: string; kind: string }[];
+  scanFlags: string[];
+  lastVerified: string | null;
+  quality: Quality;
+};
+
+type FederatedEntry = {
+  id: string; title?: string; name?: string; description?: string; license: string; url: string; stage?: string;
+  tools?: string[]; reviewTier?: string; upstream: FederatedSkill["upstream"]; lastVerified?: string;
+  skillAssets?: { name: string; kind: string }[]; scan?: { flags?: string[] };
+};
+
+/** Every federated skill an agent can be routed to: licensed, pinned and passing its trust scan. */
+export const federatedSkills: FederatedSkill[] = (require("../../lib/federation") as {
+  listFederated(): FederatedEntry[];
+}).listFederated().map((entry) => ({
+  id: entry.id,
+  title: entry.title || entry.name || entry.id.split("/").at(-1)!,
+  description: entry.description || "",
+  license: entry.license,
+  url: entry.url,
+  upstream: entry.upstream,
+  stage: entry.stage || "build",
+  tools: entry.tools || [],
+  files: (entry.skillAssets || []).map(({ name, kind }) => ({ name, kind })),
+  scanFlags: entry.scan?.flags || [],
+  lastVerified: entry.lastVerified || null,
+  quality: quality(entry, true, entry.reviewTier === "reviewed" ? "Reviewed" : "Auto-verified"),
+}));
 
 export function getSkillDetail(id: string): SkillDetail | null {
   const skill = skills.find((entry) => entry.id === id);
@@ -164,11 +222,13 @@ export function getSkillDetail(id: string): SkillDetail | null {
   const provenance = fs.existsSync(sourceFile) ? JSON.parse(fs.readFileSync(sourceFile, "utf8")) : null;
   if (provenance) delete provenance.originalPath;
 
+  const deliverable = mayDeliver(skill);
   return {
     skill,
-    instructions: require("../../lib/catalog-policy").mayDeliver(id)
+    instructions: deliverable
       ? require("../../lib/kit-reader").readEntry(repoRoot, id).instructions : "Metadata only. Permission to distribute these instructions has not been verified.",
     provenance,
+    quality: quality(skill, deliverable, "Curated"),
   };
 }
 
