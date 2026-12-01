@@ -24,7 +24,8 @@
     "verify:upstream": "python3 scripts/import-skills.py --check",
     "serve": "node bin/http-server.js",
     "bench": "node bench/review.mjs",
-    "gat": "node bench/gat/run.mjs"
+    "gat": "node bench/gat/run.mjs",
+    "bench:adversarial": "node bench/adversarial/run.mjs"
   },
   "keywords": [
     "ai-agent",
