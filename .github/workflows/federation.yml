@@ -15,7 +15,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,24 +23,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch repository signals (stars, last push, archived)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-repo-signals.js
       - name: Refresh reviewed upstream pins
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SKILLSMP_API_KEY: ${{ secrets.SKILLSMP_API_KEY }}
         run: |
-          node scripts/refresh-federation.js federation-snapshot.json 2> federation-report.json
-          cat federation-report.json
+          node scripts/refresh-federation.js --write 2> federation-report.json
+          cp catalog/federated/snapshot.json federation-snapshot.json
           {
             echo '### Federation refresh'
             echo ''
             echo '```json'
-            cat federation-report.json
+            node -e "const r=require('./federation-report.json');console.log(JSON.stringify({funnel:r.funnel.totals,changed:r.changedCount},null,1))"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild the search index and score the refreshed catalog
+        run: |
+          npm run build:index
+          npm run validate
+          {
+            echo ''
+            echo '### Scorecard on the refreshed catalog'
+            echo ''
+            node bench/scorecard/run.mjs --json scorecard.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      # The refreshed catalog is reviewed by a person before it is committed; nothing is pushed here.
       - uses: actions/upload-artifact@v4
         with:
           name: federation-metadata
           path: |
             federation-snapshot.json
             federation-report.json
+            catalog/federated/repo-signals.json
+            catalog/search-index/
+            scorecard.json
           retention-days: 14

@@ -76,3 +76,29 @@ test('constraints gate hybrid candidates and out-of-scope briefs get none', () =
   assert.ok(findKit({ task: 'Refactor this without writing code changes' }).candidates?.length > 0);
   assert.equal(findKit({ task: 'Give me a recipe for vegan lasagna' }).candidates, undefined);
 });
+
+test('catalog counts reconcile with the search index and the rank stays bounded', () => {
+  const { catalogCounts } = require('../lib/catalog-counts');
+  const { documents } = require('../lib/hybrid-search');
+  const counts = catalogCounts();
+  const docs = documents();
+  assert.equal(counts.deliverable, docs.length);
+  assert.equal(counts.indexed, counts.curated.total + counts.federated.indexed);
+  assert.ok(docs.every(({ rank }) => rank >= 0 && rank <= 1));
+});
+
+test('rank treats missing signals as neutral and penalizes archived repositories', () => {
+  const { rankSkill } = require('../lib/skill-rank');
+  const entry = { id: 'federated/a/b/c', status: 'approved', reviewTier: 'auto-verified', trustScore: 80,
+    validity: { checks: { a: true, b: true } }, quality: { points: 4, maxPoints: 4 }, upstream: { repo: 'a/b' } };
+  const now = Date.parse('2026-12-01');
+  const unknown = rankSkill(entry, { repos: {}, usageSignals: {}, now });
+  assert.equal(unknown.components.recency, 0.5);
+  assert.equal(unknown.components.popularity, 0.5);
+  const fresh = rankSkill(entry, { repos: { 'a/b': { stars: 5000, pushedAt: '2026-11-20', archived: false } }, usageSignals: {}, now });
+  const archived = rankSkill(entry, { repos: { 'a/b': { stars: 5000, pushedAt: '2026-11-20', archived: true } }, usageSignals: {}, now });
+  assert.ok(fresh.rank > unknown.rank && archived.rank < fresh.rank);
+  // Two reports barely move the usage component; it is shrunk towards neutral.
+  const few = rankSkill(entry, { repos: {}, usageSignals: { 'federated/a/b/c': { useful: 2 } }, now });
+  assert.ok(few.components.usage < 0.6);
+});

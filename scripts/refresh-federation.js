@@ -10,6 +10,7 @@ const {
   expandedTopicQueries,
   maxInventory,
   refreshCatalog,
+  refreshPacing,
   retagSnapshot,
 } = require('../lib/federation-refresh');
 const { mirrorPath, readMirror, readSnapshot, snapshotPath } = require('../lib/federation');
@@ -75,6 +76,7 @@ async function main() {
     awesomeRepoLimit: 120,
     skipSkillsSh: true,
     inventoryLimit: maxInventory,
+    pacing: refreshPacing,
   });
   const next = await refreshCatalog({ reviewed: reviewed.entries, previous, adapters, mirror, autoVerify: true });
   const json = JSON.stringify(next, null, 2) + '\n';

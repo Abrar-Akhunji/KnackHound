@@ -646,8 +646,13 @@ switch (command) {
   case 'stats': {
     const licenses = {};
     for (const skill of skills) licenses[skill.license] = (licenses[skill.license] || 0) + 1;
+    const counts = require('../lib/catalog-counts').catalogCounts();
     console.log(`\n${bold('Library summary')}\n`);
-    console.log(`  skills      ${skills.length} (${skills.filter((s) => s.featured).length} featured)`);
+    console.log(`  indexed     ${counts.indexed} skills (${counts.curated.total} curated, ${counts.federated.indexed} federated)`);
+    console.log(`  deliverable ${counts.deliverable} skills with verified licenses and pinned content`);
+    console.log(`              ${counts.federated.metadataOnly} federated metadata-only, ${counts.federated.quarantined} quarantined`);
+    console.log(`  curated     ${skills.length} (${skills.filter((s) => s.featured).length} featured, ${counts.curated.deliverable} deliverable)`);
+    console.log(`  motion      ${counts.motion} Motion Playbook entries`);
     console.log(`  domains     ${domains.length}`);
     console.log(`  resources   ${resources.length} in ${resourcesFile.categories.length} categories`);
     console.log(`  generated   ${skillsFile.generatedAt}\n`);

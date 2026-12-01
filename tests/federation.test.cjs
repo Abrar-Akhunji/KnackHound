@@ -508,3 +508,17 @@ test('Stage 1b repo-level license evidence approves clean repos and blocks vendo
   const customRejected = byId.get('federated/owner/remotion-custom/alpha-skill');
   assert.equal(customRejected.status, 'metadata-only');
 });
+
+test('discovery paces queries per source to stay inside published rate limits', async () => {
+  const { createAdapters } = require('../lib/federation-refresh');
+  const waits = [];
+  const fetchImpl = async (url) => new Response(JSON.stringify(String(url).includes('search/code') ? { items: [] } : { items: [] }), { status: 200 });
+  const adapters = createAdapters({
+    fetchImpl, env: { GITHUB_TOKEN: 'test' }, repositories: [], topicQueries: ['a', 'b', 'c'], codeQueries: ['x', 'y'],
+    awesomeLists: [], skillsmpQueries: [], skipSkillsSh: true,
+    pacing: { 'github-code': 6500, 'github-topic': 2100 }, sleep: async (ms) => { waits.push(ms); },
+  });
+  await adapters.discover();
+  assert.deepEqual(waits.filter((ms) => ms === 2100).length, 2);
+  assert.deepEqual(waits.filter((ms) => ms === 6500).length, 1);
+});
