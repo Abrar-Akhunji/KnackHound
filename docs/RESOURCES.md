@@ -2,13 +2,13 @@
 
 Generated from `registry/resources.json` on 2026-11-17. Do not edit by hand: run `npm run build:registry && npm run docs`.
 
-164 developer resources across 11 categories. These are links and references, not vendored code.
+168 developer resources across 11 categories. These are links and references, not vendored code.
 
 | Category | Entries |
 | :--- | ---: |
 | [Agent Workflows & Skill Ecosystems](#agent-workflows) `agent-workflows` | 20 |
 | [Architecture, Code Quality & Dead Code](#architecture-code-quality) `architecture-code-quality` | 19 |
-| [Automation, Scraping & Leads](#automation-scraping) `automation-scraping` | 10 |
+| [Automation, Scraping & Leads](#automation-scraping) `automation-scraping` | 14 |
 | [Backend, Databases & Data](#backend-data) `backend-data` | 18 |
 | [Design, UI & Motion](#design-ui) `design-ui` | 27 |
 | [Frontend Platform & Performance](#frontend) `frontend` | 20 |
@@ -93,6 +93,10 @@ Source file: `resources/automation-scraping.json`
 | [Trigger.dev](https://trigger.dev/) | background-jobs | freemium | Apache-2.0 | Background jobs and durable workflows for TypeScript. |
 | [Inngest](https://www.inngest.com/) | background-jobs | freemium | Apache-2.0 | Event-driven durable functions with steps and retries. |
 | [Temporal](https://temporal.io/) | workflow-engine | freemium | MIT | Durable execution platform for long-running workflows. |
+| [Awesome Open GEO](https://github.com/cloudapp-dev/awesome-open-geo) | collection | free | CC0-1.0 list. Linked tools carry their own licenses. | Cloudapp Dev's directory of open-source generative engine optimization tools, standards, and research. |
+| [Google Search Central guide to generative AI](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | docs | free | CC BY 4.0 text. Apache-2.0 code samples where indicated. | Google's guidance on eligibility and content quality for generative AI features in Google Search. |
+| [SEO Audit by Corey Haines](https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit) | skill | free | MIT | The Marketing Skills workflow for technical and on-page SEO diagnosis, including crawling, indexation, and audit prioritization. |
+| [AI SEO by Corey Haines](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo) | skill | free | MIT | The Marketing Skills workflow for extractable answers, citation accuracy, and AI search visibility measurement. |
 
 <a id="backend-data"></a>
 

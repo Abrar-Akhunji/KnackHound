@@ -1,6 +1,6 @@
 # SkillKit
 
-Describe the work to your agent. SkillKit selects a small set of instructions, reference links and checks from **192 skills and 164 resources across 14 domains**. Discovery writes zero files to the consuming project. You can request a single asset or a lockfile.
+Describe the work to your agent. SkillKit selects instructions, references, and checks from **192 skills and 168 resources across 14 domains**. For web motion, search **237 Motion Playbook entries** and retrieve their implementation prompts and source credits. Discovery writes zero files to the consuming project. You can request a single asset or a lockfile. [SkillKit website](https://skilllkit.vercel.app/)
 
 ## Start with one task
 
@@ -29,6 +29,10 @@ node bin/vibe-skills.js find "Trim my interview footage"
 ```
 
 The CLI runs with Node.js 18+. To host MCP locally, use Node.js 20+, run `npm ci` once in a separate SkillKit checkout, then `npm run serve`. Use `http://127.0.0.1:3737/api/mcp` from a local client. For cloud clients, the operator must make the service reachable over HTTPS. The standalone server also serves a short web-reader guide at `/llms.txt` and the task API at `/api/kit`. The website adds the interactive finder. [Connection options and examples](docs/WORKFLOWS.md)
+
+## Motion Playbook
+
+Search the Playbook with `skillkit find-motion "<visual brief>"` or the MCP tool `find_motion`. Read a result's default prompt, preview path, and source credit with `skillkit get-motion <id>` or `get_motion`. The catalog includes 221 runnable demos and 16 concepts. [Motion workflow](docs/WORKFLOWS.md#find-a-web-animation-or-component)
 
 ## Install a selected skill
 
@@ -88,4 +92,4 @@ On the frozen 40-brief holdout, SkillKit returned six fully usable kits, respect
 
 ## Atlas snapshot
 
-2,906 unique public candidates discovered, 2,803 parsed, 2,551 unique after deduplication, 2,127 license-eligible (freely redistributable with attribution under Stage 1b skill-directory, frontmatter, and verified clean single-license repo-root rules), 2,632 valid documents, 2,375 structural-quality passed, 1,665 approved & text-mirrored (`6` reviewed / `4` routable, `1,659` auto-verified / `1,563` routable, total `1,567` content-deliverable/routable), 911 metadata-only links, and 227 quarantined. Curated `192` skills and `164` resources stay the highest trust tier; bundled scripts are never mirrored or executed. [Source rules](docs/SOURCES.md) · [Inference policy](docs/INFERENCE.md) · [Per-source funnel](catalog/federated/snapshot.json)
+2,906 unique public candidates discovered, 2,803 parsed, 2,551 unique after deduplication, 2,127 license-eligible (freely redistributable with attribution under Stage 1b skill-directory, frontmatter, and verified clean single-license repo-root rules), 2,632 valid documents, 2,375 structural-quality passed, 1,665 approved & text-mirrored (`6` reviewed / `4` routable, `1,659` auto-verified / `1,563` routable, total `1,567` content-deliverable/routable), 911 metadata-only links, and 227 quarantined. Curated `192` skills and `168` resources stay the highest trust tier; bundled scripts are never mirrored or executed. [Source rules](docs/SOURCES.md) · [Inference policy](docs/INFERENCE.md) · [Per-source funnel](catalog/federated/snapshot.json)

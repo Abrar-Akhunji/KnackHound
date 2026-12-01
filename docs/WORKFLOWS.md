@@ -74,6 +74,18 @@ Tell your agent, “Prepare the portfolio for a staging release and run smoke te
 
 The agent should identify the delivery target, run the project checks, and document the candidate revision, health checks, and rollback procedure. Keep the release preparation separate from any production action requiring authorization. A request that explicitly combines building and deploying can return both workflows.
 
+## Find a web animation or component
+
+Describe the visible behavior in your reference and the desired interaction. In MCP, use `find_motion` with `query` and, where needed, `interaction`, `includeTech` or `excludeTech`. Keep your site's framework separate from the implementation requirements for the animation. Use `get_motion` with one result ID to retrieve the default prompt, technique, dependencies and attribution. Directly supported web motion briefs can also produce motion IDs in `find_kit` and references in the expanded kit.
+
+```sh
+node bin/vibe-skills.js find-motion "scroll-driven text reveal"
+node bin/vibe-skills.js get-motion scroll-text-fill
+curl --get http://127.0.0.1:3737/api/kit --data-urlencode 'motion=scroll-text-fill' --data-urlencode 'format=markdown'
+```
+
+The website's `/playbook/<id>` page links to the supplied demo when available. Concept entries provide implementation prompts and can be identified by their preview status. The generated catalog contains reference metadata and default prompts. Preview code and third-party libraries are delivered by the Playbook source package under their recorded terms.
+
 ## When the brief is incomplete
 
 If the user supplied only a role or hasn’t stated a task, the router asks what they want to do. For a vague request, it can return one focused clarification. The agent should reuse the original brief and the answer together. When the purpose is clear and the catalog has no curated route, send an empty action list with the deliverables and topics. SkillKit returns up to three relevant skills and three resources, or an empty list when the catalog has no fit.

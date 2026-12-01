@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-11-17",
-  "count": 164,
+  "count": 168,
   "categories": [
     {
       "id": "agent-workflows",
@@ -19,7 +19,7 @@
       "id": "automation-scraping",
       "name": "Automation, Scraping & Leads",
       "path": "resources/automation-scraping.json",
-      "count": 10
+      "count": 14
     },
     {
       "id": "backend-data",
@@ -873,6 +873,82 @@
         "workflows",
         "durable",
         "distributed"
+      ],
+      "category": "automation-scraping"
+    },
+    {
+      "id": "awesome-open-geo",
+      "name": "Awesome Open GEO",
+      "url": "https://github.com/cloudapp-dev/awesome-open-geo",
+      "type": "collection",
+      "pricing": "free",
+      "license": "CC0-1.0 list. Linked tools carry their own licenses.",
+      "description": "Cloudapp Dev's directory of open-source generative engine optimization tools, standards, and research.",
+      "why": "Compare crawler access, agent-readable site formats, and citation monitoring tools before choosing an approach.",
+      "tags": [
+        "geo",
+        "aeo",
+        "ai search",
+        "seo",
+        "crawler access",
+        "llms.txt"
+      ],
+      "category": "automation-scraping"
+    },
+    {
+      "id": "google-ai-search-guide",
+      "name": "Google Search Central guide to generative AI",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "type": "docs",
+      "pricing": "free",
+      "license": "CC BY 4.0 text. Apache-2.0 code samples where indicated.",
+      "description": "Google's guidance on eligibility and content quality for generative AI features in Google Search.",
+      "why": "Check which practices Google documents for AI features and which work is part of ordinary Search.",
+      "tags": [
+        "geo",
+        "aeo",
+        "ai search",
+        "seo",
+        "google",
+        "indexing"
+      ],
+      "category": "automation-scraping"
+    },
+    {
+      "id": "marketing-skills-seo-audit",
+      "name": "SEO Audit by Corey Haines",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit",
+      "type": "skill",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "The Marketing Skills workflow for technical and on-page SEO diagnosis, including crawling, indexation, and audit prioritization.",
+      "why": "Use the current upstream checklist when auditing a site or investigating a decline in organic search visibility.",
+      "tags": [
+        "seo",
+        "technical seo",
+        "audit",
+        "indexing",
+        "search"
+      ],
+      "category": "automation-scraping"
+    },
+    {
+      "id": "marketing-skills-ai-seo",
+      "name": "AI SEO by Corey Haines",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo",
+      "type": "skill",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "The Marketing Skills workflow for extractable answers, citation accuracy, and AI search visibility measurement.",
+      "why": "Read the upstream content and platform references when working on answer engine or generative engine optimization.",
+      "tags": [
+        "ai seo",
+        "seo",
+        "aeo",
+        "geo",
+        "citations",
+        "ai search",
+        "llms.txt"
       ],
       "category": "automation-scraping"
     },

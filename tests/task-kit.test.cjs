@@ -65,7 +65,11 @@ test('CLI, web API, and Streamable HTTP MCP return the same kit without project 
   const client = new Client({ name: 'task-kit-test', version: '1' });
   try {
     await client.connect(new StreamableHTTPClientTransport(url, { fetch }));
-    assert.deepEqual((await client.listTools()).tools.map((s) => s.name).sort(), ['explain_match', 'find_kit', 'get_kit', 'get_resource', 'get_skill', 'read_skill_file', 'report_outcome']);
+    assert.deepEqual((await client.listTools()).tools.map((s) => s.name).sort(), ['explain_match', 'find_kit', 'find_motion', 'get_kit', 'get_motion', 'get_resource', 'get_skill', 'read_skill_file', 'report_outcome']);
+    const motion = await client.callTool({ name: 'find_motion', arguments: { query: 'curved image carousel', interaction: 'drag' } });
+    assert.equal(motion.structuredContent.matches[0].id, 'curved-carousel');
+    const example = await client.callTool({ name: 'get_motion', arguments: { id: 'curved-carousel' } });
+    assert.match(example.structuredContent.prompt, /^# Implement: Curved Image Carousel/);
     const result = await client.callTool({ name: 'find_kit', arguments: { task: brief } });
     const card = result.structuredContent;
     assert.deepEqual(card, require('../lib/kit-cards').findKitCards({ task: brief }));

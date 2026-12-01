@@ -108,5 +108,77 @@
     "description": "Durable execution platform for long-running workflows.",
     "why": "The heavyweight option when workflow state must survive failures.",
     "tags": ["workflows", "durable", "distributed"]
+  },
+  {
+    "id": "awesome-open-geo",
+    "name": "Awesome Open GEO",
+    "url": "https://github.com/cloudapp-dev/awesome-open-geo",
+    "type": "collection",
+    "pricing": "free",
+    "license": "CC0-1.0 list. Linked tools carry their own licenses.",
+    "description": "Cloudapp Dev's directory of open-source generative engine optimization tools, standards, and research.",
+    "why": "Compare crawler access, agent-readable site formats, and citation monitoring tools before choosing an approach.",
+    "tags": [
+      "geo",
+      "aeo",
+      "ai search",
+      "seo",
+      "crawler access",
+      "llms.txt"
+    ]
+  },
+  {
+    "id": "google-ai-search-guide",
+    "name": "Google Search Central guide to generative AI",
+    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "type": "docs",
+    "pricing": "free",
+    "license": "CC BY 4.0 text. Apache-2.0 code samples where indicated.",
+    "description": "Google's guidance on eligibility and content quality for generative AI features in Google Search.",
+    "why": "Check which practices Google documents for AI features and which work is part of ordinary Search.",
+    "tags": [
+      "geo",
+      "aeo",
+      "ai search",
+      "seo",
+      "google",
+      "indexing"
+    ]
+  },
+  {
+    "id": "marketing-skills-seo-audit",
+    "name": "SEO Audit by Corey Haines",
+    "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit",
+    "type": "skill",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "The Marketing Skills workflow for technical and on-page SEO diagnosis, including crawling, indexation, and audit prioritization.",
+    "why": "Use the current upstream checklist when auditing a site or investigating a decline in organic search visibility.",
+    "tags": [
+      "seo",
+      "technical seo",
+      "audit",
+      "indexing",
+      "search"
+    ]
+  },
+  {
+    "id": "marketing-skills-ai-seo",
+    "name": "AI SEO by Corey Haines",
+    "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo",
+    "type": "skill",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "The Marketing Skills workflow for extractable answers, citation accuracy, and AI search visibility measurement.",
+    "why": "Read the upstream content and platform references when working on answer engine or generative engine optimization.",
+    "tags": [
+      "ai seo",
+      "seo",
+      "aeo",
+      "geo",
+      "citations",
+      "ai search",
+      "llms.txt"
+    ]
   }
 ]

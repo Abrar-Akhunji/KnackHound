@@ -37,6 +37,7 @@ const TARGETS = require('../lib/export-layout');
 const { inputSchema } = require('../lib/task-kit');
 const { discoverKitCards, getKit, cardInputSchema, getKitSchema } = require('../lib/kit-cards');
 const delivery = require('../lib/kit-delivery');
+const { findMotion, getMotion } = require('../lib/motion-catalog');
 const { mayDeliver } = require('../lib/catalog-policy');
 const { curatedInventory } = require('../lib/curated-assets');
 
@@ -123,6 +124,26 @@ const tools = [
   },
   { name: 'get_kit', description: 'Expand a kit returned by find_kit. Pass its exact kitId and the original routing request.',
     inputSchema: getKitSchema },
+  {
+    name: 'find_motion',
+    description: 'Find web animations and interactive components from Motion Playbook by visual intent. Pass required and forbidden technologies separately from the visual query. Project framework and example technology can differ.',
+    inputSchema: {
+      type: 'object', additionalProperties: false,
+      properties: {
+        query: { type: 'string', maxLength: 2000 },
+        group: { enum: ['motion', '3d', 'webgl', 'dither', 'type', 'ui', 'gallery', 'sections', 'scroll'] },
+        interaction: { enum: ['auto', 'pointer', 'scroll', 'click', 'drag', 'keyboard'] },
+        includeTech: { type: 'array', maxItems: 8, items: { type: 'string', minLength: 1, maxLength: 80 } },
+        excludeTech: { type: 'array', maxItems: 8, items: { type: 'string', minLength: 1, maxLength: 80 } },
+        limit: { type: 'integer', minimum: 1, maximum: 10 },
+      },
+    },
+  },
+  {
+    name: 'get_motion',
+    description: 'Read the default implementation prompt, preview link, dependencies, and recorded attribution for one exact Motion Playbook ID.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 150 } }, required: ['id'], additionalProperties: false },
+  },
   { name: 'explain_match', description: 'Explain selected and rejected matches and coverage gaps.', inputSchema },
   { name: 'get_resource', description: 'Look up one resource by exact ID and inspect its terms and purpose.',
     inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 150 } }, required: ['id'], additionalProperties: false } },
@@ -246,6 +267,11 @@ async function callTool(name, args, remote, root, endpoint) {
   switch (name) {
     case 'find_kit':
       return require('../lib/kit-cards').discoveryResult(await discoverKitCards(args));
+    case 'find_motion': return textResult(findMotion(args));
+    case 'get_motion': {
+      const entry = getMotion(args.id);
+      return entry ? textResult(entry) : errorResult('Unknown Motion Playbook ID.');
+    }
     case 'get_kit':
       return textResult(getKit(args));
 
@@ -382,8 +408,8 @@ async function callTool(name, args, remote, root, endpoint) {
   }
 }
 
-const remoteNames = new Set(['find_kit', 'get_kit', 'get_skill', 'read_skill_file', 'explain_match', 'get_resource', 'report_outcome']);
-const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. The kit is read-only.';
+const remoteNames = new Set(['find_kit', 'get_kit', 'find_motion', 'get_motion', 'get_skill', 'read_skill_file', 'explain_match', 'get_resource', 'report_outcome']);
+const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. For web motion, use the motion IDs on the card or call find_motion, then use get_motion for the implementation prompt and preserve the recorded attribution. The kit is read-only.';
 
 const validator = new AjvJsonSchemaValidator();
 const validators = new Map(tools.map((tool) => [tool.name, validator.getValidator(tool.inputSchema)]));
@@ -391,7 +417,7 @@ const validators = new Map(tools.map((tool) => [tool.name, validator.getValidato
 function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
   const activeTools = remote ? tools.filter((tool) => remoteNames.has(tool.name)).map((tool) =>
     tool.name === 'get_skill' ? { ...tool, description: 'Read one exact skill ID, its provenance and a preview of supporting file names.' } : tool) : tools;
-  const guidance = remote ? remoteInstructions : instructions;
+  const guidance = remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.';
   const server = new Server(
     { name: 'vibe-skills', version: require('../package.json').version },
     {

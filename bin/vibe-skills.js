@@ -540,6 +540,14 @@ switch (command) {
     } else console.log(JSON.stringify(require('../lib/focused-skill').focusedSkill(await delivery.getSkill(id), flags.focus)));
     break;
   }
+  case 'find-motion':
+  case 'get-motion': {
+    const { findMotion, getMotion } = require('../lib/motion-catalog');
+    const result = command === 'find-motion' ? findMotion({ query: positional.join(' ') }) : getMotion(positional[0]);
+    if (!result) fail('Unknown Motion Playbook ID.');
+    else console.log(JSON.stringify(result, null, 2));
+    break;
+  }
   case 'use':
   case 'handoff':
   case 'explain':
@@ -661,6 +669,8 @@ Usage:
   vibe-skills validate [--verbose]                  Verify registries against disk
   vibe-skills find "<brief>" [--workflow id | --intent-json json] [--json]
                                                     Select a kit without installing files
+  vibe-skills find-motion "<visual brief>"          Search Motion Playbook examples
+  vibe-skills get-motion <id>                       Read a prompt and its recorded source credit
   vibe-skills find-kit "<brief>"                    Print compact cards for the brief
   vibe-skills get-kit <kit-id> "<brief>"             Expand a card using the original routing arguments
   vibe-skills recommend [task] [--workflow id | --intent-json json] [--stack stack] [--json]
