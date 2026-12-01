@@ -28,6 +28,7 @@ type Kit = {
   resources?: { id: string; name: string; url: string; why: string; pricing: string }[];
   stages?: { id: string; outcome?: string; check: string; skills: string[]; resources: string[] }[];
   alternatives?: CandidateCard[];
+  candidates?: { id: string; reason: string; license: string }[];
   next?: string;
 };
 
@@ -173,6 +174,10 @@ export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: s
                   <Button label="Prepare kit for a text-only chat" variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
               </Stack>}
               {Boolean(kit?.gaps?.length) && <ul>{kit?.gaps?.map(g => <li key={g}>{g}</li>)}</ul>}
+              {Boolean(kit?.candidates?.length) && <section>
+                <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidates to judge · {kit?.candidates?.length}</h3>
+                <ul>{kit?.candidates?.map((item) => <li key={item.id}><code>{item.id}</code> · {item.license}<br />{item.reason}</li>)}</ul>
+              </section>}
               {Boolean(alternatives.length) && <section>
                 <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidate alternatives · {alternatives.length}</h3>
                 <Stack gap={2}>{alternatives.map((alt) => <Button key={alt.kitId} label={alt.title} variant="secondary"
@@ -208,7 +213,7 @@ export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: s
               Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Read the active stage’s skill via get_skill (compact: true, focus: brief), call get_kit only if you need truncated checks expanded, and verify every check.
             </code>
             <CopyButton
-              value="Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if KnackHound reports gaps or no_match, state what is missing and continue only within covered parts."
+              value="Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if KnackHound reports gaps or no_match, state what is missing and continue only within covered parts. If it lists candidates, read one with get_skill only when it clearly fits the brief."
               label="Copy project rule"
             />
             <a className="text-link" href="https://github.com/abrar225/KnackHound/blob/main/docs/WORKFLOWS.md">Local stdio setup</a>

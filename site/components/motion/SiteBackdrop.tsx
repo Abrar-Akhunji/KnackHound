@@ -3,14 +3,16 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const colors = ["#a5b67c", "#9d95c7", "#82a9a0"];
+const colors = ["#ff8a4c", "#c9b8a0", "#8f8577"];
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
 
 type Point = { x: number; y: number };
 
 export function SiteBackdrop() {
-  const playbook = usePathname() === "/playbook";
+  const pathname = usePathname();
+  // The home hero draws its own field and the Playbook has its own art direction.
+  const playbook = pathname === "/playbook" || pathname === "/";
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

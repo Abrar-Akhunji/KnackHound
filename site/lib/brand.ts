@@ -1,1 +1,3 @@
 export const siteName = "KnackHound";
+export const tagline = "The right skill for every agent task";
+export const repositoryUrl = "https://github.com/abrar225/KnackHound";

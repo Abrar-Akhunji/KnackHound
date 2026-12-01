@@ -1,4 +1,5 @@
 import { CatalogDirectory } from "@/components/CatalogDirectory";
+import { PlaybookFrame } from "@/components/PlaybookFrame";
 import { motionEntries, motionGroups, motionPath } from "@/lib/motion";
 import { pageMetadata } from "@/lib/seo";
 
@@ -8,12 +9,7 @@ export const metadata = pageMetadata("/playbook", "Motion Playbook | Animation e
 export default function MotionPlaybookPage() {
   return (
     <>
-      <iframe
-        className="motion-playbook-frame"
-        src="/motion-playbook/index.html"
-        title="Motion Playbook"
-        allow="fullscreen; clipboard-write"
-      />
+      <PlaybookFrame />
       <CatalogDirectory title="Motion Playbook" description={description} path="/playbook" primary groups={motionGroups.map((group) => ({
         ...group,
         entries: motionEntries.filter((entry) => entry.group === group.id).map((entry) => ({

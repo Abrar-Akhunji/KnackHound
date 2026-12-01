@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { PlaybookLink, playbookPath } from "./PlaybookTransition";
 
-const playbookPath = "/playbook";
 const returnKey = "knackhound:motion-playbook:return";
 
 function sameSiteReturn(value: string | null) {
@@ -40,12 +39,11 @@ export function MotionPlaybookToggle() {
   }, [active]);
 
   return (
-    <Link
+    <PlaybookLink
       className="motion-playbook-toggle"
-      prefetch={false}
       data-active={active}
       href={active ? returnPath : playbookPath}
-      onClick={() => {
+      onNavigate={() => {
         if (active) return;
         previousPath.current = location.pathname + location.search + location.hash;
         try {
@@ -53,7 +51,8 @@ export function MotionPlaybookToggle() {
         } catch {}
       }}
     >
-      {active ? "Back to KnackHound" : "Motion Playbook"}
-    </Link>
+      <span className="toggle-sun" aria-hidden="true" />
+      <span>{active ? "Back to KnackHound" : "Motion Playbook"}</span>
+    </PlaybookLink>
   );
 }
