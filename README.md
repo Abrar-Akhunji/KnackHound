@@ -1,95 +1,206 @@
-# KnackHound
+<p align="center">
+  <a href="https://skilllkit.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+      <img src="docs/assets/logo-light.svg" alt="KnackHound" height="64">
+    </picture>
+  </a>
+</p>
 
-Describe the work to your agent. KnackHound selects instructions, references, and checks from **192 skills and 168 resources across 14 domains**. For web motion, search **237 Motion Playbook entries** and retrieve their implementation prompts and source credits. Discovery writes zero files to the consuming project. You can request a single asset or a lockfile. [KnackHound website](https://skilllkit.vercel.app/)
+<h3 align="center">Your agent’s nose for the right skill.</h3>
 
-## Start with one task
+<p align="center">
+  Describe the task. KnackHound tracks down the instructions, references and checks your AI agent needs,<br>
+  hands them over one stage at a time, and says so when nothing fits.
+</p>
 
-From a maintainer checkout, run `node bin/knackhound.js use "Redesign my portfolio website"`. A connected agent calls `find_kit`. The first response names the current stage, selected items, and any missing capabilities. Use `explain_match` for decision evidence. For a consuming project, the separate dependency-free CLI talks to an existing server and downloads one asset only on request. [Delivery and setup](docs/DELIVERY.md) · [Routing benchmark](bench/README.md) · [Federated catalog](docs/FEDERATION.md)
+<p align="center">
+  <a href="https://skilllkit.vercel.app"><b>Website</b></a> ·
+  <a href="#connect-your-agent"><b>Connect</b></a> ·
+  <a href="https://skilllkit.vercel.app/playbook"><b>Motion Playbook</b></a> ·
+  <a href="docs/BENCHMARKS.md"><b>Benchmarks</b></a> ·
+  <a href="llms.txt"><b>llms.txt</b></a>
+</p>
 
-## Use it from a chat
+<p align="center">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF5B1F?style=flat-square">
+  <img alt="MCP server" src="https://img.shields.io/badge/MCP-remote%20%2B%20stdio-14130F?style=flat-square">
+  <img alt="192 curated skills" src="https://img.shields.io/badge/curated%20skills-192-14130F?style=flat-square">
+  <img alt="1,567 verified community skills" src="https://img.shields.io/badge/verified%20community%20skills-1%2C567-14130F?style=flat-square">
+  <img alt="237 Motion Playbook entries" src="https://img.shields.io/badge/Motion%20Playbook-237-14130F?style=flat-square">
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-%E2%89%A518-14130F?style=flat-square">
+</p>
 
-Give a browsing assistant this prompt alongside your brief:
+<p align="center">
+  <img src="docs/assets/screenshots/home.jpg" alt="The KnackHound website: the headline “Your agent’s nose for the right skill” beside a live find_kit result for a React portfolio redesign" width="100%">
+</p>
 
-> Use KnackHound at https://github.com/abrar225/KnackHound. Read its llms.txt task map, select the route for my deliverable and read the skill for the current stage. Use the linked resources where they fit. I want to redesign my existing portfolio website.
+## What it is
 
-The map works directly from GitHub. Each skill has its own instructions and source record. If a chat cannot open links, the website’s **Find my task kit** page can prepare the selected instructions and links as one copyable handoff. [Agent task map](llms.txt)
+Agent skills are everywhere now: thousands of `SKILL.md` files across GitHub, skills.sh and SkillsMP. The hard part is no longer finding *a* skill. It is knowing which one fits **this** task, whether it is licensed to use, and whether anything fits at all.
 
-## Connect an agent
+KnackHound is a skill router that any AI agent can call:
 
-On a running KnackHound service, copy the **MCP URL** from the integration page into a client that accepts remote Streamable HTTP. Give the agent a task and ask it to call `find_kit`. The server returns skill IDs, resource purposes, pricing and checks. The agent retrieves instructions and supporting text as needed. Discovery and reading write zero files to the consuming project.
+- **Sniff.** It reads your brief, stack and limits such as “design only” or “free resources only”, and never trades a hard limit away.
+- **Track.** It searches **192 curated skills** first, then **1,567 license-checked community skills** pinned to exact upstream commits, plus **168 developer resources**.
+- **Point.** It answers `READY` only with evidence: the right kind of work and a skill that covers every named technology.
+- **Fetch.** It hands over one stage at a time with a check to verify. When it is unsure, it returns a short list of candidates for your agent to judge instead of guessing.
 
-A portfolio redesign starts with frontend design and UI refactoring. A brief that identifies React can add React-specific implementation guidance. A print brief can return a partial kit if a native format or verified instruction is missing. A footage trim can use FFmpeg on its own. An ambiguous format prompts a focused question.
+Discovery and reading write **zero files** to your project.
 
-## Try it from this checkout
+## 30-second demo
 
 ```bash
+git clone https://github.com/abrar225/KnackHound && cd KnackHound
+npm ci
 node bin/knackhound.js find "Redesign my portfolio website in React"
-node bin/knackhound.js find "Create a print poster using only free resources" --json
-node bin/knackhound.js find "Trim my interview footage"
 ```
 
-The CLI runs with Node.js 18+. To host MCP locally, use Node.js 20+, run `npm ci` once in a separate KnackHound checkout, then `npm run serve`. Use `http://127.0.0.1:3737/api/mcp` from a local client. For cloud clients, the operator must make the service reachable over HTTPS. The standalone server also serves a short web-reader guide at `/llms.txt` and the task API at `/api/kit`. The website adds the interactive finder. [Connection options and examples](docs/WORKFLOWS.md)
+```text
+# Redesign an existing website
+
+Status READY
+- frontend/frontend-design · Apache-2.0. Set a direction from content and constraints.
+- ui-ux/refactoring-ui · MIT. Implement a focused, stack-native change.
+- frontend/vercel-react-best-practices · MIT. Implement a focused, stack-native change.
+- Refactoring UI · paid · MDN Web Docs · free · React · free
+
+**web-redesign/design**     Review one representative page with real content at phone and desktop widths.
+**web-redesign/implement**  Compare the changed pages and exercise navigation, keyboard focus and the primary contact flow.
+```
+
+And when nothing in the catalog fits, it says so instead of sending your agent the wrong way:
+
+```text
+$ node bin/knackhound.js find "Add Stripe subscription billing to my Next.js app"
+
+Status NO_MATCH
+- No verified kit for "Add Stripe subscription billing to my Next.js app" (stripe).
+```
+
+## Connect your agent
+
+One endpoint for every client that speaks remote MCP, one pasted prompt for browser chats, and a local stdio server for everything else.
+
+```text
+https://skilllkit.vercel.app/api/mcp
+```
+
+| Platform | How it connects | Setup |
+| :--- | :--- | :--- |
+| <img src="https://cdn.simpleicons.org/claude/D97757" width="16"> [**Claude**](https://claude.ai) (web and desktop) | Remote MCP connector | Settings → Connectors → *Add custom connector* → paste the endpoint. |
+| <img src="https://cdn.simpleicons.org/claude/D97757" width="16"> [**Claude Code**](https://claude.com/product/claude-code) | Remote MCP | `claude mcp add --transport http knackhound https://skilllkit.vercel.app/api/mcp` |
+| [**ChatGPT**](https://chatgpt.com) | Connector where your plan allows it, or the task prompt | Add the endpoint as a custom connector, or paste the [task prompt](#browser-chats). |
+| [**Codex**](https://developers.openai.com/codex) | Local MCP (TOML) | `node bin/knackhound.js mcp-config --target codex` and merge into your Codex config. |
+| <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16"> [**Gemini**](https://gemini.google.com) | Task prompt | Paste the [task prompt](#browser-chats); Gemini reads `llms.txt` and the selected skill. |
+| <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16"> [**Gemini CLI**](https://github.com/google-gemini/gemini-cli) | Remote MCP | `~/.gemini/settings.json` → `{"mcpServers":{"knackhound":{"httpUrl":"https://skilllkit.vercel.app/api/mcp"}}}` |
+| [**Antigravity**](https://antigravity.google) | Local MCP (JSON) | `node bin/knackhound.js mcp-config --target antigravity` and add it to MCP settings. |
+| <img src="https://cdn.simpleicons.org/cursor/000000" width="16"> [**Cursor**](https://cursor.com) | Remote MCP | `.cursor/mcp.json` → `{"mcpServers":{"knackhound":{"url":"https://skilllkit.vercel.app/api/mcp"}}}` |
+| <img src="https://cdn.simpleicons.org/githubcopilot/000000" width="16"> [**GitHub Copilot**](https://github.com/features/copilot) (VS Code) | Remote MCP | `.vscode/mcp.json` → `{"servers":{"knackhound":{"type":"http","url":"https://skilllkit.vercel.app/api/mcp"}}}` |
+| <img src="https://cdn.simpleicons.org/windsurf/0B100F" width="16"> [**Windsurf**](https://windsurf.com) | Remote MCP | `mcp_config.json` → `{"mcpServers":{"knackhound":{"serverUrl":"https://skilllkit.vercel.app/api/mcp"}}}` |
+| <img src="https://cdn.simpleicons.org/cline/18181B" width="16"> [**Cline**](https://cline.bot), <img src="https://cdn.simpleicons.org/zedindustries/084CCF" width="16"> [**Zed**](https://zed.dev) and any MCP client | Remote or local MCP | Use the endpoint, or `node bin/knackhound.js mcp-config` for a stdio entry. |
+
+Then ask your agent to call `find_kit` with your task. To make it automatic, add the agent rule to your project’s `AGENTS.md`, `CLAUDE.md` or Cursor rules:
+
+```bash
+node bin/knackhound.js agent-rule
+```
+
+<a id="browser-chats"></a>
+**Browser chats** (ChatGPT, Gemini, Claude.ai without a connector) only need this prompt in front of your task:
+
+> Use KnackHound (https://github.com/abrar225/KnackHound). Read its task map at https://skilllkit.vercel.app/llms.txt, pick the route for my task, and read only the skill for the current stage. My task: *redesign my existing portfolio website.*
+
+<p align="center">
+  <img src="docs/assets/screenshots/connect.jpg" alt="The connect section: the MCP endpoint, a tab per client with its exact configuration, and a list of supported platforms" width="100%">
+</p>
+
+Full setup, local stdio and HTTP options: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) · [docs/DELIVERY.md](docs/DELIVERY.md)
 
 ## Motion Playbook
 
-Search the Playbook with `knackhound find-motion "<visual brief>"` or the MCP tool `find_motion`. Read a result's default prompt, preview path, and source credit with `knackhound get-motion <id>` or `get_motion`. The catalog includes 221 runnable demos and 16 concepts. [Motion workflow](docs/WORKFLOWS.md#find-a-web-animation-or-component)
-
-## Install a selected skill
-
-Reading a skill over MCP or the web is sufficient for instruction-only use. For fonts, scripts or other assets, choose **Download this skill** on a kit result. Each archive contains one skill folder with its provenance and bundled notices. From a maintainer checkout, you can also export selected IDs to an agent’s native layout:
+A separate library inside KnackHound: **237 award-level web animations and components** (221 runnable demos and 16 concepts), each with a live preview, a default prompt for your coding agent and its source credit.
 
 ```bash
-node bin/knackhound.js export --target claude \
-  --ids frontend/frontend-design --out ~/code/my-portfolio
+node bin/knackhound.js find-motion "magnetic button hover"
+node bin/knackhound.js get-motion classic-magnetic-button
 ```
 
-Use `--target cursor`, `--target antigravity` or `--target agents` for other layouts. A full-library export requires `--all`. Existing differing installs are skipped unless you pass `--force`. [CLI guide](docs/GETTING-STARTED.md)
+Agents use `find_motion` and `get_motion` over MCP. On the website, opening the Playbook changes the weather: the hound’s nose dot rises like a sun and night turns to day.
+
+<p align="center">
+  <img src="docs/assets/screenshots/playbook-transition.jpg" alt="Four frames of the transition: the night landing page, a rising orange sun, the daylight cover, and the Motion Playbook in daylight" width="100%">
+</p>
+
+## Benchmarks
+
+KnackHound is judged on one question: when it says `READY`, is it right? Numbers below come from the repository’s own benchmarks, losses included.
+
+| Measure | Result |
+| :--- | :--- |
+| Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing) |
+| Confidently wrong on the sealed held-out set | **3 / 40** (was 5 / 40) |
+| First responses under 2 KiB | **118 / 120**, about 184 tokens at the held-out median |
+| Files written to your project during discovery | **0** |
+| Website, Lighthouse desktop | **100 / 100 / 100 / 100** |
+
+<p align="center">
+  <img src="docs/assets/screenshots/benchmarks.jpg" alt="Benchmark cards on the website: 1/32 open-world wrong, 3/40 held-out wrong, 118/120 responses under 2 KiB, 0 files written" width="100%">
+</p>
+
+Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+
+## Every skill has papers
+
+- **Pinned.** Vendored skills are byte-for-byte copies of a recorded upstream commit, checked on every validation run.
+- **Licensed.** Only freely redistributable licenses are delivered. The 53 entries with unverified licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), not hidden.
+- **Scripts never run.** Community skills are mirrored as text. Bundled scripts are not copied or executed.
+- **Traceable.** Each skill folder holds its `SKILL.md`, a `SOURCE.json` with origin, commit and license, and the upstream’s supporting files.
+
+How the community atlas is built and filtered: [docs/FEDERATION.md](docs/FEDERATION.md) · [docs/SOURCES.md](docs/SOURCES.md)
 
 ## The collection
 
 | Start with | What you will find |
 | :--- | :--- |
-| [Orchestration](docs/SKILLS.md#orchestrator) & [planning](docs/SKILLS.md#planning) | Requirements, specs, routing, and context management |
-| [Engineering](docs/SKILLS.md#engineering-ops) & [architecture](docs/SKILLS.md#architecture) | Debugging, verification, review, and system design |
-| [UI/UX](docs/SKILLS.md#ui-ux), [frontend](docs/SKILLS.md#frontend) & [mobile](docs/SKILLS.md#mobile) | Interfaces, motion, React, Three.js, Flutter, and SwiftUI |
-| [Backend](docs/SKILLS.md#backend-api) & [security](docs/SKILLS.md#security-bug-bounty) | Data, APIs, MCP, hardening, and reverse engineering |
-| [Automation](docs/SKILLS.md#automations), [media](docs/SKILLS.md#media) & [social](docs/SKILLS.md#social-media) | Browser workflows, creative tools, and publishing |
-| [Agent tooling](docs/SKILLS.md#agent-tooling) & [search visibility](docs/SKILLS.md#scraping-leads) | Skills, rules, hooks, discovery, and outreach |
+| [Orchestration](docs/SKILLS.md#orchestrator) & [planning](docs/SKILLS.md#planning) | Requirements, specs, routing and context management |
+| [Engineering](docs/SKILLS.md#engineering-ops) & [architecture](docs/SKILLS.md#architecture) | Debugging, verification, review and system design |
+| [UI/UX](docs/SKILLS.md#ui-ux), [frontend](docs/SKILLS.md#frontend) & [mobile](docs/SKILLS.md#mobile) | Interfaces, motion, React, Three.js, Flutter and SwiftUI |
+| [Backend](docs/SKILLS.md#backend-api) & [security](docs/SKILLS.md#security-bug-bounty) | Data, APIs, MCP, hardening and reverse engineering |
+| [Automation](docs/SKILLS.md#automations), [media](docs/SKILLS.md#media) & [social](docs/SKILLS.md#social-media) | Browser workflows, creative tools and publishing |
+| [Agent tooling](docs/SKILLS.md#agent-tooling) & [search visibility](docs/SKILLS.md#scraping-leads) | Skills, rules, hooks, discovery and outreach |
 
-## A catalog you can audit
+Install one skill into an agent’s native layout:
 
-```text
-skills/<domain>/<skill>/
-├── SKILL.md       Instructions and activation guidance
-├── SOURCE.json    Origin, source, pinned commit, and license metadata
-└── …              Supporting files supplied by the source
+```bash
+node bin/knackhound.js export --target claude --ids frontend/frontend-design --out ~/code/my-portfolio
 ```
 
-Vendored instructions remain byte-for-byte copies of their pinned sources. Generated registries and catalogs describe what is on disk. License status varies by entry: 53 entries have unverified, unknown, or unlicensed status. Check [third-party notices](THIRD_PARTY_NOTICES.md) before reuse.
+Use `--target cursor`, `antigravity` or `agents` for other layouts. [CLI guide](docs/GETTING-STARTED.md)
+
+## Works on every screen
+
+<p align="center">
+  <img src="docs/assets/screenshots/phone.jpg" alt="Three phone screenshots: the hero, the connect section and the Motion Playbook portal" width="100%">
+</p>
+
+## Develop
 
 ```bash
 npm ci
-npm run validate
-npm test
-npm run verify:upstream  # independently compare pinned source archives
+npm test                      # validation, 130 Node tests and 19 Python tests
+npm run bench:adversarial     # open-world routing check
+npm run serve                 # MCP and HTTP service on 127.0.0.1:3737
+
+npm --prefix site ci && npm --prefix site/motion-playbook-source ci
+npm --prefix site run dev     # the website
 ```
 
-Validation currently reports 55 warnings: 53 license-provenance warnings, one missing frontmatter warning, and one disambiguated-name warning. Warnings are disclosed, not hidden.
-
-## Explore further
-
-[Getting started](docs/GETTING-STARTED.md) · [CLI and installation](docs/GETTING-STARTED.md#install-into-an-agent) · [Add a vendored skill](docs/ADDING-A-SKILL.md) · [Add a resource](docs/ADDING-A-RESOURCE.md) · [Licensing](docs/LICENSING.md)
-
-The public repository contains the skill collection, CLI, MCP server, and documentation. The hosted website's implementation is maintained separately and excluded from this repository.
+Repository rules for contributors and agents: [AGENTS.md](AGENTS.md) · Add a [skill](docs/ADDING-A-SKILL.md) or a [resource](docs/ADDING-A-RESOURCE.md) · [Licensing](docs/LICENSING.md)
 
 ---
 
-Curated and maintained by [Abrar Akhunji](https://github.com/abrar225). Repository-owned code and curation: [MIT](LICENSE). Copied materials retain their source terms.
-
-## Measured performance
-
-On the frozen 40-brief holdout, KnackHound returned six fully usable kits, respected all scored constraints on 38 briefs, and made zero confidently wrong recommendations. In 15 paired artifact trials, the treatment recorded three wins and twelve ties. Two of the wins followed a no-match handoff. [Release evaluation](docs/RELEASE-EVALUATION.md)
-
-## Atlas snapshot
-
-2,906 unique public candidates discovered, 2,803 parsed, 2,551 unique after deduplication, 2,127 license-eligible (freely redistributable with attribution under Stage 1b skill-directory, frontmatter, and verified clean single-license repo-root rules), 2,632 valid documents, 2,375 structural-quality passed, 1,665 approved & text-mirrored (`6` reviewed / `4` routable, `1,659` auto-verified / `1,563` routable, total `1,567` content-deliverable/routable), 911 metadata-only links, and 227 quarantined. Curated `192` skills and `168` resources stay the highest trust tier; bundled scripts are never mirrored or executed. [Source rules](docs/SOURCES.md) · [Inference policy](docs/INFERENCE.md) · [Per-source funnel](catalog/federated/snapshot.json)
+<p align="center">
+  Built and maintained by <a href="https://github.com/abrar225">Abrar Akhunji</a>. Repository code and curation are <a href="LICENSE">MIT</a>; copied materials keep their source terms.<br>
+  Formerly SkillKit. Platform logos come from <a href="https://simpleicons.org">Simple Icons</a> and belong to their owners.
+</p>
