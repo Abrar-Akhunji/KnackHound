@@ -373,6 +373,21 @@ switch (command) {
     break;
   }
 
+  case 'fetch': {
+    // Download, verify and cache the supporting files a slim npm install leaves out.
+    const { mayDeliver } = require('../lib/catalog-policy');
+    const { ensureCuratedFiles } = require('../lib/curated-assets');
+    const chosen = flags.all ? skills.filter(mayDeliver) : positional.map((id) => findSkill(id) || fail(`no skill matches "${id}"`));
+    if (!chosen.length) fail('usage: knackhound fetch <skill-id...> | --all');
+    let fetched = 0;
+    for (const skill of chosen) {
+      try { fetched += (await ensureCuratedFiles(repoRoot, skill.id)).fetched; }
+      catch (error) { fail(`${skill.id}: ${error.message}`); }
+    }
+    console.log(`Fetched and verified ${fetched} file(s) for ${chosen.length} skill(s) into ${require('../lib/remote-assets').cacheDir()}`);
+    break;
+  }
+
   case 'add': {
     // Install one skill into the project in the skills-CLI layout (default .agents/skills/<name>).
     const targets = require('../lib/export-layout');
@@ -454,6 +469,12 @@ switch (command) {
           fail(`invalid existing export manifest: ${manifestPath}`);
         }
       } catch (error) { fail(`cannot read existing export manifest: ${error.message}`); }
+    }
+    // Vendored files left out of the npm package are fetched from their pinned commit and verified first.
+    const { ensureCuratedFiles } = require('../lib/curated-assets');
+    for (const skill of chosen) {
+      try { await ensureCuratedFiles(repoRoot, skill.id); }
+      catch (error) { fail(`cannot fetch supporting files for ${skill.id}: ${error.message}`); }
     }
     const written = [];
     const retained = [];
@@ -704,6 +725,7 @@ Usage:
   knackhound scan [directory] [--json]             Recommend skills for a project
   knackhound validate [--verbose]                  Verify registries against disk
   knackhound add <skill-id> [--target agents] [--force] Install one skill (.agents/skills/<name>)
+  knackhound fetch <skill-id...> | --all             Cache large supporting files (slim npm installs)
   knackhound find "<brief>" [--workflow id | --intent-json json] [--json]
                                                     Select a kit without installing files
   knackhound find-motion "<visual brief>"          Search Motion Playbook examples

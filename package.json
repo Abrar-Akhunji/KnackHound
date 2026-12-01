@@ -1,7 +1,7 @@
 {
   "name": "knackhound",
   "version": "0.0.1",
-  "description": "The right skill for every AI agent task: a skill router and MCP server over 192 curated and 1,567 verified skills, 168 resources and the Motion Playbook. Says so when nothing fits.",
+  "description": "The right skill for every AI agent task: a skill router and MCP server with hybrid search over 1,702 deliverable skills (192 curated, 1,567 verified community), 168 resources and the Motion Playbook. Says so when nothing fits.",
   "main": "bin/knackhound.js",
   "files": [
     "bin/",
@@ -37,7 +37,7 @@
     "repair:sources:check": "python3 scripts/repair-source-descriptions.py --check",
     "docs": "node scripts/build-docs.js",
     "validate": "node scripts/validate-registry.js",
-    "test": "npm run validate && node --test tests/*.test.cjs && python3 -B -m unittest discover -s tests -p \"test_*.py\"",
+    "test": "npm run validate && node scripts/build-docs.js --check && node --test tests/*.test.cjs && python3 -B -m unittest discover -s tests -p \"test_*.py\"",
     "list": "node bin/knackhound.js list",
     "search": "node bin/knackhound.js search",
     "scan": "node bin/knackhound.js scan",
@@ -49,7 +49,10 @@
     "serve": "node bin/http-server.js",
     "bench": "node bench/review.mjs",
     "gat": "node bench/gat/run.mjs",
-    "bench:adversarial": "node bench/adversarial/run.mjs"
+    "bench:adversarial": "node bench/adversarial/run.mjs",
+    "prepack": "node scripts/package-slim.js --write",
+    "postpack": "node scripts/package-slim.js --clean",
+    "docs:check": "node scripts/build-docs.js --check"
   },
   "keywords": [
     "ai-agent",

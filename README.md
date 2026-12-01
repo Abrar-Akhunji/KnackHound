@@ -25,9 +25,12 @@
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF5B1F?style=flat-square">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-remote%20%2B%20stdio-14130F?style=flat-square">
+<!--counts:badges-->
+  <img alt="1,702 deliverable skills" src="https://img.shields.io/badge/deliverable%20skills-1%2C702-14130F?style=flat-square">
   <img alt="192 curated skills" src="https://img.shields.io/badge/curated%20skills-192-14130F?style=flat-square">
   <img alt="1,567 verified community skills" src="https://img.shields.io/badge/verified%20community%20skills-1%2C567-14130F?style=flat-square">
-  <img alt="237 Motion Playbook entries" src="https://img.shields.io/badge/Motion%20Playbook-237-14130F?style=flat-square">
+  <img alt="237 Motion Playbook" src="https://img.shields.io/badge/Motion%20Playbook-237-14130F?style=flat-square">
+<!--/counts:badges-->
   <img alt="Node 18+" src="https://img.shields.io/badge/node-%E2%89%A518-14130F?style=flat-square">
 </p>
 
@@ -42,8 +45,8 @@ Agent skills are everywhere now: thousands of `SKILL.md` files across GitHub, sk
 KnackHound is a skill router that any AI agent can call:
 
 - **Sniff.** It reads your brief, stack and limits such as “design only” or “free resources only”, and never trades a hard limit away.
-- **Track.** It searches **192 curated skills** first, then **1,567 license-checked community skills** pinned to exact upstream commits, plus **168 developer resources**.
-- **Point.** It answers `READY` only with evidence: the right kind of work and a skill that covers every named technology.
+- **Track.** It searches **<!--count:curated-->192<!--/count--> curated skills** and **<!--count:community-->1,567<!--/count--> license-checked community skills** pinned to exact upstream commits with hybrid keyword and semantic retrieval, plus **<!--count:resources-->168<!--/count--> developer resources**.
+- **Point.** It answers `READY` only with evidence: the right kind of work and a skill that covers every named technology. Every route is then checked against semantic retrieval over the whole catalog: a closer specialist joins the kit, labelled, and a route that does different work from what you asked is withheld.
 - **Fetch.** It hands over one stage at a time with a check to verify. When it is unsure, it returns a short list of candidates for your agent to judge instead of guessing.
 
 Discovery and reading write **zero files** to your project.
@@ -69,13 +72,17 @@ Status READY
 **web-redesign/implement**  Compare the changed pages and exercise navigation, keyboard focus and the primary contact flow.
 ```
 
-And when nothing in the catalog fits, it says so instead of sending your agent the wrong way:
+And when nothing in the catalog fits, it says so instead of sending your agent the wrong way. It still hands over the closest licensed skills, each with the evidence for it, for your agent to judge:
 
 ```text
 $ node bin/knackhound.js find "Add Stripe subscription billing to my Next.js app"
 
 Status NO_MATCH
 - No verified kit for "Add Stripe subscription billing to my Next.js app" (stripe).
+
+Candidates (read one only if it fits the brief)
+- federated/pymodel/react-frontend-skills/nextjs · MIT. Next.js 16 App Router…
+- federated/richnologies/ngx-stripe/ngx-stripe · MIT. Integrate ngx-stripe in an Angular application…
 ```
 
 ## Connect your agent
@@ -119,7 +126,7 @@ Full setup, local stdio and HTTP options: [docs/WORKFLOWS.md](docs/WORKFLOWS.md)
 
 ## Motion Playbook
 
-A separate library inside KnackHound: **237 award-level web animations and components** (221 runnable demos and 16 concepts), each with a live preview, a default prompt for your coding agent and its source credit.
+A separate library inside KnackHound: **<!--count:motion-->237<!--/count--> award-level web animations and components** (221 runnable demos and 16 concepts), each with a live preview, a default prompt for your coding agent and its source credit.
 
 ```bash
 node bin/knackhound.js find-motion "magnetic button hover"
@@ -138,8 +145,11 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
 
 | Measure | Result |
 | :--- | :--- |
+| Right skill in the first five, 516 stratified briefs | **87.9%** (was 54.8% before hybrid retrieval) |
+| Confidently wrong, 516 stratified briefs | **8.1%** (was 17.1%) |
+| “Nothing fits” when a fitting skill existed | **5.5%** (was 28.9%) |
 | Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing) |
-| Confidently wrong on the sealed held-out set | **3 / 40** (was 5 / 40) |
+| Confidently wrong on the sealed held-out set | **3 / 40** (was 5 / 40; measured before hybrid retrieval, the fixture is held privately) |
 | First responses under 2 KiB | **118 / 120**, about 184 tokens at the held-out median |
 | Files written to your project during discovery | **0** |
 | Website, Lighthouse desktop | **100 / 100 / 100 / 100** |
@@ -148,14 +158,16 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
   <img src="docs/assets/screenshots/benchmarks.jpg" alt="Benchmark cards on the website: 1/32 open-world wrong, 3/40 held-out wrong, 118/120 responses under 2 KiB, 0 files written" width="100%">
 </p>
 
-Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [bench/scorecard](bench/scorecard/README.md). The scorecard runs on every pull request and fails on a regression.
 
 ## Every skill has papers
 
 - **Pinned.** Vendored skills are byte-for-byte copies of a recorded upstream commit, checked on every validation run.
-- **Licensed.** Only freely redistributable licenses are delivered. The 53 entries with unverified licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), not hidden.
+- **Licensed.** Only freely redistributable licenses are delivered. The <!--count:unverified-->53<!--/count--> entries with unverified licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), not hidden.
 - **Scripts never run.** Community skills are mirrored as text. Bundled scripts are not copied or executed.
 - **Traceable.** Each skill folder holds its `SKILL.md`, a `SOURCE.json` with origin, commit and license, and the upstream’s supporting files.
+- **Ranked on evidence.** Search order uses license tier, structure checks, trust scan, upstream recency, stars and opt-in outcome reports, shown as a quality badge with its full breakdown on every skill page. A missing signal counts as neutral.
+- **Feedback is opt-in.** `report_outcome` records nothing without the user’s consent and an operator-configured sink, and never stores who you are. [docs/FEEDBACK.md](docs/FEEDBACK.md)
 
 How the community atlas is built and filtered: [docs/FEDERATION.md](docs/FEDERATION.md) · [docs/SOURCES.md](docs/SOURCES.md)
 
@@ -170,13 +182,14 @@ How the community atlas is built and filtered: [docs/FEDERATION.md](docs/FEDERAT
 | [Automation](docs/SKILLS.md#automations), [media](docs/SKILLS.md#media) & [social](docs/SKILLS.md#social-media) | Browser workflows, creative tools and publishing |
 | [Agent tooling](docs/SKILLS.md#agent-tooling) & [search visibility](docs/SKILLS.md#scraping-leads) | Skills, rules, hooks, discovery and outreach |
 
-Install one skill into an agent’s native layout:
+Install one skill, curated or community, into the skills-CLI layout (`.agents/skills/<name>/`):
 
 ```bash
-node bin/knackhound.js export --target claude --ids frontend/frontend-design --out ~/code/my-portfolio
+node bin/knackhound.js add frontend/frontend-design
+node bin/knackhound.js add federated/notharshhaa/devops-skills/k8s-review
 ```
 
-Use `--target cursor`, `antigravity` or `agents` for other layouts. [CLI guide](docs/GETTING-STARTED.md)
+Community skills install only checksum-verified content from their pinned upstream commit, with a `KNACKHOUND_SOURCE.json` provenance file. Bundled scripts are skipped unless you pass `--include-scripts`, and nothing is ever run. Use `--target claude`, `cursor` or `antigravity` for other layouts, or `export` for several curated skills at once. [CLI guide](docs/GETTING-STARTED.md)
 
 ## Works on every screen
 
@@ -188,7 +201,8 @@ Use `--target cursor`, `antigravity` or `agents` for other layouts. [CLI guide](
 
 ```bash
 npm ci
-npm test                      # validation, 130 Node tests and 19 Python tests
+npm test                      # validation, generated-docs check, Node and Python tests
+npm run scorecard             # 516-brief routing scorecard (CI fails on regression)
 npm run bench:adversarial     # open-world routing check
 npm run serve                 # MCP and HTTP service on 127.0.0.1:3737
 

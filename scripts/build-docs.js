@@ -14,6 +14,17 @@ const fs = require('fs');
 const path = require('path');
 
 const repoRoot = path.resolve(__dirname, '..');
+
+// --check compares every generated file with what is on disk and fails on drift (CI).
+const checkOnly = process.argv.includes('--check');
+const drift = [];
+function emit(relative, content) {
+  const target = path.join(repoRoot, relative);
+  const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
+  if (current === content) return;
+  if (checkOnly) drift.push(relative);
+  else fs.writeFileSync(target, content);
+}
 const read = (name) => JSON.parse(fs.readFileSync(path.join(repoRoot, 'registry', name), 'utf8'));
 
 const skillsFile = read('skills.json');
@@ -74,7 +85,7 @@ for (const domain of domains) {
 }
 
 fs.mkdirSync(path.join(repoRoot, 'docs'), { recursive: true });
-fs.writeFileSync(path.join(repoRoot, 'docs', 'SKILLS.md'), `${skillLines.join('\n')}\n`);
+emit('docs/SKILLS.md', `${skillLines.join('\n')}\n`);
 
 // --- docs/RESOURCES.md -----------------------------------------------------
 const byCategory = new Map(resourcesFile.categories.map((c) => [c.id, []]));
@@ -110,7 +121,7 @@ for (const category of resourcesFile.categories) {
   resourceLines.push('');
 }
 
-fs.writeFileSync(path.join(repoRoot, 'docs', 'RESOURCES.md'), `${resourceLines.join('\n')}\n`);
+emit('docs/RESOURCES.md', `${resourceLines.join('\n')}\n`);
 
 // --- THIRD_PARTY_NOTICES.md ------------------------------------------------
 const repos = new Map();
@@ -183,7 +194,7 @@ noticeLines.push(
 );
 noticeLines.push('');
 
-fs.writeFileSync(path.join(repoRoot, 'THIRD_PARTY_NOTICES.md'), `${noticeLines.join('\n')}\n`);
+emit('THIRD_PARTY_NOTICES.md', `${noticeLines.join('\n')}\n`);
 
 console.log(`docs/SKILLS.md — ${skills.length} skills`);
 console.log(`docs/RESOURCES.md — ${resources.length} resources`);
@@ -221,5 +232,39 @@ for (const route of workflows) {
   }
   guide.push('');
 }
-fs.writeFileSync(path.join(repoRoot, 'llms.txt'), guide.join('\n'));
+emit('llms.txt', guide.join('\n'));
 console.log('llms.txt — ' + workflows.length + ' task routes');
+
+// --- Catalog counts in living documents -------------------------------------
+// Values come from lib/catalog-counts.js. Markers: <!--count:key-->value<!--/count--> and the
+// badge block between <!--counts:badges--> and <!--/counts:badges-->.
+const { catalogCounts } = require('../lib/catalog-counts');
+const counts = catalogCounts();
+const number = (value) => value.toLocaleString('en-US');
+const countValues = {
+  curated: counts.curated.total, community: counts.federated.deliverable, deliverable: counts.deliverable,
+  indexed: counts.indexed, resources: counts.resources, motion: counts.motion, unverified: counts.curated.unverifiedLicenses,
+  domains: counts.domains,
+};
+const badge = (label, value) => `  <img alt="${number(value)} ${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-${encodeURIComponent(number(value))}-14130F?style=flat-square">`;
+const badges = [badge('deliverable skills', counts.deliverable), badge('curated skills', counts.curated.total),
+  badge('verified community skills', counts.federated.deliverable), badge('Motion Playbook', counts.motion)].join('\n');
+function fillCounts(text) {
+  const filled = text.replace(/<!--count:([a-z]+)-->[^<]*<!--\/count-->/g, (match, key) => {
+    if (!Object.hasOwn(countValues, key)) throw new Error('Unknown count marker: ' + key);
+    return `<!--count:${key}-->${number(countValues[key])}<!--/count-->`;
+  });
+  return filled.replace(/(<!--counts:badges-->\n)[\s\S]*?(\n<!--\/counts:badges-->)/, `$1${badges}$2`);
+}
+for (const relative of ['README.md', 'AGENTS.md']) emit(relative, fillCounts(fs.readFileSync(path.join(repoRoot, relative), 'utf8')));
+const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+packageJson.description = `The right skill for every AI agent task: a skill router and MCP server with hybrid search over ${number(counts.deliverable)} deliverable skills (${number(counts.curated.total)} curated, ${number(counts.federated.deliverable)} verified community), ${number(counts.resources)} resources and the Motion Playbook. Says so when nothing fits.`;
+emit('package.json', JSON.stringify(packageJson, null, 2) + '\n');
+
+if (checkOnly) {
+  if (drift.length) {
+    console.error('Generated files are out of date: ' + drift.join(', ') + '. Run node scripts/build-docs.js.');
+    process.exit(1);
+  }
+  console.log('Generated files are current.');
+}

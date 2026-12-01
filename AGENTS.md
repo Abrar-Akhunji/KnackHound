@@ -57,14 +57,17 @@ node bin/knackhound.js search "<term>"  # skills and resources
 node bin/knackhound.js info <id>        # one skill, with provenance
 node bin/knackhound.js scan <dir>       # recommend skills for a project
 node bin/knackhound.js validate         # registry-vs-disk check
+node bin/knackhound.js add <id>         # install one skill into .agents/skills/<name>
+node bench/scorecard/run.mjs --check    # routing scorecard; must not regress
 node bin/knackhound.js export --target <claude|cursor|antigravity|agents> (--ids ... | --all)
 
 python3 scripts/build-registry.py        # regenerate registries from disk
-node scripts/build-docs.js               # regenerate catalogs and notices
+node scripts/build-docs.js               # regenerate catalogs, notices and every count in README/AGENTS
+npm run build:index                      # rebuild catalog/search-index after catalog changes
 python3 scripts/import-skills.py         # import newly listed upstream skills
 ```
 
-Order matters: import or edit first, then `build-registry.py`, then `validate`, then `build-docs.js`.
+Order matters: import or edit first, then `build-registry.py`, then `npm run build:index`, then `validate`, then `build-docs.js`. Never write a catalog count by hand; use a `<!--count:key-->` marker. A routing change must pass the scorecard check.
 
 ## 5. Adding things
 
@@ -79,7 +82,7 @@ Errors include full registry/source drift, missing directories or entry points, 
 
 Warnings: unverified or missing license, skill without frontmatter, duplicate upstream name handled by `displayName`, missing resource metadata.
 
-Warnings are disclosed, not suppressed. The 53 unverified licenses are catalogued in `THIRD_PARTY_NOTICES.md`.
+Warnings are disclosed, not suppressed. The <!--count:unverified-->53<!--/count--> unverified licenses are catalogued in `THIRD_PARTY_NOTICES.md`.
 
 ## 7. Multi-agent entry points
 

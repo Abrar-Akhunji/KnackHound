@@ -46,3 +46,6 @@ catalog/federated/mirror/
 
 # Opt-in feedback that may contain user-shared briefs (never commit)
 bench/scorecard/inbox.json
+
+# Generated only while packing (scripts/package-slim.js)
+skills/**/.npmignore

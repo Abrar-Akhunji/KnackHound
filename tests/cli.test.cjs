@@ -14,7 +14,7 @@ function fixture(t) {
   fs.mkdirSync(path.join(root, 'registry'));
   fs.mkdirSync(path.join(root, 'lib'));
   fs.mkdirSync(path.join(root, 'catalog'));
-  for (const file of ['lib/export-layout.js', 'bin/knackhound.js', 'lib/catalog-policy.js', 'lib/curated-assets.js', 'LICENSE']) {
+  for (const file of ['lib/export-layout.js', 'bin/knackhound.js', 'lib/catalog-policy.js', 'lib/curated-assets.js', 'lib/remote-assets.js', 'LICENSE']) {
     fs.copyFileSync(path.resolve(__dirname, '..', file), path.join(root, file));
   }
   const skills = ['alpha', 'beta'].map((name) => ({

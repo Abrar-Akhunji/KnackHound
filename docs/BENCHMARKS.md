@@ -7,6 +7,22 @@ node bench/run.mjs --out results.json        # frozen 120-brief routing benchmar
 node bench/adversarial/run.mjs --detail      # 32 open-world briefs
 ```
 
+## Stratified scorecard
+
+[`bench/scorecard`](../bench/scorecard/README.md) holds 516 briefs across 18 areas, 60 of which no catalog skill fits. Gold labels are regular expressions over skill IDs, written from the catalog before the hybrid retriever was tuned; splits come from a hash of each brief. CI runs `node bench/scorecard/run.mjs --check` on every pull request and fails if any metric drops more than one point below [`baseline.json`](../bench/scorecard/baseline.json).
+
+| All 516 briefs | Before hybrid retrieval | After |
+| :--- | ---: | ---: |
+| Top-1 | 51.3% | 68.2% |
+| Recall@5 | 54.8% | 87.9% |
+| READY correct | 35.1% | 43.6% |
+| False NO_MATCH ↓ | 28.9% | 5.5% |
+| Confident wrong ↓ | 17.1% | 8.1% |
+| READY precision | 64.5% | 82.6% |
+| Correct abstain | 90.0% | 90.0% |
+
+The held-out test split alone: recall@5 88.3%, confident wrong 7.6%, correct abstain 95.8%. On the frozen public briefs below, the same change moved usable kits from 54 to 53 of 80 and confident wrong from 9 to 8; on the open-world briefs it raised shortlist recall from 14/21 to 18/21 with other counts unchanged. The sealed held-out fixture below has not been re-run since the change.
+
 ## Frozen routing benchmark
 
 120 fictional briefs across coding, UI, graphic design, video, motion, writing, data and DevOps: 14 review prompts, 66 development prompts and 40 separately authored held-out prompts. Fixture digests are pinned in [`bench/freeze.json`](../bench/freeze.json), and individual held-out results are never printed. Method and metric definitions: [`bench/README.md`](../bench/README.md).
