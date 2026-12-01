@@ -358,6 +358,11 @@ switch (command) {
   }
 
   case 'validate': {
+    // Validation rebuilds the registry and compares it with pinned upstream sources, so it needs a checkout.
+    if (!fs.existsSync(path.join(repoRoot, 'scripts', 'build-registry.py'))) {
+      console.error('validate checks a KnackHound repository checkout. Clone https://github.com/abrar225/KnackHound and run it there.');
+      process.exit(1);
+    }
     const result = spawnSync(
       process.execPath,
       [path.join(repoRoot, 'scripts', 'validate-registry.js'), ...(flags.verbose ? ['--verbose'] : [])],

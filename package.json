@@ -1,8 +1,27 @@
 {
   "name": "knackhound",
   "version": "0.0.1",
-  "description": "KnackHound: a curated, source-traceable library of agent skills and developer resources",
+  "description": "The right skill for every AI agent task: a skill router and MCP server over 192 curated and 1,567 verified skills, 168 resources and the Motion Playbook. Says so when nothing fits.",
   "main": "bin/knackhound.js",
+  "files": [
+    "bin/",
+    "lib/",
+    "client/output.js",
+    "registry/",
+    "skills/",
+    "resources/",
+    "workflows/",
+    "catalog/local-assets.json",
+    "catalog/motion-playbook.json",
+    "catalog/federated/snapshot.json",
+    "catalog/federated/sources.json",
+    "scripts/check-mcp.js",
+    "llms.txt",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "bin": {
     "knackhound": "./bin/knackhound.js"
   },
