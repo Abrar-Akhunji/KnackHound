@@ -9,12 +9,13 @@ const previousPath = "/skills?q=motion&view=list";
 const toggle = ".motion-playbook-toggle";
 const scripts = /\/_next\/static\/.*\.js(?:\?|$)/;
 
-test("the Playbook remembers the return URL when opened before hydration", async () => {
+test("the Playbook shows one light-theme top bar and remembers the return URL when opened before hydration", async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
   });
   try {
-    const page = await browser.newPage({ reducedMotion: "reduce" });
+    const context = await browser.newContext({ reducedMotion: "reduce", colorScheme: "dark" });
+    const page = await context.newPage();
     await page.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
     // With the source page's scripts blocked, the toggle follows its native href.
     await page.route(scripts, (route) => route.abort());
@@ -23,10 +24,13 @@ test("the Playbook remembers the return URL when opened before hydration", async
     await page.locator(toggle).click();
     await page.waitForURL(origin + "/playbook", { waitUntil: "domcontentloaded" });
     assert.equal(await page.evaluate(() => document.referrer), origin + previousPath);
-    await page.waitForFunction((path) => {
-      return document.querySelector(".motion-playbook-toggle")?.getAttribute("href") === path;
-    }, previousPath);
-    await page.locator(toggle).click();
+    assert.equal(await page.locator("header.site-header").count(), 0);
+    const frame = page.frameLocator("iframe.motion-playbook-frame");
+    const back = frame.locator(toggle);
+    await back.waitFor({ state: "visible" });
+    await frame.locator(":root[data-theme='light']").waitFor();
+    assert.equal(await back.getAttribute("href"), previousPath);
+    await back.click();
     await page.waitForURL(origin + previousPath, { waitUntil: "domcontentloaded" });
   } finally {
     await browser.close();

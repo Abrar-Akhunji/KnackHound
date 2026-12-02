@@ -4,14 +4,18 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TelemetryCursor } from "./TelemetryCursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function MotionSystem() {
   const pathname = usePathname();
+  const isDiscover = pathname === "/";
+  const isPlaybook = pathname === "/playbook";
   const follower = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    if (isPlaybook) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let dispose = () => {};
     const setup = () => {
@@ -56,12 +60,13 @@ export function MotionSystem() {
       dispose();
       media.removeEventListener("change", setup);
     };
-  }, []);
+  }, [isPlaybook]);
   useEffect(() => {
     ScrollTrigger.refresh();
     const ring = follower.current;
     if (ring) ring.dataset.visible = "false";
     if (
+      isDiscover ||
       !ring ||
       !matchMedia("(pointer: fine)").matches ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -140,8 +145,10 @@ export function MotionSystem() {
         },
       );
       return () => media.revert();
-    }, [pathname]);
-  return (
+    }, [pathname, isDiscover]);
+  return isDiscover ? (
+    <TelemetryCursor />
+  ) : (
     <div className="cursor-follower" ref={follower} aria-hidden="true">
       <span ref={label} />
     </div>

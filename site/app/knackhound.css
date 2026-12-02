@@ -19,15 +19,38 @@
 .knackhound-brand:focus-visible img { transform: translateY(-2px); }
 
 .motion-header .nav-active {
-  background: #252b20;
-  border: 1px solid #39402c;
+  background: var(--kh-char-2, #201d19);
+  border: 1px solid #3d372e;
+  border-radius: 999px;
+  z-index: 0;
+}
+
+.motion-header nav a,
+.motion-header nav a:hover,
+.motion-header nav a:focus-visible,
+.motion-header nav a[aria-current="page"] {
+  background: transparent;
+  color: var(--kh-muted, #a69f93);
+  border-radius: 999px;
+}
+
+.motion-header nav a:hover,
+.motion-header nav a:focus-visible,
+.motion-header nav a[aria-current="page"] {
+  color: var(--kh-paper, #f3eee4);
+}
+
+.motion-header .nav-label {
+  position: relative;
+  z-index: 1;
 }
 
 .motion-header .kinetic-nav-link::after {
   content: "";
   position: absolute;
-  inset: auto 14px 4px;
-  height: 1px;
+  inset: auto 14px 5px;
+  height: 1.5px;
+  z-index: 1;
   background: var(--kit-lime);
   transform: scaleX(0);
   transform-origin: right;
@@ -774,23 +797,25 @@ body { isolation: isolate; }
 }
 
 body:has(.motion-playbook-frame) {
-  --motion-playbook-header-height: 80px;
+  --motion-playbook-header-height: 0px;
 }
 
 body:has(.motion-playbook-frame) .site-header {
-  height: var(--motion-playbook-header-height);
+  display: none;
 }
 
 #main-content:has(> .motion-playbook-frame) {
   min-height: 0;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .motion-playbook-frame {
   display: block;
   width: 100%;
-  height: calc(100dvh - var(--motion-playbook-header-height));
+  height: 100dvh;
   border: 0;
-  background: var(--kit-paper);
+  background: #fdfdfc;
 }
 
 #main-content:has(> .motion-playbook-frame) + .site-footer {
@@ -805,13 +830,13 @@ body:has(.motion-playbook-frame) .site-header {
 
 @media (max-width: 850px) {
   body:has(.motion-playbook-frame) {
-    --motion-playbook-header-height: 72px;
+    --motion-playbook-header-height: 0px;
   }
 }
 
 @media (max-width: 600px) {
   body:has(.motion-playbook-frame) {
-    --motion-playbook-header-height: 66px;
+    --motion-playbook-header-height: 0px;
   }
 }
 

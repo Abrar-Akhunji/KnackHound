@@ -117,33 +117,57 @@ function readRegistry<T>(file: string): T {
   return JSON.parse(fs.readFileSync(full, "utf8")) as T;
 }
 
-const skillsFile = readRegistry<SkillsFile>("skills.json");
-const domainsFile = readRegistry<DomainsFile>("domains.json");
-const resourcesFile = readRegistry<ResourcesFile>("resources.json");
+const registryStore = globalThis as typeof globalThis & {
+  __khRegistryLoaded?: {
+    skills: Skill[];
+    domains: Domain[];
+    resources: Resource[];
+    resourceCategories: ResourcesFile["categories"];
+    generatedAt: string;
+  };
+};
 
-export const skills = skillsFile.skills.map((skill) => {
-  const sourcePath = path.join(registryDir, "..", skill.path, "SOURCE.json");
-  const source = fs.existsSync(sourcePath)
-    ? JSON.parse(fs.readFileSync(sourcePath, "utf8"))
-    : {};
-  return {
-    ...skill,
-    credit: skillCredit(skill, source),
-    catalogedAt:
-      typeof source.retrievedAt === "string" ? source.retrievedAt : undefined,
-  } as Skill;
-});
-export const domains = domainsFile.domains;
-export const resources = resourcesFile.resources;
-export const resourceCategories = resourcesFile.categories;
-export const generatedAt = skillsFile.generatedAt;
+function loadRegistryData() {
+  if (registryStore.__khRegistryLoaded) return registryStore.__khRegistryLoaded;
+  const skillsFile = readRegistry<SkillsFile>("skills.json");
+  const domainsFile = readRegistry<DomainsFile>("domains.json");
+  const resourcesFile = readRegistry<ResourcesFile>("resources.json");
+  const loadedSkills = skillsFile.skills.map((skill) => {
+    const sourcePath = path.join(registryDir, "..", skill.path, "SOURCE.json");
+    const source = fs.existsSync(sourcePath)
+      ? JSON.parse(fs.readFileSync(sourcePath, "utf8"))
+      : {};
+    return {
+      ...skill,
+      credit: skillCredit(skill, source),
+      catalogedAt:
+        typeof source.retrievedAt === "string" ? source.retrievedAt : undefined,
+    } as Skill;
+  });
+  const packed = {
+    skills: loadedSkills,
+    domains: domainsFile.domains,
+    resources: resourcesFile.resources,
+    resourceCategories: resourcesFile.categories,
+    generatedAt: skillsFile.generatedAt,
+  };
+  registryStore.__khRegistryLoaded = packed;
+  return packed;
+}
+
+const registryData = loadRegistryData();
+export const skills = registryData.skills;
+export const domains = registryData.domains;
+export const resources = registryData.resources;
+export const resourceCategories = registryData.resourceCategories;
+export const generatedAt = registryData.generatedAt;
 
 export const stats = {
   skills: skills.length,
   featured: skills.filter((skill) => skill.featured).length,
   resources: resources.length,
   domains: domains.length,
-  categories: resourcesFile.categories.length,
+  categories: resourceCategories.length,
 };
 
 export type Quality = {

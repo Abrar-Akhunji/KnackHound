@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { MotionPlaybookToggle } from "./MotionPlaybookToggle";
 import { ActionLink } from "../motion/ActionLink";
+
 const links = [
   { href: "/", label: "Discover" },
   { href: "/skills", label: "Skills" },
@@ -19,6 +20,7 @@ const links = [
   { href: "/graph", label: "Skill map" },
   { href: "/mcp", label: "MCP" },
 ];
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -27,8 +29,10 @@ export function Header() {
   const nav = useRef<HTMLElement>(null);
   const { scrollY, scrollYProgress } = useScroll();
   const reduced = useReducedMotion();
+
   useMotionValueEvent(scrollY, "change", (value) => setCompact(value > 75));
   useEffect(() => setOpen(false), [pathname]);
+
   useEffect(() => {
     if (!open) return;
     nav.current?.querySelector("a")?.focus({ preventScroll: true });
@@ -40,17 +44,31 @@ export function Header() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [open]);
+
+  if (pathname === "/playbook") return null;
+
+  const trackGlass = (event: React.PointerEvent<HTMLElement>) => {
+    if (reduced) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--gl-x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--gl-y", `${event.clientY - rect.top}px`);
+  };
+
   return (
     <header
-      className={`site-header motion-header ${compact ? "is-compact" : ""}`}
+      className={`site-header motion-header kh-floating-header ${compact ? "is-compact" : ""}`}
       data-compact={compact}
     >
-      <BrandLogo />
+      <div className="kh-pill-capsule kh-brand-capsule">
+        <BrandLogo />
+      </div>
+
       <nav
         aria-label="Primary"
         id="primary-nav"
         ref={nav}
-        className={open ? "mobile-open" : ""}
+        className={`kh-pill-capsule kh-nav-capsule ${open ? "mobile-open" : ""}`}
+        onPointerMove={trackGlass}
       >
         {links.map((link) => {
           const active =
@@ -63,6 +81,7 @@ export function Header() {
               aria-current={active ? "page" : undefined}
               onClick={() => setOpen(false)}
               className="kinetic-nav-link"
+              data-cursor={link.label}
             >
               <span className="nav-label">
                 <span>{link.label}</span>
@@ -75,15 +94,21 @@ export function Header() {
                   transition={
                     reduced
                       ? { duration: 0 }
-                      : { type: "spring", stiffness: 380, damping: 34 }
+                      : { type: "spring", stiffness: 420, damping: 32 }
                   }
                 />
               )}
             </Link>
           );
         })}
+        <motion.span
+          className="nav-reading-progress"
+          style={{ scaleX: scrollYProgress }}
+          aria-hidden="true"
+        />
       </nav>
-      <div className="header-actions">
+
+      <div className="header-actions kh-pill-capsule kh-actions-capsule">
         <MotionPlaybookToggle />
         <a
           href="https://github.com/abrar225/KnackHound"
@@ -91,28 +116,25 @@ export function Header() {
           rel="noreferrer"
           aria-label="GitHub repository"
           className="icon-button github-link"
+          data-cursor="GitHub"
         >
-          <Github size={18} />
+          <Github size={16} />
         </a>
         <ActionLink href="/mcp" className="header-connect">
           Connect agent
         </ActionLink>
         <button
           ref={menu}
+          type="button"
           className="icon-button menu-toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="primary-nav"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
-      <motion.span
-        className="nav-reading-progress"
-        style={{ scaleX: scrollYProgress }}
-        aria-hidden="true"
-      />
     </header>
   );
 }

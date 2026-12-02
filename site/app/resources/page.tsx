@@ -21,9 +21,9 @@ export default function ResourcesPage() {
       >
         <CatalogBrowser
           mode="resources"
-          skills={skills}
+          skills={[]}
           resources={resources}
-          domains={domains}
+          domains={[]}
           categories={resourceCategories}
           generatedAt={generatedAt}
         />

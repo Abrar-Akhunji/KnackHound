@@ -20,9 +20,9 @@ export default function SkillsPage() {
         <CatalogBrowser
           mode="skills"
           skills={skills}
-          resources={resources}
+          resources={[]}
           domains={domains}
-          categories={resourceCategories}
+          categories={[]}
           generatedAt={generatedAt}
         />
       </Suspense>

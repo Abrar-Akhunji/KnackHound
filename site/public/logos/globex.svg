@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 30" fill="none">
+  <circle cx="15" cy="15" r="10" stroke="#0f0f0e" stroke-width="2"/>
+  <ellipse cx="15" cy="15" rx="4.5" ry="10" stroke="#0f0f0e" stroke-width="1.5"/>
+  <path d="M5.5 15H24.5" stroke="#0f0f0e" stroke-width="1.5"/>
+  <text x="33" y="20" fill="#0f0f0e" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="-0.02em">GLOBEX</text>
+</svg>

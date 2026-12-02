@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PlaybookLink, playbookPath } from "./PlaybookTransition";
 
-const returnKey = "knackhound:motion-playbook:return";
+export const returnKey = "knackhound:motion-playbook:return";
 
-function sameSiteReturn(value: string | null) {
+export function sameSiteReturn(value: string | null | undefined) {
   if (!value) return undefined;
   try {
     const destination = new URL(value, location.origin);

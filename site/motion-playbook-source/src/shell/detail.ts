@@ -1,16 +1,18 @@
 /**
- * Component detail view: Preview + Playground, Copy Prompt, Copy Code, Docs.
- * Everything shown here is derived from the registry entry and the real effect sources.
+ * Split Lightbox Component Inspector: Live Preview / Legacy Stage + Prompt, Code, Docs, Params, Similar.
+ * Everything shown here is derived from the registry entry and real effect sources.
  */
 import type { Entry, ParamDef } from "../registry";
-import { BY_ID } from "../registry";
+import { BY_ID, ENTRIES, GROUPS, techKeys } from "../registry";
 import { AGENTS, buildPrompt, installLine, type Agent } from "../lib/prompt";
 import { allCode, type CodeFile } from "../lib/codegen";
 import { highlight } from "../lib/highlight";
 import { defaultsOf, getParams } from "../lib/params";
+import { mountLegacyStage, T } from "./legacy.js";
 
 const dv = document.getElementById("dv")!;
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function copyText(text: string): Promise<boolean> {
   try {
@@ -60,6 +62,7 @@ interface Ctx {
   file: number;
   theme: string;
   onClose: () => void;
+  onSelect: (id: string) => void;
   ready: boolean;
   off: Array<() => void>;
 }
@@ -78,7 +81,24 @@ export function closeDetail() {
 const frameOf = () => dv.querySelector<HTMLIFrameElement>("iframe.pv-iframe");
 const send = (m: object) => frameOf()?.contentWindow?.postMessage({ pb: 1, ...m }, location.origin);
 
-export async function openDetail(e: Entry, o: { theme: string; onClose: () => void }) {
+function findSimilar(target: Entry): Entry[] {
+  const tags = new Set(target.tags);
+  return ENTRIES.filter((candidate) => candidate.id !== target.id)
+    .map((candidate) => {
+      let score = candidate.group === target.group ? 4 : 0;
+      for (const tag of candidate.tags) if (tags.has(tag)) score += 2;
+      if (candidate.source === target.source) score += 1;
+      return { candidate, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.candidate);
+}
+
+export async function openDetail(
+  e: Entry,
+  o: { theme: string; onClose: () => void; onSelect?: (id: string) => void },
+) {
   if (cur && cur.e.id === e.id) return;
   closeDetail();
   const seq = counter;
@@ -107,6 +127,7 @@ export async function openDetail(e: Entry, o: { theme: string; onClose: () => vo
     file: 0,
     theme: o.theme,
     onClose: o.onClose,
+    onSelect: o.onSelect ?? ((id) => { location.hash = `/c/${id}`; }),
     ready: false,
     off: [],
   };
@@ -136,8 +157,13 @@ export async function openDetail(e: Entry, o: { theme: string; onClose: () => vo
   addEventListener("keydown", onKey);
   addEventListener("message", onMsg);
   document.addEventListener("pb-theme", onTheme);
-  ctx.off.push(() => removeEventListener("keydown", onKey), () => removeEventListener("message", onMsg), () => document.removeEventListener("pb-theme", onTheme), () => frameOf()?.remove());
-  dv.querySelector<HTMLElement>(".back")?.focus();
+  ctx.off.push(
+    () => removeEventListener("keydown", onKey),
+    () => removeEventListener("message", onMsg),
+    () => document.removeEventListener("pb-theme", onTheme),
+    () => frameOf()?.remove(),
+  );
+  dv.querySelector<HTMLElement>("[data-act='close']")?.focus();
 }
 
 function note(c: Ctx, text: string) {
@@ -146,8 +172,14 @@ function note(c: Ctx, text: string) {
 }
 
 function previewSrc(c: Ctx) {
-  const q = new URLSearchParams({ id: c.e.previewId ?? c.e.id, k: c.e.render === "react" ? "react" : c.e.render, theme: c.theme });
-  const changed = Object.fromEntries(Object.entries(c.config).filter(([k, v]) => v !== c.defaults[k] && v !== ""));
+  const q = new URLSearchParams({
+    id: c.e.previewId ?? c.e.id,
+    k: c.e.render === "react" ? "react" : c.e.render,
+    theme: c.theme,
+  });
+  const changed = Object.fromEntries(
+    Object.entries(c.config).filter(([k, v]) => v !== c.defaults[k] && v !== ""),
+  );
   if (Object.keys(changed).length) q.set("p", JSON.stringify(changed));
   if (c.variant) q.set("variant", c.variant);
   return `preview.html?${q}`;
@@ -156,17 +188,113 @@ function previewSrc(c: Ctx) {
 function render(c: Ctx) {
   const e = c.e;
   const classic = e.origin === "legacy";
+  const groupName = GROUPS.find((g) => g.id === e.group)?.name ?? e.group;
+  const stack = techKeys(e);
+  const similar = findSimilar(e);
+  const sourceLabel = e.attribution || e.refs[0]?.label || e.license;
+
   dv.innerHTML = `
-  <div class="dv-h"><button class="back" type="button" data-act="close">← Library</button>
-    <div class="meta"><h1>${esc(e.title)}</h1><span class="badge n">${esc(e.group)}</span><span class="badge">${esc(e.source)}</span><span class="badge">${e.difficulty}</span>${e.interaction.map((i) => `<span class="badge">${i}</span>`).join("")}</div>
-    <div class="acts"><button class="sb" data-act="copy-prompt" type="button">Copy prompt</button><button class="sb" data-act="copy-all" type="button">Copy code</button></div></div>
-  <div class="dv-tabs" role="tablist">${(["preview", "prompt", "code", "docs"] as Tab[]).map((t) => `<button role="tab" id="t-${t}" aria-selected="${t === c.tab}" aria-controls="p-${t}" data-tab="${t}">${t === "preview" ? (classic ? "Preview" : "Preview & Playground") : t === "prompt" ? "Copy Prompt" : t === "code" ? "Copy Code" : "Docs"}</button>`).join("")}</div>
-  <div class="dv-b">
-    <div class="dv-p on" id="p-preview" role="tabpanel" aria-labelledby="t-preview">${previewPanel(c)}</div>
-    <div class="dv-p" id="p-prompt" role="tabpanel" aria-labelledby="t-prompt"></div>
-    <div class="dv-p" id="p-code" role="tabpanel" aria-labelledby="t-code"></div>
-    <div class="dv-p" id="p-docs" role="tabpanel" aria-labelledby="t-docs">${docsPanel(c)}</div>
+  <div class="dv-backdrop" data-act="close" aria-hidden="true"></div>
+  <div class="dv-card" role="document">
+    <div class="dv-left">
+      <div class="dv-left-bar">
+        <div class="dv-tabs" role="tablist">
+          ${(["preview", "prompt", "code", "docs"] as Tab[])
+            .map(
+              (t) =>
+                `<button role="tab" id="t-${t}" aria-selected="${t === c.tab}" aria-controls="p-${t}" data-tab="${t}">${
+                  t === "preview" ? "Preview" : t === "prompt" ? "Prompt" : t === "code" ? "Code" : "Docs"
+                }</button>`,
+            )
+            .join("")}
+        </div>
+        ${
+          classic
+            ? `<div class="pv-acts"><button class="sb" data-act="legacy-replay" type="button">↻ Replay</button></div>`
+            : `<div class="pv-acts">
+                <button class="sb" data-act="replay" type="button">↻ Replay</button>
+                <button class="sb" data-act="pause" type="button" aria-pressed="false">❚❚ Pause</button>
+                <button class="sb" data-act="fs" type="button">⛶ Full</button>
+                <span class="seg" role="group" aria-label="Viewport">
+                  ${(["desktop", "tablet", "mobile"] as VP[])
+                    .map(
+                      (v) =>
+                        `<button type="button" data-vp="${v}" aria-pressed="${v === c.vp}">${v[0].toUpperCase() + v.slice(1)}</button>`,
+                    )
+                    .join("")}
+                </span>
+                <select id="variant" aria-label="Example variant" hidden></select>
+              </div>`
+        }
+      </div>
+
+      <div class="dv-left-body">
+        <div class="dv-p on" id="p-preview" role="tabpanel" aria-labelledby="t-preview">${previewPanel(c)}</div>
+        <div class="dv-p" id="p-prompt" role="tabpanel" aria-labelledby="t-prompt"></div>
+        <div class="dv-p" id="p-code" role="tabpanel" aria-labelledby="t-code"></div>
+        <div class="dv-p" id="p-docs" role="tabpanel" aria-labelledby="t-docs">${docsPanel(c)}</div>
+      </div>
+    </div>
+
+    <aside class="dv-right" aria-label="Component details">
+      <div class="dv-right-head">
+        <div class="dv-chips">
+          <span class="badge n">${esc(groupName)}</span>
+          <span class="badge">${esc(e.difficulty)}</span>
+        </div>
+        <button class="dv-close" type="button" data-act="close" aria-label="Close details">✕</button>
+      </div>
+
+      <h1 class="dv-title">${esc(e.title)}</h1>
+      <p class="dv-summary">${esc(e.summary)}</p>
+
+      <div class="dv-credit">
+        <span class="dv-credit-dot" aria-hidden="true"></span>
+        <div>
+          <strong>${esc(e.source === "dithercn" ? "Dithercn" : e.source === "oversight" ? "Website section" : e.source === "video" ? "Awwwards breakdown" : "Playbook Classic")}</strong>
+          <small>${esc(sourceLabel)}</small>
+        </div>
+      </div>
+
+      <div class="dv-cta-stack">
+        <button class="dv-btn-primary" data-act="copy-prompt" type="button">Copy universal prompt →</button>
+        <div class="dv-btn-row">
+          <button class="dv-btn-sec" data-act="copy-all" type="button">Copy code</button>
+          <button class="dv-btn-sec" data-act="dl-zip" type="button">Download .zip</button>
+        </div>
+      </div>
+
+      <dl class="dv-meta-table">
+        <div><dt>Category</dt><dd>${esc(groupName)}</dd></div>
+        <div><dt>Trigger</dt><dd>${esc(e.interaction.join(", "))}</dd></div>
+        <div><dt>Stack</dt><dd class="dv-meta-tags">${stack.map((t) => `<span class="badge">${esc(t)}</span>`).join("")}</dd></div>
+      </dl>
+
+      ${
+        c.params.length > 0
+          ? `<div class="dv-playground">
+              <h4>Playground <button class="lk" data-act="reset" type="button">Reset</button></h4>
+              <div id="pg"></div>
+            </div>`
+          : ""
+      }
+
+      <div class="dv-similar">
+        <h4>Similar animations</h4>
+        <div class="dv-sim-grid">
+          ${similar
+            .map(
+              (sim) => `<button type="button" class="dv-sim-card" data-sim="${esc(sim.id)}">
+                <strong>${esc(sim.title)}</strong>
+                <span>${esc(techKeys(sim).slice(0, 2).join(" · "))}</span>
+              </button>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </aside>
   </div>`;
+
   const tabs = dv.querySelector(".dv-tabs")!;
   tabs.addEventListener("keydown", (ev) => {
     const k = (ev as KeyboardEvent).key;
@@ -176,8 +304,9 @@ function render(c: Ctx) {
     bs[(i + (k === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].click();
     (document.activeElement as HTMLElement | null)?.blur();
   });
+
   wire(c);
-  mountFrame(c);
+  mountPreview(c);
   syncParams(c);
 }
 
@@ -185,19 +314,49 @@ function render(c: Ctx) {
 function previewPanel(c: Ctx): string {
   const e = c.e;
   if (e.origin === "legacy") {
-    return `<div class="pane"><p style="max-width:60ch">Classic Playbook effects are previewed live in the library page, where they share the page scroll and cursor. This detail view gives you the prompt, the technique snippet and the docs.</p><p><button class="sb" data-act="show-on-page" type="button">Show it on the page →</button></p></div>`;
+    const legacy = T[e.legacyIndex ?? -1];
+    const flags = legacy?.[4] ?? "";
+    const scrollBar = flags.includes("s")
+      ? `<div class="dv-legacy-scrub"><label for="legacy-scrub">Scroll progress</label><input id="legacy-scrub" type="range" min="0" max="1" step="0.01" value="0.5"></div>`
+      : "";
+    return `<div class="pv-wrap-single">
+      <div class="pv-stage dv-legacy-stage-wrap">
+        <div class="st dv-legacy-stage" id="dv-legacy-stage"></div>
+      </div>
+      ${scrollBar}
+      <div class="pv-note">${esc(e.summary)}</div>
+    </div>`;
   }
-  return `<div class="pv-wrap"><div class="pv-main">
-    <div class="pv-bar"><button class="sb" data-act="replay" type="button">↻ Replay</button><button class="sb" data-act="pause" type="button" aria-pressed="false">❚❚ Pause</button><button class="sb" data-act="reset" type="button">Reset</button><button class="sb" data-act="fs" type="button">⛶ Fullscreen</button><span class="sep"></span>
-      <span class="seg" role="group" aria-label="Viewport">${(["desktop", "tablet", "mobile"] as VP[]).map((v) => `<button type="button" data-vp="${v}" aria-pressed="${v === c.vp}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</span>
-      <select id="variant" aria-label="Example variant" hidden></select></div>
-    <div class="pv-stage"><div class="pv-frame" data-vp="${c.vp}" style="overflow:hidden"><iframe class="pv-iframe" data-pb="${esc(e.id)}" title="${esc(e.title)} live preview" style="width:100%;height:100%;border:0;display:block" sandbox="allow-scripts allow-same-origin" allow="fullscreen"></iframe></div></div>
-    <div class="pv-note">${esc(e.summary)}</div></div>
-    <aside class="pv-side" aria-label="Playground"><h4>Playground <button class="lk" data-act="reset" type="button">Reset</button></h4><div id="pg"></div>
-      <h4 style="margin-top:18px">Config</h4><div class="codebox" style="max-height:200px"><pre id="cfg"></pre></div></aside></div>`;
+  return `<div class="pv-wrap-single">
+    <div class="pv-stage">
+      <div class="pv-frame" data-vp="${c.vp}">
+        <iframe class="pv-iframe" data-pb="${esc(e.id)}" title="${esc(e.title)} live preview" sandbox="allow-scripts allow-same-origin" allow="fullscreen"></iframe>
+      </div>
+    </div>
+    <div class="pv-note">${esc(e.summary)}</div>
+  </div>`;
 }
 
-function mountFrame(c: Ctx) {
+function mountPreview(c: Ctx) {
+  if (c.e.origin === "legacy" && typeof c.e.legacyIndex === "number") {
+    const stage = dv.querySelector<HTMLElement>("#dv-legacy-stage");
+    if (!stage) return;
+    const stop = mountLegacyStage(stage, c.e.legacyIndex, { modal: true });
+    c.off.push(stop);
+    const scrub = dv.querySelector<HTMLInputElement>("#legacy-scrub");
+    if (scrub) {
+      const applyScrub = () => {
+        const val = +scrub.value;
+        stage.style.setProperty("--p", val.toFixed(3));
+        stage.querySelectorAll<HTMLElement>(".w").forEach((w, i, arr) => {
+          w.style.opacity = i / arr.length < val * 1.05 - 0.05 ? "1" : ".2";
+        });
+      };
+      scrub.addEventListener("input", applyScrub);
+      c.off.push(() => scrub.removeEventListener("input", applyScrub));
+    }
+    return;
+  }
   const f = frameOf();
   if (f) f.src = previewSrc(c);
 }
@@ -222,7 +381,7 @@ function control(p: ParamDef, v: unknown): string {
       return `<div class="pm"><div class="row2"><input id="${id}" data-k="${p.key}" type="checkbox"${v ? " checked" : ""}><label for="${id}" style="flex:1">${esc(p.label)}</label></div></div>`;
     case "color": {
       const hex = typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "#888888";
-      return `<div class="pm">${head(`<output id="o-${id}">${v || "default"}</output>`)}<div class="row2"><input id="${id}" data-k="${p.key}" type="color" value="${hex}"><button class="lk" data-unset="${p.key}" type="button">use default</button></div></div>`;
+      return `<div class="pm">${head(`<output id="o-${id}">${v || "default"}</output>`)}<div class="row2"><input id="${id}" data-k="${p.key}" type="color" value="${hex}"><button class="lk" data-unset="${p.key}" type="button">default</button></div></div>`;
     }
     default:
       return `<div class="pm">${head("")}<input id="${id}" data-k="${p.key}" type="text" value="${esc(String(v ?? ""))}"></div>`;
@@ -231,40 +390,40 @@ function control(p: ParamDef, v: unknown): string {
 
 function syncParams(c: Ctx) {
   const pg = dv.querySelector("#pg");
-  if (pg) {
-    pg.innerHTML = c.params.length
-      ? c.params.map((p) => control(p, c.config[p.key])).join("")
-      : `<p class="pg-empty">${c.e.origin === "dither" ? "Open the example variants above to explore this component; live knobs are available for Dithercn backgrounds." : "This component has no adjustable parameters."}</p>`;
-  }
-  cfgText(c);
-}
-function cfgText(c: Ctx) {
-  const pre = dv.querySelector("#cfg");
-  if (!pre) return;
-  const out = Object.fromEntries(Object.entries(c.config).filter(([k, v]) => v !== "" && (c.e.origin !== "dither" || v !== c.defaults[k])));
-  pre.textContent = JSON.stringify(out, null, 2);
+  if (!pg) return;
+  pg.innerHTML = c.params.map((p) => control(p, c.config[p.key])).join("");
 }
 
 function setParam(c: Ctx, key: string, value: unknown) {
   c.config = { ...c.config, [key]: value };
   send({ type: "update", params: { [key]: value } });
-  cfgText(c);
-  c.files = []; // regenerate code/prompt on next view
+  c.files = [];
   if (c.tab === "prompt") renderPrompt(c);
   if (c.tab === "code") void renderCode(c);
 }
 
 /* ---------- prompt ---------- */
 function promptText(c: Ctx): string {
-  return buildPrompt({ entry: c.e, agent: c.agent, params: c.params, config: c.e.origin === "dither" ? Object.fromEntries(Object.entries(c.config).filter(([k, v]) => v !== "" && v !== c.defaults[k])) : c.config, code: c.files.map((f) => `// ${f.path}\n${f.content}`).join("\n\n"), includeCode: c.withCode && c.files.length > 0 });
+  return buildPrompt({
+    entry: c.e,
+    agent: c.agent,
+    params: c.params,
+    config:
+      c.e.origin === "dither"
+        ? Object.fromEntries(Object.entries(c.config).filter(([k, v]) => v !== "" && v !== c.defaults[k]))
+        : c.config,
+    code: c.files.map((f) => `// ${f.path}\n${f.content}`).join("\n\n"),
+    includeCode: c.withCode && c.files.length > 0,
+  });
 }
+
 function renderPrompt(c: Ctx) {
   const el = dv.querySelector<HTMLElement>("#p-prompt")!;
   const text = promptText(c);
   el.innerHTML = `<div class="pane"><div class="tl-row"><span class="seg" role="group" aria-label="Target agent">${AGENTS.map((a) => `<button type="button" data-agent="${a.id}" aria-pressed="${a.id === c.agent}">${a.label}</button>`).join("")}</span>
-    <label><input type="checkbox" id="wc"${c.withCode ? " checked" : ""}> Include reference code</label>
+    <label><input type="checkbox" id="wc"${c.withCode ? " checked" : ""}> Include code</label>
     <button class="sb" data-act="copy-prompt" type="button" style="margin-left:auto">Copy prompt</button><button class="sb" data-act="dl-prompt" type="button">Download .md</button></div>
-    <p class="pg-empty" style="margin:0 0 10px">Self-contained: pasted into a fresh agent session it needs no other context. It reflects the playground values on the Preview tab.</p>
+    <p class="pg-empty" style="margin:0 0 10px">Self-contained prompt reflecting any active Playground parameters.</p>
     <div class="codebox"><pre class="wrap" id="ptxt"></pre></div></div>`;
   el.querySelector("#ptxt")!.textContent = text;
 }
@@ -284,6 +443,7 @@ async function ensureFiles(c: Ctx) {
   }
   return c.files;
 }
+
 async function renderCode(c: Ctx) {
   const el = dv.querySelector<HTMLElement>("#p-code")!;
   const files = await ensureFiles(c);
@@ -298,11 +458,15 @@ async function renderCode(c: Ctx) {
   const tabs = order
     .map((g) => {
       const items = files.map((x, i) => [x, i] as const).filter(([x]) => x.group === g);
-      return items.length ? `${g !== "main" && g ? `<span class="grp">${g}</span>` : ""}${items.map(([x, i]) => `<button type="button" role="tab" data-file="${i}" aria-selected="${i === c.file}">${esc(x.path)}</button>`).join("")}` : "";
+      return items.length
+        ? `${g !== "main" && g ? `<span class="grp">${g}</span>` : ""}${items
+            .map(([x, i]) => `<button type="button" role="tab" data-file="${i}" aria-selected="${i === c.file}">${esc(x.path)}</button>`)
+            .join("")}`
+        : "";
     })
     .join("");
   el.innerHTML = `<div class="pane"><div class="inst"><span style="color:var(--mu)">Install</span><code>${esc(installLine(c.e))}</code><button class="sb" data-act="copy-install" type="button">Copy</button></div>
-    <div class="tl-row"><button class="sb" data-act="copy-file" type="button">Copy file</button><button class="sb" data-act="copy-all" type="button">Copy all files</button><button class="sb" data-act="dl-zip" type="button">⬇ Download bundle (.zip)</button><span class="pg-empty">${files.length} file${files.length > 1 ? "s" : ""} · ${c.e.origin === "effect" ? "the same file runs the preview" : c.e.origin === "dither" ? "the same components run the preview" : "classic snippet"}</span></div>
+    <div class="tl-row"><button class="sb" data-act="copy-file" type="button">Copy file</button><button class="sb" data-act="copy-all" type="button">Copy all files</button><button class="sb" data-act="dl-zip" type="button">⬇ Bundle (.zip)</button><span class="pg-empty">${files.length} file${files.length > 1 ? "s" : ""}</span></div>
     <div class="ftabs" role="tablist">${tabs}</div>
     <div class="codebox"><pre><code>${highlight(f.content, f.lang)}</code></pre></div></div>`;
 }
@@ -312,7 +476,14 @@ function docsPanel(c: Ctx): string {
   const e = c.e;
   const d = e.docs;
   const para = (s: string) => `<p>${esc(s)}</p>`;
-  const paramRows = c.params.map((p) => `<tr><td><code>${esc(p.key)}</code></td><td>${esc(p.label)}</td><td>${p.type === "range" ? `${p.min} – ${p.max}` : p.type === "select" ? esc(p.options.join(", ")) : p.type}</td><td><code>${esc(JSON.stringify(p.default))}</code></td></tr>`).join("");
+  const paramRows = c.params
+    .map(
+      (p) =>
+        `<tr><td><code>${esc(p.key)}</code></td><td>${esc(p.label)}</td><td>${
+          p.type === "range" ? `${p.min} – ${p.max}` : p.type === "select" ? esc(p.options.join(", ")) : p.type
+        }</td><td><code>${esc(JSON.stringify(p.default))}</code></td></tr>`,
+    )
+    .join("");
   return `<div class="pane doc"><h3>How it works</h3>${para(d.how)}<h3>Use cases</h3>${para(d.use)}
     <h3>Libraries &amp; technique</h3><ul><li>${esc(e.tech.join(", "))}</li><li>Install: <code>${esc(installLine(e))}</code></li><li>Difficulty: ${e.difficulty}. Interaction: ${e.interaction.join(", ")}.</li></ul>
     ${d.perf ? `<h3>Performance</h3>${para(d.perf)}` : ""}${d.a11y ? `<h3>Accessibility</h3>${para(d.a11y)}` : ""}
@@ -325,7 +496,9 @@ function docsPanel(c: Ctx): string {
 /* ---------- wiring ---------- */
 function setTab(c: Ctx, t: Tab) {
   c.tab = t;
-  dv.querySelectorAll<HTMLButtonElement>(".dv-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  dv.querySelectorAll<HTMLButtonElement>(".dv-tabs button").forEach((b) =>
+    b.setAttribute("aria-selected", String(b.dataset.tab === t)),
+  );
   dv.querySelectorAll(".dv-p").forEach((p) => p.classList.toggle("on", p.id === `p-${t}`));
   send({ type: c.paused || t !== "preview" ? "pause" : "play" });
   if (t === "prompt") renderPrompt(c);
@@ -348,6 +521,11 @@ function wire(c: Ctx) {
   dv.onclick = async (ev) => {
     if (cur !== c) return;
     const t = ev.target as HTMLElement;
+    const sim = t.closest<HTMLElement>("[data-sim]");
+    if (sim?.dataset.sim) {
+      c.onSelect(sim.dataset.sim);
+      return;
+    }
     const tab = t.closest<HTMLElement>("[data-tab]");
     if (tab) return setTab(c, tab.dataset.tab as Tab);
     const vp = t.closest<HTMLElement>("[data-vp]");
@@ -379,6 +557,13 @@ function wire(c: Ctx) {
     switch (a) {
       case "close":
         return c.onClose();
+      case "legacy-replay": {
+        const stage = dv.querySelector<HTMLElement>("#dv-legacy-stage");
+        if (stage && typeof c.e.legacyIndex === "number") {
+          mountLegacyStage(stage, c.e.legacyIndex, { modal: true });
+        }
+        return;
+      }
       case "replay":
         return send({ type: "replay" });
       case "pause":
@@ -398,10 +583,6 @@ function wire(c: Ctx) {
         const el = dv.querySelector<HTMLElement>(".pv-frame");
         return void el?.requestFullscreen?.().catch(() => toast("Fullscreen is not available here"));
       }
-      case "show-on-page":
-        c.onClose();
-        setTimeout(() => document.getElementById(`e${c.e.legacyIndex! + 1}`)?.scrollIntoView({ block: "center" }), 60);
-        return;
       case "copy-prompt":
         if (c.withCode) await ensureFiles(c);
         return flash(await copyText(promptText(c)), "Prompt copied");
@@ -421,7 +602,9 @@ function wire(c: Ctx) {
         if (!files.length || cur !== c) return;
         const tree: Record<string, Uint8Array> = {};
         for (const f of files) tree[`${c.e.id}/${f.path}`] = strToU8(f.content);
-        tree[`${c.e.id}/package.json`] = strToU8(JSON.stringify({ name: c.e.id, private: true, type: "module", dependencies: c.e.deps }, null, 2));
+        tree[`${c.e.id}/package.json`] = strToU8(
+          JSON.stringify({ name: c.e.id, private: true, type: "module", dependencies: c.e.deps }, null, 2),
+        );
         return download(`${c.e.id}.zip`, zipSync(tree) as BlobPart, "application/zip");
       }
     }
@@ -430,7 +613,11 @@ function wire(c: Ctx) {
     const t = ev.target as HTMLInputElement | HTMLSelectElement;
     if (t.id === "wc") {
       c.withCode = (t as HTMLInputElement).checked;
-      return c.withCode ? void ensureFiles(c).then(() => { if (cur === c) renderPrompt(c); }) : renderPrompt(c);
+      return c.withCode
+        ? void ensureFiles(c).then(() => {
+            if (cur === c) renderPrompt(c);
+          })
+        : renderPrompt(c);
     }
     if (t.id === "variant") {
       c.variant = t.value;

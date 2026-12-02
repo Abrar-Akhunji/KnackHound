@@ -5,3 +5,4 @@ export const C: Record<string, [string, string, string]>;
 export const R: string[];
 export function legacyBuild(): { H: Record<string, string>; rules: string; cta: string; count: number };
 export function legacyInit(): void;
+export function mountLegacyStage(st: HTMLElement, index: number, options?: { modal?: boolean }): () => void;
