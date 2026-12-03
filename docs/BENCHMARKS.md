@@ -23,6 +23,22 @@ node bench/adversarial/run.mjs --detail      # 32 open-world briefs
 
 The held-out test split alone: recall@5 88.3%, confident wrong 7.6%, correct abstain 95.8%. On the frozen public briefs below, the same change moved usable kits from 54 to 53 of 80 and confident wrong from 9 to 8; on the open-world briefs it raised shortlist recall from 14/21 to 18/21 with other counts unchanged. The sealed held-out fixture below has not been re-run since the change.
 
+## Release fixtures and candidate gating (2026-12-03)
+
+A user review found wrong-task fallbacks (Angular and Expo skills for a Next.js Stripe brief, sales reporting for a Figma design), a requirement dropped from the copied kit, filler for a content-free brief, and a Hinglish brief that lost its "design only" and "don't change code". [`bench/scorecard/release-fixtures.json`](../bench/scorecard/release-fixtures.json) turns those into 21 zero-tolerance properties across paraphrases, English/Hinglish pairs, vague, unsupported and multi-stage briefs: the outcome, every detected constraint, no conflicting or filler candidate, a stated coverage for every partial candidate, and a handoff that starts with the verbatim brief. They run in `npm test` and CI. These fixtures were written while fixing the issues, so they guard against regressions; they are not an independent accuracy measurement.
+
+The fixes gate every fallback candidate before ranking (platform conflicts, a different deliverable such as reporting, migration, deployment, scraping, outreach or SEO, and candidates that cover none of the named requirements), and they label each with what it covers and what it does not. Measured on the 516 briefs against the previous commit:
+
+| All 516 briefs | Before gating | After |
+| :--- | ---: | ---: |
+| Items shown on briefs nothing fits ↓ | 2.7 | 1.7 |
+| Returned precision, first five | 52.7% | 54.2% |
+| Recall@5 | 88.2% | 87.3% |
+| False NO_MATCH ↓ | 5.3% | 6.1% |
+| Confident wrong, READY precision, correct abstain | 8.1%, 82.6%, 90% | unchanged |
+
+The router is more conservative: it now shows fewer candidates where it cannot verify a fit, and on 0.9% of briefs that loses an acceptable candidate from the first five. Content-free briefs such as “Make it better.” now get one question and no candidates.
+
 ## Frozen routing benchmark
 
 120 fictional briefs across coding, UI, graphic design, video, motion, writing, data and DevOps: 14 review prompts, 66 development prompts and 40 separately authored held-out prompts. Fixture digests are pinned in [`bench/freeze.json`](../bench/freeze.json), and individual held-out results are never printed. Method and metric definitions: [`bench/README.md`](../bench/README.md).

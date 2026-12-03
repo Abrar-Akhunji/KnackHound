@@ -1,0 +1,12 @@
+{
+  "note": "Provenance of bench/final.json, the frozen 120-brief benchmark shown on the homepage.",
+  "recordedOn": "2026-11-25",
+  "commit": "4513849",
+  "heldOutPrivate": true,
+  "laterHeldOutConfidentWrong": {
+    "count": 3,
+    "total": 40,
+    "percent": 7.5,
+    "source": "docs/BENCHMARKS.md (frozen routing benchmark, after evidence-gated READY)"
+  }
+}

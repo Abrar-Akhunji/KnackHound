@@ -145,14 +145,14 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
 
 | Measure | Result |
 | :--- | :--- |
-| Right skill in the first five, 516 stratified briefs | **87.9%** (was 54.8% before hybrid retrieval) |
+| READY answers that are right, 516 stratified briefs | **82.6%** (was 64.5% before hybrid retrieval) |
 | Confidently wrong, 516 stratified briefs | **8.1%** (was 17.1%) |
-| “Nothing fits” when a fitting skill existed | **5.5%** (was 28.9%) |
-| Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing) |
-| Confidently wrong on the sealed held-out set | **3 / 40** (was 5 / 40; measured before hybrid retrieval, the fixture is held privately) |
-| First responses under 2 KiB | **118 / 120**, about 184 tokens at the held-out median |
-| Files written to your project during discovery | **0** |
-| Website, Lighthouse desktop | **100 / 100 / 100 / 100** |
+| Release fixtures: dropped requirements or hard-constraint violations | **0 of 21** (paraphrases, English/Hinglish pairs, vague and unsupported briefs) |
+| Items shown on briefs nothing fits | **1.7** on average (was 2.7 before candidate gating) |
+| “Nothing fits” when a fitting skill existed | **6.1%** (was 28.9% before hybrid retrieval; 5.3% before candidate gating) |
+| Retrieval only: an acceptable skill among the first five | **87.3%** (was 54.8% before hybrid retrieval; 88.2% before candidate gating). Finding a candidate is not the same as a complete, correct kit. |
+| Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing; small sample) |
+| Sealed held-out set, confidently wrong | **0 / 40** on the 2026-11-25 snapshot, **3 / 40** on a later run. The fixture is private and has not been re-run since hybrid retrieval. |
 
 <p align="center">
   <img src="docs/assets/screenshots/benchmarks.jpg" alt="Benchmark cards on the website: 1/32 open-world wrong, 3/40 held-out wrong, 118/120 responses under 2 KiB, 0 files written" width="100%">

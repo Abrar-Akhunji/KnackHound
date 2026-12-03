@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Cpu, Layers, Search, Sparkles } from "lucide-react
 import { BrandMark } from "@/components/BrandLogo";
 import { HeroAuraField } from "@/components/home/HeroAuraField";
 import { PlaybookLink } from "@/components/navigation/PlaybookTransition";
+import counts from "../../catalog/counts.json";
 
 export default function NotFound() {
   return (
@@ -59,7 +60,7 @@ export default function NotFound() {
             <Layers size={16} aria-hidden="true" />
             <span>
               <strong>Skills catalog</strong>
-              <small>Browse 192 verified skills</small>
+              <small>Browse {counts.curated} curated skills</small>
             </span>
           </Link>
           <PlaybookLink href="/playbook" className="kh-404-card is-blaze" data-cursor="Playbook">

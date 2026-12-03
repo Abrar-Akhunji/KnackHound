@@ -1,5 +1,7 @@
 "use client";
 
+import counts from "../../../catalog/counts.json";
+
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 export type BootHudMode = "boot" | "dawn" | "dusk";
@@ -32,7 +34,7 @@ const DUSK_STAGES: readonly Stage[] = [
 ];
 
 const FIELD_TIPS: readonly string[] = [
-  "Describe any engineering or creative goal once — KnackHound scores 188 curated skills and stops early if nothing actually fits.",
+  `Describe any engineering or creative goal once — KnackHound searches ${counts.deliverable.toLocaleString("en-US")} deliverable skills (${counts.curated} curated) and says so when nothing fits.`,
   "Grab or flick any outer sphere above while modules hydrate, or enter Motion Playbook to toggle every canvas in full daylight.",
   "Every Playbook card previews instantly on hover and opens into a split-screen inspector with copy-ready Claude, Codex, and MCP prompts.",
   "Connect KnackHound straight to Claude Code, Cursor, Gemini, or Antigravity via MCP so your agent picks workflows deterministically.",

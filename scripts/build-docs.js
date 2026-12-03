@@ -260,6 +260,9 @@ for (const relative of ['README.md', 'AGENTS.md']) emit(relative, fillCounts(fs.
 const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 packageJson.description = `The right skill for every AI agent task: a skill router and MCP server with hybrid search over ${number(counts.deliverable)} deliverable skills (${number(counts.curated.total)} curated, ${number(counts.federated.deliverable)} verified community), ${number(counts.resources)} resources and the Motion Playbook. Says so when nothing fits.`;
 emit('package.json', JSON.stringify(packageJson, null, 2) + '\n');
+// A small counts file for client components that must not bundle the registry.
+emit('catalog/counts.json', JSON.stringify({ curated: counts.curated.total, deliverable: counts.deliverable,
+  community: counts.federated.deliverable, indexed: counts.indexed, resources: counts.resources, motion: counts.motion }, null, 2) + '\n');
 
 if (checkOnly) {
   if (drift.length) {

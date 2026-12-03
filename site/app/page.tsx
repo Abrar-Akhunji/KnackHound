@@ -3,7 +3,7 @@ import { absolute, pageMetadata, siteOrigin } from "@/lib/seo";
 import { Landing } from "@/components/Landing";
 import { siteName, tagline } from "@/lib/brand";
 import { motionEntries } from "@/lib/motion";
-import { atlas, frozenBench, openWorld } from "@/lib/proof";
+import { atlas, frozenBench, openWorld, scorecard } from "@/lib/proof";
 import { domains, resources, skills, stats } from "@/lib/registry";
 import type { ShowcaseMotionItem } from "@/components/home/PlaybookShowcase";
 
@@ -71,6 +71,7 @@ export default function Page() {
         stats={stats}
         openWorld={openWorld()}
         frozen={frozenBench()}
+        scorecard={scorecard()}
         atlas={atlas}
         motionCount={motionEntries.length}
         motionShowcase={motionShowcase}

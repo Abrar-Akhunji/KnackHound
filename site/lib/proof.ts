@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import briefs from "../../bench/adversarial/briefs.json";
 import finalBench from "../../bench/final.json";
+import finalMeta from "../../bench/final.meta.json";
+import scorecardBaseline from "../../bench/scorecard/baseline.json";
 import snapshot from "../../catalog/federated/snapshot.json";
 
 // Load the router with Node's own require so the bundler leaves its relative file paths intact.
@@ -131,67 +133,39 @@ export function openWorld(): OpenWorldStats {
   return value;
 }
 
+export type Ratio = { count: number; total: number; percent: number };
 export type FrozenBench = {
-  totalBriefs: number;
+  label: string;
+  recordedOn: string;
+  routerMatches: boolean;
+  briefs: number;
   heldOutBriefs: number;
-  confidentWrong: { before: number; after: number; percent: number };
-  heldOutConfidentWrong: { before: number; after: number; percent: number };
-  constraintAdherence: { before: number; after: number; percent: number; heldOutPercent: number };
-  fallbackAccuracy: { before: number; after: number; total: number; percent: number };
-  usableKit: { before: number; after: number; percent: number };
-  under2KiB: { count: number; total: number; percent: number };
+  confidentWrong: { after: Ratio; before: Ratio };
+  heldOutConfidentWrong: { after: Ratio; before: Ratio; later?: Ratio; laterSource?: string };
+  constraintAdherence: { after: Ratio; before: Ratio; heldOut: Ratio };
+  fallbackAccuracy: { after: Ratio; before: Ratio };
+  usableKit: { after: Ratio; before: Ratio };
+  under2KiB: { after: Ratio };
   p50Bytes: { before: number; after: number };
   p50Tokens: { before: number; after: number };
 };
 
-/** Exact routing benchmark figures loaded from bench/final.json at build time. */
+/** Frozen 120-brief figures from bench/final.json, labelled with the snapshot they come from. */
 export function frozenBench(): FrozenBench {
-  const after = finalBench.groups;
-  const before = finalBench.baseline;
-  return {
-    totalBriefs: after.all.briefs,
-    heldOutBriefs: after.heldOut.briefs,
-    confidentWrong: {
-      before: before.all.confidentWrong.count,
-      after: after.all.confidentWrong.count,
-      percent: after.all.confidentWrong.percent,
-    },
-    heldOutConfidentWrong: {
-      before: before.heldOut.confidentWrong.count,
-      after: after.heldOut.confidentWrong.count,
-      percent: after.heldOut.confidentWrong.percent,
-    },
-    constraintAdherence: {
-      before: before.all.constraintAdherence.percent,
-      after: after.all.constraintAdherence.percent,
-      percent: after.all.constraintAdherence.percent,
-      heldOutPercent: after.heldOut.constraintAdherence.percent,
-    },
-    fallbackAccuracy: {
-      before: before.all.correctNoMatchOrPartial.percent,
-      after: after.all.correctNoMatchOrPartial.percent,
-      total: after.all.correctNoMatchOrPartial.total,
-      percent: after.all.correctNoMatchOrPartial.percent,
-    },
-    usableKit: {
-      before: before.all.usableKit.percent,
-      after: after.all.usableKit.percent,
-      percent: after.all.usableKit.percent,
-    },
-    under2KiB: {
-      count: after.all.responsesUnder2KiB.count,
-      total: after.all.responsesUnder2KiB.total,
-      percent: after.all.responsesUnder2KiB.percent,
-    },
-    p50Bytes: {
-      before: before.all.firstResponseBytes.p50,
-      after: after.all.firstResponseBytes.p50,
-    },
-    p50Tokens: {
-      before: before.all.firstResponseEstimatedTokens.p50,
-      after: after.all.firstResponseEstimatedTokens.p50,
-    },
+  const { frozenFigures } = nodeRequire(path.join(root, "lib/proof-figures.js")) as {
+    frozenFigures(final: unknown, meta: unknown, root: string): FrozenBench;
   };
+  return frozenFigures(finalBench, finalMeta, root);
+}
+
+export type Scorecard = { recordedOn: string; briefs: number; confidentWrong: number; readyPrecision: number;
+  recallAt5: number; correctAbstain: number; falseNoMatch: number };
+
+/** The 516-brief scorecard baseline that CI enforces on every pull request. */
+export function scorecard(): Scorecard {
+  const { recordedAt, all } = scorecardBaseline as { recordedAt: string; all: Record<string, number> };
+  return { recordedOn: recordedAt, briefs: all.briefs, confidentWrong: all.confidentWrong, readyPrecision: all.readyPrecision,
+    recallAt5: all.recallAt5, correctAbstain: all.correctAbstain, falseNoMatch: all.falseNoMatch };
 }
 
 const totals = snapshot.funnel?.totals;

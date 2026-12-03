@@ -1,6 +1,6 @@
 import type { Domain, Resource, Skill } from "@/lib/registry";
 import { repositoryUrl } from "@/lib/brand";
-import type { FrozenBench } from "@/lib/proof";
+import type { FrozenBench, Scorecard } from "@/lib/proof";
 import { Reveal } from "./home/Reveal";
 import { HeroSection } from "./home/HeroSection";
 import { HuntSection } from "./home/HuntSection";
@@ -15,6 +15,7 @@ type Props = {
   stats: { skills: number; resources: number; domains: number; featured: number };
   openWorld: { briefs: number; confidentWrong: number; correctReady: number };
   frozen: FrozenBench;
+  scorecard: Scorecard;
   atlas: { discovered: number; routable: number };
   motionCount: number;
   motionShowcase: ShowcaseMotionItem[];
@@ -31,6 +32,7 @@ export function Landing({
   stats,
   openWorld,
   frozen,
+  scorecard,
   atlas,
   motionCount,
   motionShowcase,
@@ -51,7 +53,7 @@ export function Landing({
 
       <HuntSection routableCount={number.format(atlas.routable)} />
 
-      <BenchmarksSection openWorld={openWorld} frozen={frozen} repositoryUrl={repositoryUrl} />
+      <BenchmarksSection openWorld={openWorld} frozen={frozen} scorecard={scorecard} repositoryUrl={repositoryUrl} />
 
       <PlaybookShowcase items={motionShowcase} motionCount={motionCount} />
 
