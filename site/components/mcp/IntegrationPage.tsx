@@ -29,8 +29,17 @@ type Kit = {
   resources?: { id: string; name: string; url: string; why: string; pricing: string }[];
   stages?: { id: string; outcome?: string; check: string; skills: string[]; resources: string[] }[];
   alternatives?: CandidateCard[];
-  candidates?: { id: string; reason: string; license: string }[];
+  candidates?: { id: string; reason: string; license: string; why?: string; covers?: string[]; missing?: string[]; role?: string }[];
+  outcome?: "verified_fit" | "partial_fit" | "needs_info" | "no_verified_fit";
+  interpretedAs?: string;
   next?: string;
+};
+
+const outcomeHeading: Record<string, string> = {
+  verified_fit: "Your kit",
+  partial_fit: "Partial kit: some of the brief is not covered",
+  needs_info: "One question first",
+  no_verified_fit: "No verified kit",
 };
 
 export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTask?: string; catalogStatus: ReactNode }) {
@@ -138,11 +147,13 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
             </form>
             {err && <p role="alert">{err}</p>}
             <section aria-live="polite" aria-busy={busy}>
-              {kit?.question && <Stack gap={3}><h2>{kit.question}</h2>
+              {kit?.outcome && <h2 className="text-2xl font-semibold" data-outcome={kit.outcome}>{outcomeHeading[kit.outcome]}</h2>}
+              {kit?.constraints && kit.constraints.length > 0 && <p className="text-bone-muted">Constraints detected: {kit.constraints.join(", ")}</p>}
+              {kit?.interpretedAs && <p className="text-bone-muted">Read as: {kit.interpretedAs}</p>}
+              {kit?.question && <Stack gap={3}><p className="text-lg">{kit.question}</p>
                 {kit.choices?.map((choice) => <Button key={choice.id} label={choice.title} variant="secondary"
                   onClick={() => void find(task, choice.id)} />)}</Stack>}
               {kit?.skills && <Stack gap={4}>
-                <h2 className="text-2xl font-semibold">{kit.status === "ready" ? "Your kit" : kit.status === "partial" ? "Partial kit" : "No matching kit"}</h2>
                 {Boolean(kit.skills.length) && <section>
                   <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Skills · {kit.skills.length}</h3>
                   {kit.skills.map((s) => <article key={s.id} className="space-y-2 border-t border-white/15 py-4">
@@ -173,13 +184,18 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
                     })}
                   </ul>
                 </section>}
-                {handoff ? <CopyButton value={handoff} label="Copy kit with instructions" /> :
-                  <Button label="Prepare kit for a text-only chat" variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
+                {handoff ? <CopyButton value={handoff} label={kit.outcome === "verified_fit" || kit.outcome === "partial_fit" ? "Copy kit with brief and instructions" : "Copy brief and gaps"} /> :
+                  <Button label={kit.outcome === "verified_fit" || kit.outcome === "partial_fit" ? "Prepare kit for a text-only chat" : "Prepare brief and gaps to copy"}
+                    variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
               </Stack>}
               {Boolean(kit?.gaps?.length) && <ul>{kit?.gaps?.map(g => <li key={g}>{g}</li>)}</ul>}
               {Boolean(kit?.candidates?.length) && <section>
                 <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidates to judge · {kit?.candidates?.length}</h3>
-                <ul>{kit?.candidates?.map((item) => <li key={item.id}><code>{item.id}</code> · {item.license}<br />{item.reason}</li>)}</ul>
+                <p className="text-bone-muted">Not verified for this brief. Each one says what it covers and what it does not.</p>
+                <ul>{kit?.candidates?.map((item) => <li key={item.id} className="border-t border-white/15 py-3"><code>{item.id}</code> · {item.license}{item.role ? " · " + item.role : ""}<br />{item.reason}
+                  {Boolean(item.covers?.length) && <><br /><span>Covers: {item.covers?.join(", ")}</span></>}
+                  {Boolean(item.missing?.length) && <><br /><span>Does not cover: {item.missing?.join(", ")}</span></>}
+                  {item.why && <><br /><small className="text-bone-muted">{item.why}</small></>}</li>)}</ul>
               </section>}
               {Boolean(alternatives.length) && <section>
                 <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidate alternatives · {alternatives.length}</h3>
