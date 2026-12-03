@@ -1,17 +1,19 @@
 {
-  "recordedAt": "2026-12-01",
+  "recordedAt": "2026-12-03",
   "all": {
     "briefs": 516,
     "errors": 0,
-    "top1": 68.2,
-    "recallAt5": 87.9,
+    "top1": 69.5,
+    "recallAt5": 87.3,
     "readyCorrect": 43.6,
-    "falseNoMatch": 5.5,
+    "falseNoMatch": 6.1,
     "emptyAnswers": 2.2,
     "confidentWrong": 8.1,
     "readyPrecision": 82.6,
     "correctAbstain": 90,
     "constraintAdherence": 100,
-    "medianBytes": 1240
+    "returnedPrecision": 54.2,
+    "itemsOnNoFit": 1.7,
+    "medianBytes": 1653
   }
 }

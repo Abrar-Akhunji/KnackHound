@@ -67,6 +67,8 @@ function scoreBrief(group, text) {
     text, area: group.area, topic: group.topic, expect: group.expect, split: splitOf(text), status: card.status,
     returned: ids.slice(0, 8),
     readyCorrect: ready && selected.some(accepts),
+    acceptedReturned: ids.slice(0, 5).filter(accepts).length,
+    returnedCount: Math.min(ids.length, 5),
     top1: ids.length > 0 && accepts(ids[0]),
     hit5: ids.slice(0, 5).some(accepts),
     empty: ids.length === 0,
@@ -97,6 +99,10 @@ function summarize(results) {
     // Of briefs with no fitting skill:
     correctAbstain: pct(none.filter((r) => r.status !== 'ready').length, none.length),
     constraintAdherence: pct(constrained.filter((r) => !r.forbidden.length).length, constrained.length),
+    // Of everything shown in the first five, the share that is acceptable: the inverse of irrelevant inclusions.
+    returnedPrecision: pct(match.reduce((sum, r) => sum + r.acceptedReturned, 0), match.reduce((sum, r) => sum + r.returnedCount, 0)),
+    // Items shown for briefs nothing fits; lower means less filler to sort through.
+    itemsOnNoFit: none.length ? Math.round(10 * none.reduce((sum, r) => sum + r.returnedCount, 0) / none.length) / 10 : null,
     medianBytes: results.map((r) => r.bytes || 0).sort((a, b) => a - b)[Math.floor(results.length / 2)],
   };
 }
@@ -109,7 +115,7 @@ const byArea = Object.fromEntries([...new Set(results.map((r) => r.area))].map((
   [area, summarize(results.filter((r) => r.area === area))]));
 const scorecard = { all: summarize(results), ...bySplit, byArea };
 
-const metrics = ['top1', 'recallAt5', 'readyCorrect', 'falseNoMatch', 'confidentWrong', 'readyPrecision', 'correctAbstain', 'constraintAdherence'];
+const metrics = ['top1', 'recallAt5', 'readyCorrect', 'falseNoMatch', 'confidentWrong', 'readyPrecision', 'correctAbstain', 'constraintAdherence', 'returnedPrecision'];
 const lowerIsBetter = new Set(['falseNoMatch', 'confidentWrong']);
 const row = (name, s) => '| ' + name + ' | ' + s.briefs + ' | ' + metrics.map((m) => (s[m] === null ? '–' : s[m] + '%')).join(' | ') + ' |';
 const header = '| Slice | Briefs | Top-1 | Recall@5 | READY correct | False NO_MATCH ↓ | Confident wrong ↓ | READY precision | Correct abstain | Constraints |\n' +
@@ -117,7 +123,8 @@ const header = '| Slice | Briefs | Top-1 | Recall@5 | READY correct | False NO_M
 const table = [header, row('all', scorecard.all), row('tune', scorecard.tune), row('test', scorecard.test),
   ...Object.entries(byArea).map(([area, s]) => row(area, s))].join('\n');
 console.log(table);
-console.log('\nMedian card size ' + scorecard.all.medianBytes + ' bytes. Errors ' + scorecard.all.errors + '.');
+console.log('\nReturned precision (top five) ' + scorecard.all.returnedPrecision + '%. Items shown on no-fit briefs ' +
+  scorecard.all.itemsOnNoFit + '. Median card size ' + scorecard.all.medianBytes + ' bytes. Errors ' + scorecard.all.errors + '.');
 
 const failuresSplit = value('--failures');
 if (failuresSplit) {
