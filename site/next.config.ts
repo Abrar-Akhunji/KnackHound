@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@modelcontextprotocol/sdk"],
   outputFileTracingRoot: path.resolve(process.cwd(), ".."),
   outputFileTracingIncludes: {
-    "/api/**/*": ["../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
+    "/api/**/*": ["../LICENSE", "../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
     "/llms.txt": ["../registry/**/*.json", "../catalog/federated/**/*"],
     "/mcp": ["../registry/**/*.json", "../catalog/federated/**/*"],
     "/skills/[domain]/[slug]": ["../skills/**/*"],
