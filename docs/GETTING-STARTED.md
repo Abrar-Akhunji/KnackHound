@@ -66,6 +66,8 @@ Every export writes a version 2 `knackhound.export.json`. Its `skills` array lis
 
 ### One skill, curated or community: `add`
 
+Available from a repository checkout now, and in the npm package from version 0.1.0.
+
 ```bash
 node bin/knackhound.js add frontend/frontend-design                      # .agents/skills/frontend-design
 node bin/knackhound.js add federated/notharshhaa/devops-skills/k8s-review --target claude

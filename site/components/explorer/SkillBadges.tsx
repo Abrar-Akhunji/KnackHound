@@ -13,7 +13,7 @@ const componentLabels: Record<string, string> = {
 export function SkillBadges({ license, quality }: { license: string; quality: Quality }) {
   const verified = !["unverified", "unknown", "unlicensed"].includes(license);
   return (
-    <section className="skill-badges" aria-label="License and quality">
+    <section className="skill-badges" aria-label="License and catalog signals">
       <ul className="skill-badge-row">
         <li className={verified ? "skill-badge is-good" : "skill-badge is-warn"}>
           <span>License</span> {verified ? license : "Unverified"}
@@ -22,11 +22,11 @@ export function SkillBadges({ license, quality }: { license: string; quality: Qu
           <span>Tier</span> {quality.tier}
         </li>
         <li className="skill-badge">
-          <span>Quality</span> {quality.score}/100
+          <span>Catalog signals</span> {quality.score}/100
         </li>
       </ul>
       <details className="skill-quality-breakdown">
-        <summary>How the quality score is computed</summary>
+        <summary>What the catalog score measures</summary>
         <dl>
           {Object.entries(quality.components).map(([name, value]) => (
             <div key={name}>
@@ -37,7 +37,11 @@ export function SkillBadges({ license, quality }: { license: string; quality: Qu
             </div>
           ))}
         </dl>
-        <p>A signal that is not available counts as 50. The score orders search results; it never makes a skill deliverable.</p>
+        <p>
+          These are trust and provenance signals: license evidence, structure, a static scan, upstream activity and
+          stars. They are not evidence that the skill works for your task, and a signal that is not available counts
+          as 50. The score only orders search results; it never makes a skill deliverable.
+        </p>
       </details>
     </section>
   );

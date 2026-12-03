@@ -33,9 +33,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SKILLSMP_API_KEY: ${{ secrets.SKILLSMP_API_KEY }}
+        # Writes a separate file: the committed catalog is never replaced by a failed or partial refresh.
+        # Errors go to the log and to the report, so a failure is diagnosable.
         run: |
-          node scripts/refresh-federation.js --write 2> federation-report.json
-          cp catalog/federated/snapshot.json federation-snapshot.json
+          set -o pipefail
+          node scripts/refresh-federation.js federation-snapshot.json 2> >(tee federation-report.json >&2)
           {
             echo '### Federation refresh'
             echo ''
@@ -44,19 +46,35 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild the search index and score the refreshed catalog
+        # Scoring reads catalog metadata only, so it runs against a workspace copy without mirrored bytes.
         run: |
+          cp federation-snapshot.json catalog/federated/snapshot.json
           npm run build:index
-          npm run validate
           {
             echo ''
             echo '### Scorecard on the refreshed catalog'
             echo ''
             node bench/scorecard/run.mjs --json scorecard.json
+            echo ''
+            node bench/scorecard/release.cjs
           } | tee -a "$GITHUB_STEP_SUMMARY"
-      # The refreshed catalog is reviewed by a person before it is committed; nothing is pushed here.
+      - name: Record a failure summary
+        if: failure()
+        run: |
+          {
+            echo '### Federation refresh failed'
+            echo ''
+            echo 'Diagnostics are in the federation-metadata artifact. The committed catalog is unchanged.'
+            echo '```'
+            tail -n 40 federation-report.json 2>/dev/null || echo 'No report was written.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      # A person reviews the artifact before any catalog change is committed; nothing is pushed here.
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: federation-metadata
+          if-no-files-found: warn
           path: |
             federation-snapshot.json
             federation-report.json

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/CatalogDirectory";
 import { siteName } from "@/lib/brand";
 import { federatedSkills } from "@/lib/registry";
 import { SkillBadges } from "@/components/explorer/SkillBadges";
+import { cliSupportsAdd } from "@/lib/release";
 
 type Params = { id: string[] };
 type Props = { params: Promise<Params> };
@@ -53,14 +54,20 @@ export default async function Page({ params }: Props) {
       <section className="detail-body">
         <section className="detail-instructions">
           <header className="detail-reading-heading">
-            <h2>Install</h2>
-            <p>Writes only this skill, pinned and checksum-verified, to .agents/skills/</p>
+            <h2>Get this skill</h2>
+            <p>Pinned to the upstream commit below and checked against its recorded SHA-256.</p>
           </header>
-          <pre className="federated-install"><code>npx knackhound add {skill.id}</code></pre>
           <p>
-            Agents connected to KnackHound over MCP can read it directly with <code>get_skill</code>. This is
-            third-party content: review it before relying on it.
+            <a className="detail-source-link" href={"/api/kit?" + new URLSearchParams({ id: skill.id, format: "archive" })}>
+              Download the skill folder <ArrowUpRight size={15} />
+            </a>
           </p>
+          <p>
+            Agents connected to KnackHound over MCP can read it directly with <code>get_skill</code> and the ID{" "}
+            <code>{skill.id}</code>.
+          </p>
+          {cliSupportsAdd() && <pre className="federated-install"><code>npx knackhound add {skill.id}</code></pre>}
+          <p>This is third-party content: review it before relying on it.</p>
           {(references.length > 0 || scripts.length > 0) && (
             <>
               <h2>Files</h2>

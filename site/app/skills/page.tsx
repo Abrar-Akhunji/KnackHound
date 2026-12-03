@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { CatalogDirectory } from "@/components/CatalogDirectory";
+import counts from "../../../catalog/counts.json";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { CatalogBrowser } from "@/components/explorer/CatalogBrowser";
@@ -14,6 +16,10 @@ export const metadata = pageMetadata("/skills", "Agent skills directory | KnackH
 export default function SkillsPage() {
   return (
     <>
+      <p className="page-wrap community-callout">
+        These are the {counts.curated} curated skills. Find a kit also searches {counts.community.toLocaleString("en-US")} license-checked
+        community skills: <Link href="/skills/community">browse community skills</Link>.
+      </p>
       <Suspense
         fallback={<div className="page-wrap page-heading">Loading skills…</div>}
       >

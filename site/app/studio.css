@@ -2556,3 +2556,30 @@ body {
   color: #888;
   margin: 0;
 }
+
+/* Community catalog definitions */
+.community-definitions {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 10px 24px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.community-definitions dt {
+  color: #ddd;
+  font-weight: 600;
+}
+.community-definitions dd {
+  margin: 0;
+  color: #aaa;
+}
+.community-callout {
+  font-size: 14px;
+  color: #aaa;
+  padding-top: 16px;
+}
+@media (max-width: 640px) {
+  .community-definitions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

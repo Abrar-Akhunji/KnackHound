@@ -38,6 +38,10 @@ jobs:
             echo ''
             node bench/scorecard/run.mjs --check
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Release fixtures (zero tolerance)
+        run: |
+          set -o pipefail
+          { echo ''; echo '### Release fixtures'; echo '```'; node bench/scorecard/release.cjs; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Open-world and frozen routing benchmarks
         run: |
           set -o pipefail
