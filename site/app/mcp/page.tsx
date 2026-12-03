@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { Stack } from "@astryxdesign/core/Stack";
 import { IntegrationPage } from "@/components/mcp/IntegrationPage";
@@ -5,12 +6,21 @@ import snapshot from "../../../catalog/federated/snapshot.json";
 
 export const metadata = pageMetadata("/mcp", "Find a task kit | KnackHound", "Select skills and resources for your brief and connect your agent to KnackHound.");
 
-export default async function Page({ searchParams }: {
-  searchParams: Promise<{ task?: string | string[] }>;
-}) {
-  const { task } = await searchParams;
-  return <IntegrationPage initialTask={typeof task === "string" ? task.slice(0, 8000) : ""}
-    catalogStatus={<CatalogStatus />} />;
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <section className="page-wrap integration-page">
+          <header className="page-heading">
+            <h1>Find your task kit.</h1>
+            <p>Describe the work. Take the skills, references and checks that fit it into your next conversation.</p>
+          </header>
+        </section>
+      }
+    >
+      <IntegrationPage catalogStatus={<CatalogStatus />} />
+    </Suspense>
+  );
 }
 
 type Counts = {

@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/**/*": ["../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
     "/llms.txt": ["../registry/**/*.json", "../catalog/federated/**/*"],
+    "/mcp": ["../registry/**/*.json", "../catalog/federated/**/*"],
     "/skills/[domain]/[slug]": ["../skills/**/*"],
   },
   async headers() {

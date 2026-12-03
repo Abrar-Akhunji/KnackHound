@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen, Cpu, Github, Network, Sparkles } from "lucide-react";
 import { Header } from "./navigation/Header";
 import { PlaybookLink, PlaybookTransitionProvider } from "./navigation/PlaybookTransition";
-import { generatedAt, stats } from "@/lib/registry";
+import { generatedAt, stats } from "@/lib/site-meta";
 import { formatDate } from "@/lib/catalog";
 import { repositoryUrl } from "@/lib/brand";
 

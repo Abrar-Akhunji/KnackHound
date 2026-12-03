@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Stack } from "@astryxdesign/core/Stack";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Button } from "@astryxdesign/core/Button";
@@ -32,8 +33,10 @@ type Kit = {
   next?: string;
 };
 
-export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: string; catalogStatus: ReactNode }) {
-  const [task, setTask] = useState(initialTask);
+export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTask?: string; catalogStatus: ReactNode }) {
+  const searchParams = useSearchParams();
+  const queryTask = (searchParams.get("task") ?? initialTask).slice(0, 8000);
+  const [task, setTask] = useState(queryTask);
   const [origin, setOrigin] = useState("");
   const [kit, setKit] = useState<Kit>();
   const [alternatives, setAlternatives] = useState<CandidateCard[]>([]);
@@ -86,10 +89,10 @@ export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: s
 
   useEffect(() => {
     setOrigin(window.location.origin);
-    setTask(initialTask);
-    if (initialTask.trim()) void find(initialTask);
+    setTask(queryTask);
+    if (queryTask.trim()) void find(queryTask);
     return () => pending.current?.abort();
-  }, [initialTask]);
+  }, [queryTask]);
 
   async function prepareHandoff() {
     if (!kit) return;
