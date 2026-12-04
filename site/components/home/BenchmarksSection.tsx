@@ -1,111 +1,121 @@
 import { ArrowUpRight } from "lucide-react";
-import type { FrozenBench, Ratio, Scorecard } from "@/lib/proof";
+import baselineBench from "../../../bench/baseline.json";
+import finalBench from "../../../bench/final.json";
+import knackHound from "../../../bench/competitors/knackhound.json";
+import skillsSh from "../../../bench/competitors/skills-sh.json";
+import skillsMp from "../../../bench/competitors/skillsmp.json";
+import skillKit from "../../../bench/competitors/rohitg00.json";
+import type { FrozenBench, OpenWorldStats, Scorecard } from "@/lib/proof";
+import type { ComparisonRow } from "./BenchmarkComparison";
+import { BenchmarkExplorer } from "./BenchmarkExplorer";
 
 type Props = {
-  openWorld: { briefs: number; confidentWrong: number; correctReady: number };
+  openWorld: OpenWorldStats;
   frozen: FrozenBench;
   scorecard: Scorecard;
   repositoryUrl: string;
 };
 
-// Recorded in bench/adversarial/README.md for the router before evidence-gated READY (both splits).
-const OPEN_WORLD_BEFORE = 6;
+function searchResult(result: { eligible: number; responses: number; allComponentsTop3Metadata: number; anyResults: number }) {
+  return result.eligible && result.responses === result.eligible
+    ? { complete: result.allComponentsTop3Metadata, any: result.anyResults, total: result.eligible }
+    : null;
+}
 
-// A count and its percentage always come from the same record.
-const fraction = (ratio: Ratio) => `${ratio.count}/${ratio.total}`;
-const share = (ratio: Ratio) => `${ratio.percent}%`;
-const bar = (from: number, to: number) => ({ "--from": from, "--to": to }) as React.CSSProperties;
+function usableSizes(rows: { id: string; usable: boolean; bytes: number }[], original: boolean) {
+  return rows
+    .filter((row) => row.usable && (!original || row.id.startsWith("review-")))
+    .map((row) => row.bytes)
+    .sort((a, b) => a - b);
+}
+
+const frontier = {
+  public: {
+    total: finalBench.publicCases.length,
+    recorded: usableSizes(finalBench.publicCases, false),
+    baseline: usableSizes(baselineBench.publicCases, false),
+  },
+  original: {
+    total: finalBench.groups.originalReview.briefs,
+    recorded: usableSizes(finalBench.publicCases, true),
+    baseline: usableSizes(baselineBench.publicCases, true),
+  },
+};
+
+const peers: ComparisonRow[] = [
+  ...[
+    { name: "KnackHound", method: "Router skill shortlist", data: knackHound },
+    { name: "skills.sh", method: "Search endpoint", data: skillsSh },
+    { name: "SkillsMP", method: "Keyword API", data: skillsMp },
+    { name: "SkillKit", method: "Local marketplace v1.24.0", data: skillKit },
+  ].map(({ name, method, data }) => ({
+    name,
+    method,
+    original: searchResult(data.originalReview),
+    heldOut: searchResult(data.heldOut),
+  })),
+  { name: "Superpowers", method: "Host-driven workflow", original: null, heldOut: null },
+  { name: "Tessl", method: "Skill search and evaluation", original: null, heldOut: null },
+];
+
+function routingMetrics(group: "all" | "heldOut") {
+  return ([
+    ["usableKit", "Usable kits", "Every required component covered by a READY kit."],
+    ["confidentWrong", "Incorrect READY calls", "Lower is better."],
+    ["correctNoMatchOrPartial", "Correct abstention or partial", "Measured on briefs expected to have a gap."],
+    ["constraintAdherence", "Constraint checks passed", "Tools, formats, actions, and budgets."],
+    ["responsesUnder2KiB", "First responses under 2 KiB", "Counted across the entire selected set."],
+  ] as const).map(([metric, label, note]) => ({
+    label,
+    note,
+    recorded: finalBench.groups[group][metric],
+    baseline: finalBench.baseline[group][metric],
+  }));
+}
+
+const routing = { all: routingMetrics("all"), heldOut: routingMetrics("heldOut") };
 
 export function BenchmarksSection({ openWorld, frozen, scorecard, repositoryUrl }: Props) {
+  const original = knackHound.originalReview;
+  const bestPeer = Math.max(skillsSh.originalReview.allComponentsTop3Metadata,
+    skillsMp.originalReview.allComponentsTop3Metadata, skillKit.originalReview.allComponentsTop3Metadata);
+
   return (
     <section className="kh-proof kh-section" aria-labelledby="kh-proof-title">
-      <header className="kh-section-head kh-section-head-row" data-reveal>
-        <div>
-          <p className="kh-eyebrow">Benchmarks, not adjectives</p>
-          <h2 id="kh-proof-title">It would rather say no than send your agent the wrong way.</h2>
-          <p>
-            Open-world figures are recomputed from the current router at build time. The scorecard is the baseline CI
-            enforces on every pull request. Frozen figures are a labelled snapshot from <code>bench/final.json</code>.
-          </p>
-        </div>
-        <a className="kh-text-link" href={`${repositoryUrl}/tree/main/bench`} target="_blank" rel="noreferrer" data-cursor="Bench">
-          Read the method &amp; misses <ArrowUpRight size={16} />
+      <header className="kh-section-head kh-section-head-row">
+        <section>
+          <p className="kh-eyebrow">Benchmark results</p>
+          <h2 id="kh-proof-title">Find more of what your task needs.</h2>
+          <p>Compare how completely each tested tool finds skills for a brief, and see how much context KnackHound needs to deliver a usable kit.</p>
+        </section>
+        <a className="kh-text-link" href={`${repositoryUrl}/tree/main/bench`} data-cursor="Bench">
+          Benchmark methodology <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </header>
-
-      <div className="kh-metrics">
-        <article data-reveal>
-          <p className="kh-metric-label">Open-world briefs answered READY with the wrong skill · current router</p>
-          <p className="kh-metric">
-            <span>{openWorld.confidentWrong}</span>/{openWorld.briefs}
-          </p>
-          <p className="kh-metric-was">
-            {OPEN_WORLD_BEFORE}/{openWorld.briefs} on the router before evidence-gated READY · {openWorld.correctReady}/{openWorld.briefs} correct READY ·
-            small sample
-          </p>
-          <span className="kh-bar" style={bar(OPEN_WORLD_BEFORE / openWorld.briefs, openWorld.confidentWrong / openWorld.briefs)} />
-        </article>
-
-        <article data-reveal>
-          <p className="kh-metric-label">Confidently wrong across {scorecard.briefs} stratified briefs · CI baseline {scorecard.recordedOn}</p>
-          <p className="kh-metric">
-            <span>{scorecard.confidentWrong}%</span>
-          </p>
-          <p className="kh-metric-was">
-            READY is right {scorecard.readyPrecision}% of the time · abstains correctly on {scorecard.correctAbstain}% of briefs nothing fits
-          </p>
-          <span className="kh-bar" style={bar(1, scorecard.confidentWrong / 100)} />
-        </article>
-
-        <article data-reveal>
-          <p className="kh-metric-label">Hard constraint &amp; tool adherence · {frozen.label}</p>
-          <p className="kh-metric">
-            <span>{share(frozen.constraintAdherence.after)}</span>
-          </p>
-          <p className="kh-metric-was">
-            {fraction(frozen.constraintAdherence.after)} passed (was {fraction(frozen.constraintAdherence.before)}) ·{" "}
-            {fraction(frozen.constraintAdherence.heldOut)} on held-out
-          </p>
-          <span className="kh-bar" style={bar(frozen.constraintAdherence.before.percent / 100, frozen.constraintAdherence.after.percent / 100)} />
-        </article>
-
-        <article data-reveal>
-          <p className="kh-metric-label">First responses under the 2 KiB budget · {frozen.label}</p>
-          <p className="kh-metric">
-            <span>{frozen.under2KiB.after.count}</span>/{frozen.under2KiB.after.total}
-          </p>
-          <p className="kh-metric-was">
-            {frozen.p50Bytes.after} B median (~{frozen.p50Tokens.after} est. tokens vs {frozen.p50Tokens.before} baseline)
-          </p>
-          <span className="kh-bar" style={bar(1, frozen.under2KiB.after.percent / 100)} />
-        </article>
-      </div>
-
-      <div className="kh-bench-strip" data-reveal>
-        <div>
-          <span>Retrieval: an acceptable skill in the first five</span>
-          <strong>{scorecard.recallAt5}%</strong>
-          <small>finding a candidate, not a complete kit · {scorecard.briefs} briefs</small>
-        </div>
-        <div>
-          <span>Usable complete kits · frozen snapshot</span>
-          <strong>
-            {fraction(frozen.usableKit.after)} ({share(frozen.usableKit.after)})
-          </strong>
-          <small>was {fraction(frozen.usableKit.before)} · recorded {frozen.recordedOn}</small>
-        </div>
-        <div>
-          <span>Sealed held-out set (private fixture)</span>
-          <strong>
-            {fraction(frozen.heldOutConfidentWrong.after)} confidently wrong
-          </strong>
-          <small>
-            {frozen.recordedOn} snapshot
-            {frozen.heldOutConfidentWrong.later ? `; a later run recorded ${fraction(frozen.heldOutConfidentWrong.later)} (${frozen.heldOutConfidentWrong.laterSource})` : ""}.
-            Not recomputed here.
-          </small>
-        </div>
-      </div>
+      <section className="kh-bench-takeaway" aria-labelledby="kh-bench-takeaway-title">
+        <h3 id="kh-bench-takeaway-title">Most complete matches in the recorded peer test</h3>
+        <p>
+          KnackHound’s first three skill results covered every required component on
+          {" "}<strong>{original.allComponentsTop3Metadata} of {original.eligible} original briefs</strong>.
+          The next measured platform covered <strong>{bestPeer} of {original.eligible}</strong>.
+        </p>
+        <p>
+          The {frozen.recordedOn} routing snapshot recorded a median first response of <strong>{frozen.p50Bytes.after} bytes</strong> across {frozen.briefs} briefs.
+          On the current router’s open-world check, <strong>{openWorld.confidentWrong} of {openWorld.briefs}</strong> briefs received an incorrect READY result.
+        </p>
+        <a className="kh-text-link" href={`${repositoryUrl}/tree/main/bench/competitors`}>
+          Peer methods and raw results <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </section>
+      <BenchmarkExplorer frontier={frontier} peers={peers} routing={routing} snapshotLabel={frozen.label} />
+      <p className="kh-bench-intro">
+        The {scorecard.briefs}-brief CI baseline ({scorecard.recordedOn}) records {scorecard.recallAt5}% recall in the first five
+        and {scorecard.readyPrecision}% precision on READY results.
+        {frozen.heldOutConfidentWrong.later && (
+          <> A later held-out run recorded {frozen.heldOutConfidentWrong.later.count} incorrect READY calls out of{" "}
+            {frozen.heldOutConfidentWrong.later.total}. <a href={`${repositoryUrl}/blob/main/docs/BENCHMARKS.md`}>Later benchmark results</a></>
+        )}
+      </p>
     </section>
   );
 }

@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { Stack } from "@astryxdesign/core/Stack";
 import { IntegrationPage } from "@/components/mcp/IntegrationPage";
+import { IntegrationIntro, IntegrationRoute } from "@/components/mcp/IntegrationIntro";
 import snapshot from "../../../catalog/federated/snapshot.json";
+import "./integration.css";
 
 export const metadata = pageMetadata("/mcp", "Find a task kit | KnackHound", "Select skills and resources for your brief and connect your agent to KnackHound.");
 
@@ -10,11 +12,12 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <section className="page-wrap integration-page">
-          <header className="page-heading">
-            <h1>Find your task kit.</h1>
-            <p>Describe the work. Take the skills, references and checks that fit it into your next conversation.</p>
-          </header>
+        <section className="page-wrap integration-page kh-mcp" aria-labelledby="mcp-title">
+          <section className="kh-mcp-masthead">
+            <IntegrationIntro />
+            <IntegrationRoute phase="idle" />
+          </section>
+          <p role="status" className="kh-mcp-progress">Loading the task finder…</p>
         </section>
       }
     >

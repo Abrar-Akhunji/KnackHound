@@ -1,0 +1,18 @@
+{
+  "fixtureDigests": {
+    "review": "20a1e3987eaa07b0873415337240d2e50c9c09351c35d34360e3f671641107a1",
+    "heldOut": "362e962a5e7174b1ab7096a2476601110ff5a9e3dcb649f835d4e8ef7c097df0"
+  },
+  "originalReview": {
+    "eligible": 12,
+    "responses": 12,
+    "anyResults": 11,
+    "allComponentsTop3Metadata": 10
+  },
+  "heldOut": {
+    "eligible": 40,
+    "responses": 40,
+    "anyResults": 34,
+    "allComponentsTop3Metadata": 14
+  }
+}

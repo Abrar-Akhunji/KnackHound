@@ -5,7 +5,23 @@ import { useSearchParams } from "next/navigation";
 import { Stack } from "@astryxdesign/core/Stack";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Button } from "@astryxdesign/core/Button";
+import { ArrowRight, RotateCcw, Search } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { AgentSetup } from "./AgentSetup";
+import { IntegrationIntro, IntegrationRoute, type IntegrationPhase } from "./IntegrationIntro";
+
+const examples = [
+  { label: "React portfolio", task: "Redesign my portfolio website in React" },
+  { label: "Motion hero", task: "Build a motion hero with kinetic typography and reduced-motion support" },
+  { label: "Developer docs", task: "Write a quickstart guide for a new API" },
+];
+
+function phaseLabel(phase: IntegrationPhase) {
+  if (phase === "finding") return "Matching skills and references…";
+  if (phase === "expanding") return "Loading kit and checks…";
+  if (phase === "handoff") return "Preparing instructions…";
+  return "";
+}
 
 type CandidateCard = {
   kitId: string;
@@ -35,9 +51,9 @@ type Kit = {
   next?: string;
 };
 
-const outcomeHeading: Record<string, string> = {
-  verified_fit: "Your kit",
-  partial_fit: "Partial kit: some of the brief is not covered",
+const outcomeTitle = {
+  verified_fit: "Your task kit",
+  partial_fit: "Partial kit",
   needs_info: "One question first",
   no_verified_fit: "No verified kit",
 };
@@ -46,10 +62,11 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
   const searchParams = useSearchParams();
   const queryTask = (searchParams.get("task") ?? initialTask).slice(0, 8000);
   const [task, setTask] = useState(queryTask);
-  const [origin, setOrigin] = useState("");
   const [kit, setKit] = useState<Kit>();
   const [alternatives, setAlternatives] = useState<CandidateCard[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [phase, setPhase] = useState<IntegrationPhase>("idle");
+  const busy = phase === "finding" || phase === "expanding" || phase === "handoff";
+  const [recommendedId, setRecommendedId] = useState<string>();
   const [err, setErr] = useState("");
   const [handoff, setHandoff] = useState("");
   const [selectedWorkflow, setSelectedWorkflow] = useState<string>();
@@ -70,9 +87,10 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
-    setBusy(true);
+    setPhase("finding");
     setErr("");
     setKit(undefined);
+    setRecommendedId(undefined);
     setAlternatives([]);
     setSelectedWorkflow(workflow);
     setHandoff("");
@@ -86,29 +104,66 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
       });
       if (!cardRes.ok) throw new Error(await cardRes.text());
       const card: Kit = await cardRes.json();
-      if (!controller.signal.aborted) setAlternatives(card.alternatives || []);
+      if (controller.signal.aborted) return;
+      if (card.kitId) setPhase("expanding");
       const full = card.kitId ? await selectCard(card.kitId, brief, workflow, controller.signal) : card;
-      if (!controller.signal.aborted) setKit(full);
+      if (controller.signal.aborted) return;
+      setRecommendations(full, card.alternatives ?? []);
     } catch (error) {
-      if (!controller.signal.aborted) setErr(error instanceof Error ? error.message : "Could not load a kit.");
-    } finally {
-      if (!controller.signal.aborted) setBusy(false);
+      if (!controller.signal.aborted) {
+        setErr(error instanceof Error ? error.message : "Could not load a kit.");
+        setPhase("idle");
+      }
     }
   }
 
+  function setRecommendations(full: Kit, options: CandidateCard[]) {
+    setKit(full);
+    setRecommendedId(full.kitId);
+    setAlternatives(options);
+    setPhase("done");
+  }
+
+  function edit(value: string) {
+    pending.current?.abort();
+    setTask(value);
+    setKit(undefined);
+    setRecommendedId(undefined);
+    setAlternatives([]);
+    setHandoff("");
+    setErr("");
+    setPhase("idle");
+  }
+
   useEffect(() => {
-    setOrigin(window.location.origin);
-    setTask(queryTask);
+    edit(queryTask);
     if (queryTask.trim()) void find(queryTask);
     return () => pending.current?.abort();
   }, [queryTask]);
+
+  async function expandAlternative(id: string) {
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
+    setPhase("expanding");
+    setErr("");
+    setHandoff("");
+    try {
+      const alternative = await selectCard(id, task, selectedWorkflow, controller.signal);
+      if (!controller.signal.aborted) setKit(alternative);
+    } catch (error) {
+      if (!controller.signal.aborted) setErr(error instanceof Error ? error.message : "Could not expand alternative.");
+    } finally {
+      if (!controller.signal.aborted) setPhase("done");
+    }
+  }
 
   async function prepareHandoff() {
     if (!kit) return;
     const controller = new AbortController();
     pending.current?.abort();
     pending.current = controller;
-    setBusy(true);
+    setPhase("handoff");
     setErr("");
     try {
       const response = await fetch("/api/kit?format=handoff", { method: "POST", headers: { "content-type": "application/json" },
@@ -119,44 +174,73 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
     } catch (error) {
       if (!controller.signal.aborted) setErr(error instanceof Error ? error.message : "Could not prepare instructions.");
     } finally {
-      if (!controller.signal.aborted) setBusy(false);
+      if (!controller.signal.aborted) setPhase("done");
     }
   }
 
+  const resultTitle = kit?.outcome ? outcomeTitle[kit.outcome] :
+    kit?.status === "ready" ? "Your task kit" : kit?.status === "partial" ? "Partial kit" : "No matching kit";
+  const handoffHasKit = kit?.status === "ready" || kit?.status === "partial";
+  const copyHandoffLabel = handoffHasKit ? "Copy kit with brief and instructions" : "Copy brief and gaps";
+
   return (
-    <section className="page-wrap integration-page">
-      <header className="page-heading">
-        <h1>Find your task kit.</h1>
-        <p>Describe the work. Take the skills, references and checks that fit it into your next conversation.</p>
-      </header>
-      <section className="integration-layout">
-        <article className="setup-guide">
-          <Stack gap={5}>
-            <form className="rounded-xl border border-white/10 bg-obsidian-850 p-5" onSubmit={(e) => { e.preventDefault(); if (task.trim()) void find(task); }}>
-              <Stack gap={3}>
-                <TextArea label="What are you working on?" value={task} maxLength={8000}
-                  placeholder="Redesign my portfolio website in React for design recruiters."
-                  onChange={(value) => {
-                    pending.current?.abort();
-                    setTask(value); setKit(undefined); setHandoff(""); setErr(""); setBusy(false);
-                  }} />
-                <button type="submit" className="button self-start disabled:opacity-50" disabled={busy || !task.trim()}>
-                  {busy ? "Working…" : "Find my kit"}
-                </button>
-              </Stack>
-            </form>
-            {err && <p role="alert">{err}</p>}
-            <section aria-live="polite" aria-busy={busy}>
-              {kit?.outcome && <h2 className="text-2xl font-semibold" data-outcome={kit.outcome}>{outcomeHeading[kit.outcome]}</h2>}
-              {kit?.constraints && kit.constraints.length > 0 && <p className="text-bone-muted">Constraints detected: {kit.constraints.join(", ")}</p>}
-              {kit?.interpretedAs && <p className="text-bone-muted">Read as: {kit.interpretedAs}</p>}
-              {kit?.question && <Stack gap={3}><p className="text-lg">{kit.question}</p>
+    <section className="page-wrap integration-page kh-mcp" aria-labelledby="mcp-title">
+      <section className="kh-mcp-masthead">
+        <IntegrationIntro />
+        <IntegrationRoute phase={phase} needsReview={phase === "done" && Boolean(kit?.question || kit?.status === "no_match")} />
+      </section>
+      <section className="kh-mcp-workspace" aria-label="Task finder and setup">
+        <article className="kh-mcp-finder" id="task-finder" aria-labelledby="task-finder-title">
+          <form className="kh-mcp-form" data-phase={phase} onSubmit={(event) => {
+            event.preventDefault();
+            if (task.trim() && !busy) void find(task);
+          }}>
+            <header>
+              <p className="kh-mcp-eyebrow"><Search size={16} aria-hidden="true" /> Task finder</p>
+              <h2 id="task-finder-title">What are you working on?</h2>
+              <p>Include your stack, what you want to make, and any constraints.</p>
+            </header>
+            <TextArea label="Describe your task" value={task} maxLength={8000} rows={4}
+              placeholder="Redesign my portfolio in React. Keep the existing stack and support reduced motion."
+              onChange={edit} />
+            <section className="kh-mcp-submit" aria-label="Search actions">
+              <button type="submit" className="kh-mcp-primary" disabled={busy || !task.trim()}>
+                {phase === "finding" || phase === "expanding" ? "Finding kit…" : "Find my kit"}
+                <ArrowRight size={17} aria-hidden="true" />
+              </button>
+              {task && <button type="button" className="kh-mcp-clear" onClick={() => edit("")}>
+                <RotateCcw size={15} aria-hidden="true" /> Clear brief
+              </button>}
+            </section>
+            <section className="kh-mcp-examples" aria-label="Example briefs">
+              <small>Run an example</small>
+              {examples.map((example) => (
+                <button type="button" key={example.label} onClick={() => {
+                  setTask(example.task);
+                  void find(example.task);
+                }}>{example.label} <ArrowRight size={12} aria-hidden="true" /></button>
+              ))}
+            </section>
+          </form>
+          <p role="status" className={busy ? "kh-mcp-progress" : "sr-only"}>
+            {busy ? phaseLabel(phase) : kit ? kit.question ? "A clarification is needed." : resultTitle : ""}
+          </p>
+          {err && <p className="kh-mcp-error" role="alert">{err}</p>}
+          {(kit || alternatives.length > 0) && <section className="kh-mcp-results" aria-busy={busy} aria-label="Task kit results">
+            <Stack gap={4}>
+              {kit && <header className="kh-mcp-result-head" data-status={kit.status}>
+                <h2 data-outcome={kit.outcome}>{resultTitle}</h2>
+                <small>{kit.question ? "Clarify" : kit.status === "ready" ? "Ready" : kit.status === "partial" ? "Partial" : "No match"}</small>
+              </header>}
+              {Boolean(kit?.constraints?.length) && <p>Constraints detected: {kit?.constraints?.join(", ")}</p>}
+              {kit?.interpretedAs && <p>Read as: {kit.interpretedAs}</p>}
+              {kit?.question && <Stack gap={3}><p>{kit.question}</p>
                 {kit.choices?.map((choice) => <Button key={choice.id} label={choice.title} variant="secondary"
                   onClick={() => void find(task, choice.id)} />)}</Stack>}
-              {kit?.skills && <Stack gap={4}>
-                {Boolean(kit.skills.length) && <section>
-                  <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Skills · {kit.skills.length}</h3>
-                  {kit.skills.map((s) => <article key={s.id} className="space-y-2 border-t border-white/15 py-4">
+              {kit && !kit.question && <Stack gap={4}>
+                {Boolean(kit.skills?.length) && <section>
+                  <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Skills · {kit.skills?.length}</h3>
+                  {kit.skills?.map((s) => <article key={s.id} className="space-y-2 border-t border-white/15 py-4">
                     <a className="font-mono text-sm font-semibold underline underline-offset-4" href={"/api/kit?" + new URLSearchParams({ id: s.id, format: "markdown" })}>{s.id}</a>
                     <p className="text-bone">{s.reason}</p>
                     <small className="text-bone-muted">{s.license} · <a className="underline" href={"/api/kit?" + new URLSearchParams({ id: s.id, format: "archive" })}>Download this skill</a></small>
@@ -184,61 +268,34 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
                     })}
                   </ul>
                 </section>}
-                {handoff ? <CopyButton value={handoff} label={kit.outcome === "verified_fit" || kit.outcome === "partial_fit" ? "Copy kit with brief and instructions" : "Copy brief and gaps"} /> :
-                  <Button label={kit.outcome === "verified_fit" || kit.outcome === "partial_fit" ? "Prepare kit for a text-only chat" : "Prepare brief and gaps to copy"}
-                    variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
               </Stack>}
+              {kit && (handoff ? <CopyButton value={handoff} label={copyHandoffLabel} /> :
+                <Button label={kit.kitId !== recommendedId ? "Prepare recommended kit for a text-only chat" :
+                  handoffHasKit ? "Prepare kit for a text-only chat" : "Prepare brief and gaps to copy"}
+                  variant="secondary" isDisabled={busy} onClick={prepareHandoff} />)}
               {Boolean(kit?.gaps?.length) && <ul>{kit?.gaps?.map(g => <li key={g}>{g}</li>)}</ul>}
               {Boolean(kit?.candidates?.length) && <section>
                 <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidates to judge · {kit?.candidates?.length}</h3>
-                <p className="text-bone-muted">Not verified for this brief. Each one says what it covers and what it does not.</p>
-                <ul>{kit?.candidates?.map((item) => <li key={item.id} className="border-t border-white/15 py-3"><code>{item.id}</code> · {item.license}{item.role ? " · " + item.role : ""}<br />{item.reason}
-                  {Boolean(item.covers?.length) && <><br /><span>Covers: {item.covers?.join(", ")}</span></>}
-                  {Boolean(item.missing?.length) && <><br /><span>Does not cover: {item.missing?.join(", ")}</span></>}
-                  {item.why && <><br /><small className="text-bone-muted">{item.why}</small></>}</li>)}</ul>
+                <p>These candidates need review before use.</p>
+                <ul>{kit?.candidates?.map((item) => <li key={item.id} className="border-t border-white/15 py-3">
+                  <code>{item.id}</code> · {item.license}{item.role ? " · " + item.role : ""}
+                  <p>{item.reason}</p>
+                  {Boolean(item.covers?.length) && <p>Covers: {item.covers?.join(", ")}</p>}
+                  {Boolean(item.missing?.length) && <p>Missing: {item.missing?.join(", ")}</p>}
+                  {item.why && <p>{item.why}</p>}
+                </li>)}</ul>
               </section>}
               {Boolean(alternatives.length) && <section>
                 <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidate alternatives · {alternatives.length}</h3>
                 <Stack gap={2}>{alternatives.map((alt) => <Button key={alt.kitId} label={alt.title} variant="secondary"
                   isDisabled={busy || kit?.kitId === alt.kitId}
-                  onClick={async () => {
-                    try {
-                      setBusy(true);
-                      setKit(await selectCard(alt.kitId, task, selectedWorkflow));
-                    } catch (error) {
-                      setErr(error instanceof Error ? error.message : "Could not expand alternative.");
-                    } finally {
-                      setBusy(false);
-                    }
-                  }} />)}</Stack>
+                  onClick={() => void expandAlternative(alt.kitId)} />)}</Stack>
               </section>}
               {kit?.next && <p>{kit.next}</p>}
-            </section>
-          </Stack>
+            </Stack>
+          </section>}
         </article>
-        <aside className="config-panel">
-          <Stack gap={4} padding={5}>
-            <h2 className="text-xl font-semibold">Connect your agent</h2>
-            <p>For clients with a remote MCP connector, add this Streamable HTTP endpoint. Ask your agent to call <code>find_kit</code> with your brief.</p>
-            <code className="break-all rounded-lg bg-obsidian-900 p-3">{origin}/api/mcp</code>
-            {origin && <CopyButton value={origin + "/api/mcp"} label="Copy MCP URL" />}
-            <h3 className="border-t border-white/15 pt-4 font-semibold">Share a link in chat</h3>
-            <p>Give a browsing assistant the agent guide alongside your task.</p>
-            <a className="text-link" href="/llms.txt">Open the agent guide</a>
-            {origin && <CopyButton value={origin + "/llms.txt"} label="Copy guide URL" />}
-            <h3 className="border-t border-white/15 pt-4 font-semibold">Project instruction snippet</h3>
-            <p>Add the KnackHound rule to <code>AGENTS.md</code> or <code>CLAUDE.md</code> so agents call <code>find_kit</code> automatically:</p>
-            <code className="break-words rounded-lg bg-obsidian-900 p-3 text-xs">
-              Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Read the active stage’s skill via get_skill (compact: true, focus: brief), call get_kit only if you need truncated checks expanded, and verify every check.
-            </code>
-            <CopyButton
-              value="Before writing code, design specs, or creative assets, call KnackHound find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if KnackHound reports gaps or no_match, state what is missing and continue only within covered parts. If it lists candidates, read one with get_skill only when it clearly fits the brief."
-              label="Copy project rule"
-            />
-            <a className="text-link" href="https://github.com/abrar225/KnackHound/blob/main/docs/WORKFLOWS.md">Local stdio setup</a>
-            {catalogStatus}
-          </Stack>
-        </aside>
+        <AgentSetup client={searchParams.get("client") ?? ""} catalogStatus={catalogStatus} />
       </section>
     </section>
   );

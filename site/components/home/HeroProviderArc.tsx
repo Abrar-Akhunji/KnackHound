@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { platforms, type Platform } from "@/lib/platforms";
@@ -68,6 +68,7 @@ function quickSnippet(platform: Platform, mcpUrl: string, guideUrl: string): str
 
 const LEFT_PROVIDERS = platforms.slice(0, 6);
 const RIGHT_PROVIDERS = platforms.slice(6);
+const lanes = [-88, -60, -35, -14, 14, 35, 60, 88];
 
 type Props = {
   mcpUrl: string;
@@ -80,6 +81,7 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
   const [centerActive, setCenterActive] = useState(false);
   const [pulseEpoch, setPulseEpoch] = useState(0);
   const [copied, setCopied] = useState(false);
+  const laneGradient = useId();
 
   useEffect(() => {
     setCopied(false);
@@ -95,10 +97,6 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
   }, [selectedId]);
 
   const selectedPlatform = selectedId ? platforms.find((p) => p.id === selectedId) : null;
-  const inspectedPlatform = (hoveredId ?? selectedId)
-    ? platforms.find((p) => p.id === (hoveredId ?? selectedId))
-    : null;
-
   const triggerHubWave = () => {
     setCenterActive(true);
     setPulseEpoch((n) => n + 1);
@@ -110,8 +108,8 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
     const hop = Math.abs(slotOffset);
     return (
       <li
-        key={`${platform.id}-${pulseEpoch}`}
-        style={{ "--slot": slotOffset, "--hop": hop } as CSSProperties}
+        key={platform.id}
+        style={{ "--hop": hop } as CSSProperties}
         className={`kh-arc-slot ${isLit ? "is-lit" : ""}`}
       >
         <button
@@ -151,10 +149,28 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
       data-hub-wave={centerActive ? "true" : undefined}
       aria-label="Connected AI agents and editors"
     >
-      <ul className="kh-arc-tiles">
-        {LEFT_PROVIDERS.map((p, idx) => renderTile(p, idx - 6))}
+      <div className="kh-arc-network">
+        <svg className="kh-arc-lanes" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={laneGradient}>
+              <stop offset="0%" stopOpacity="0" />
+              <stop offset="21%" stopOpacity=".44" />
+              <stop offset="50%" stopOpacity=".8" />
+              <stop offset="79%" stopOpacity=".44" />
+              <stop offset="100%" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g key={pulseEpoch} stroke={`url(#${laneGradient})`}>
+            {lanes.map((lane) => (
+              <path key={lane} vectorEffect="non-scaling-stroke" d={`M0 ${100 + lane}C185 ${100 + lane} 285 ${100 + lane * .13} 500 100S815 ${100 + lane} 1000 ${100 + lane}`} />
+            ))}
+          </g>
+        </svg>
+        <ul className="kh-arc-tiles" role="list">
+          {LEFT_PROVIDERS.map((p, idx) => renderTile(p, idx - 6))}
+        </ul>
 
-        <li style={{ "--slot": 0, "--hop": 0 } as CSSProperties} className="kh-arc-slot is-center">
+        <div className="kh-arc-slot is-center">
           <button
             type="button"
             className={`kh-arc-tile tone-blaze kh-arc-hub ${centerActive ? "is-pulsing" : ""}`}
@@ -165,10 +181,7 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
             onPointerLeave={() => setCenterActive(false)}
             onFocus={triggerHubWave}
             onBlur={() => setCenterActive(false)}
-            onClick={() => {
-              triggerHubWave();
-              setSelectedId((curr) => curr ?? "antigravity");
-            }}
+            onClick={triggerHubWave}
           >
             <span className="kh-hub-sonar" aria-hidden="true">
               <i />
@@ -176,13 +189,15 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
             </span>
             <BrandMark className="kh-arc-brand" />
           </button>
-        </li>
+        </div>
 
-        {RIGHT_PROVIDERS.map((p, idx) => renderTile(p, idx + 1))}
-      </ul>
+        <ul className="kh-arc-tiles" role="list">
+          {RIGHT_PROVIDERS.map((p, idx) => renderTile(p, idx + 1))}
+        </ul>
+      </div>
 
       <div className="kh-provider-dock" aria-live="polite">
-        {selectedPlatform ? (
+        {selectedPlatform && (
           <div className="kh-provider-card">
             <div className="kh-provider-card-head">
               <span className="kh-provider-card-icon">
@@ -213,21 +228,6 @@ export function HeroProviderArc({ mcpUrl, guideUrl }: Props) {
               </Link>
             </div>
           </div>
-        ) : (
-          <p className="kh-provider-status">
-            <span className="kh-provider-status-dot" aria-hidden="true" />
-            {centerActive ? (
-              <span>
-                Broadcasting across <strong>{platforms.length} connected clients</strong> · click any provider to inspect setup
-              </span>
-            ) : inspectedPlatform ? (
-              <span>
-                Connected to <strong>{inspectedPlatform.name}</strong> · {inspectedPlatform.method} · click to configure
-              </span>
-            ) : (
-              <span>Hover logo to pulse · Click any provider for MCP setup</span>
-            )}
-          </p>
         )}
       </div>
     </div>

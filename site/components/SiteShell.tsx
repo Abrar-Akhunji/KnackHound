@@ -1,5 +1,6 @@
 import { SiteBackdrop } from "./motion/SiteBackdrop";
-import { BrandLogo, BrandMark } from "@/components/BrandLogo";
+import { BrandLogo } from "@/components/BrandLogo";
+import { FooterRainforest } from "./motion/FooterRainforest";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Cpu, Github, Network, Sparkles } from "lucide-react";
 import { Header } from "./navigation/Header";
@@ -27,7 +28,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </a>
       <Header />
       <main id="main-content">{children}</main>
-      <footer className="site-footer kh-footer">
+      <FooterRainforest>
         <div className="kh-footer-inner">
           <section className="kh-footer-banner" aria-labelledby="kh-footer-call-title">
             <div className="kh-footer-banner-copy">
@@ -43,9 +44,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   Motion Playbook
                 </PlaybookLink>
               </div>
-            </div>
-            <div className="kh-footer-banner-art" aria-hidden="true">
-              <BrandMark className="kh-footer-wiremark" />
             </div>
           </section>
 
@@ -132,27 +130,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </PlaybookLink>
               </div>
             </div>
-
-            <div className="kh-footer-seals" aria-label="Verification guarantees">
-              <div className="kh-seal">
-                <span>OPEN</span>
-                <strong>MIT</strong>
-                <small>CODE</small>
-              </div>
-              <div className="kh-seal">
-                <span>HELD-OUT</span>
-                <strong>0/40</strong>
-                <small>WRONG</small>
-              </div>
-              <div className="kh-seal">
-                <span>DISCOVERY</span>
-                <strong>0 FILES</strong>
-                <small>WRITTEN</small>
-              </div>
-            </div>
           </div>
         </div>
-      </footer>
+      </FooterRainforest>
     </PlaybookTransitionProvider>
   );
 }

@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/CatalogDirectory";
 import { absolute, pageMetadata, siteOrigin } from "@/lib/seo";
 import { Landing } from "@/components/Landing";
-import { siteName, tagline } from "@/lib/brand";
+import { publicSiteOrigin, siteName, tagline } from "@/lib/brand";
 import { motionEntries } from "@/lib/motion";
 import { atlas, frozenBench, openWorld, scorecard } from "@/lib/proof";
 import { domains, resources, skills, stats } from "@/lib/registry";
@@ -11,7 +11,7 @@ const description = `${siteName} finds the right skill for your AI agent's task 
 export const metadata = pageMetadata("/", `${siteName} | ${tagline}`, description);
 export const dynamic = "force-static";
 
-const origin = siteOrigin ?? "https://knackhound.vercel.app";
+const origin = siteOrigin ?? publicSiteOrigin;
 
 const SHOWCASE_MOTION_IDS = [
   "dc-aurora",

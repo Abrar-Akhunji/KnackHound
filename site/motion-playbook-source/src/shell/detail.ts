@@ -163,7 +163,7 @@ export async function openDetail(
     () => document.removeEventListener("pb-theme", onTheme),
     () => frameOf()?.remove(),
   );
-  dv.querySelector<HTMLElement>("[data-act='close']")?.focus();
+  dv.querySelector<HTMLElement>(".dv-close")?.focus({ preventScroll: true });
 }
 
 function note(c: Ctx, text: string) {
@@ -195,45 +195,44 @@ function render(c: Ctx) {
 
   dv.innerHTML = `
   <div class="dv-backdrop" data-act="close" aria-hidden="true"></div>
-  <div class="dv-card" role="document">
-    <div class="dv-left">
-      <div class="dv-left-bar">
-        <div class="dv-tabs" role="tablist">
-          ${(["preview", "prompt", "code", "docs"] as Tab[])
-            .map(
-              (t) =>
-                `<button role="tab" id="t-${t}" aria-selected="${t === c.tab}" aria-controls="p-${t}" data-tab="${t}">${
-                  t === "preview" ? "Preview" : t === "prompt" ? "Prompt" : t === "code" ? "Code" : "Docs"
-                }</button>`,
-            )
-            .join("")}
-        </div>
-        ${
-          classic
-            ? `<div class="pv-acts"><button class="sb" data-act="legacy-replay" type="button">↻ Replay</button></div>`
-            : `<div class="pv-acts">
-                <button class="sb" data-act="replay" type="button">↻ Replay</button>
-                <button class="sb" data-act="pause" type="button" aria-pressed="false">❚❚ Pause</button>
-                <button class="sb" data-act="fs" type="button">⛶ Full</button>
-                <span class="seg" role="group" aria-label="Viewport">
-                  ${(["desktop", "tablet", "mobile"] as VP[])
-                    .map(
-                      (v) =>
-                        `<button type="button" data-vp="${v}" aria-pressed="${v === c.vp}">${v[0].toUpperCase() + v.slice(1)}</button>`,
-                    )
-                    .join("")}
-                </span>
-                <select id="variant" aria-label="Example variant" hidden></select>
-              </div>`
-        }
+  <div class="dv-card" role="document" tabindex="0">
+    <div class="dv-left-bar">
+      <div class="dv-tabs" role="tablist">
+        ${(["preview", "prompt", "code", "docs"] as Tab[])
+          .map(
+            (t) =>
+              `<button role="tab" id="t-${t}" aria-selected="${t === c.tab}" aria-controls="p-${t}" data-tab="${t}">${
+                t === "preview" ? "Preview" : t === "prompt" ? "Prompt" : t === "code" ? "Code" : "Docs"
+              }</button>`,
+          )
+          .join("")}
       </div>
+      <button class="dv-close" type="button" data-act="close" aria-label="Close details">✕</button>
+      ${
+        classic
+          ? `<div class="pv-acts"><button class="sb" data-act="legacy-replay" type="button">↻ Replay</button></div>`
+          : `<div class="pv-acts">
+              <button class="sb" data-act="replay" type="button">↻ Replay</button>
+              <button class="sb" data-act="pause" type="button" aria-pressed="false">❚❚ Pause</button>
+              <button class="sb" data-act="fs" type="button">⛶ Full</button>
+              <span class="seg" role="group" aria-label="Viewport">
+                ${(["desktop", "tablet", "mobile"] as VP[])
+                  .map(
+                    (v) =>
+                      `<button type="button" data-vp="${v}" aria-pressed="${v === c.vp}">${v[0].toUpperCase() + v.slice(1)}</button>`,
+                  )
+                  .join("")}
+              </span>
+              <select id="variant" aria-label="Example variant" hidden></select>
+            </div>`
+      }
+    </div>
 
-      <div class="dv-left-body">
-        <div class="dv-p on" id="p-preview" role="tabpanel" aria-labelledby="t-preview">${previewPanel(c)}</div>
-        <div class="dv-p" id="p-prompt" role="tabpanel" aria-labelledby="t-prompt"></div>
-        <div class="dv-p" id="p-code" role="tabpanel" aria-labelledby="t-code"></div>
-        <div class="dv-p" id="p-docs" role="tabpanel" aria-labelledby="t-docs">${docsPanel(c)}</div>
-      </div>
+    <div class="dv-left-body">
+      <div class="dv-p on" id="p-preview" role="tabpanel" aria-labelledby="t-preview">${previewPanel(c)}</div>
+      <div class="dv-p" id="p-prompt" role="tabpanel" aria-labelledby="t-prompt"></div>
+      <div class="dv-p" id="p-code" role="tabpanel" aria-labelledby="t-code"></div>
+      <div class="dv-p" id="p-docs" role="tabpanel" aria-labelledby="t-docs">${docsPanel(c)}</div>
     </div>
 
     <aside class="dv-right" aria-label="Component details">
@@ -242,7 +241,6 @@ function render(c: Ctx) {
           <span class="badge n">${esc(groupName)}</span>
           <span class="badge">${esc(e.difficulty)}</span>
         </div>
-        <button class="dv-close" type="button" data-act="close" aria-label="Close details">✕</button>
       </div>
 
       <h1 class="dv-title">${esc(e.title)}</h1>
@@ -295,14 +293,24 @@ function render(c: Ctx) {
     </aside>
   </div>`;
 
-  const tabs = dv.querySelector(".dv-tabs")!;
+  const card = dv.querySelector<HTMLElement>(".dv-card")!;
+  const toolbar = card.querySelector<HTMLElement>(".dv-left-bar")!;
+  const toolbarObserver = new ResizeObserver(() => {
+    card.style.setProperty("--dv-toolbar-height", `${toolbar.offsetHeight}px`);
+  });
+  toolbarObserver.observe(toolbar);
+  c.off.push(() => toolbarObserver.disconnect());
+
+  const tabs = toolbar.querySelector(".dv-tabs")!;
   tabs.addEventListener("keydown", (ev) => {
     const k = (ev as KeyboardEvent).key;
     if (k !== "ArrowRight" && k !== "ArrowLeft") return;
     const bs = [...tabs.querySelectorAll<HTMLButtonElement>("button")];
     const i = bs.findIndex((b) => b.getAttribute("aria-selected") === "true");
-    bs[(i + (k === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].click();
-    (document.activeElement as HTMLElement | null)?.blur();
+    ev.preventDefault();
+    const next = bs[(i + (k === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
+    next.click();
+    next.focus({ preventScroll: true });
   });
 
   wire(c);
@@ -334,6 +342,7 @@ function previewPanel(c: Ctx): string {
       </div>
     </div>
     <div class="pv-note">${esc(e.summary)}</div>
+    ${e.interaction.includes("scroll") ? '<p class="pv-scroll-hint">Scroll inside the preview to interact.</p>' : ""}
   </div>`;
 }
 
@@ -495,6 +504,7 @@ function docsPanel(c: Ctx): string {
 
 /* ---------- wiring ---------- */
 function setTab(c: Ctx, t: Tab) {
+  if (c.tab !== t) dv.querySelector<HTMLElement>(".dv-card")!.scrollTop = 0;
   c.tab = t;
   dv.querySelectorAll<HTMLButtonElement>(".dv-tabs button").forEach((b) =>
     b.setAttribute("aria-selected", String(b.dataset.tab === t)),

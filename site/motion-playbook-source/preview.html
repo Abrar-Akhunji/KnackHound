@@ -11,7 +11,9 @@
 :root{--bg:#fdfdfc;--fg:#0f0f0e;--mu:#6e6e69;--ln:#e5e5e1;--sf:#f4f4f1;--ac:#3f7a1c;--hi:#e2582d;--ff:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 :root[data-theme="dark"]{--bg:#0b0b0a;--fg:#f2f2ef;--mu:#8f8f89;--ln:#242422;--sf:#141413;--ac:#86c14f;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--ff);-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--ff);-webkit-font-smoothing:antialiased;overflow:hidden}
+html:has(body.scroll){overflow-y:auto;scrollbar-width:thin}
+body.scroll{overflow:visible}
 #stage{position:relative;width:100%;height:100vh;overflow:hidden}
 body.scroll #stage{height:auto;overflow:visible}
 </style>

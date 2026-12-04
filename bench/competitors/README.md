@@ -4,6 +4,7 @@ The 12 original fictional briefs were sent unchanged to the public keyword/searc
 
 | Platform and method | Original review, full components in top 3 | Held-out, full components in top 3 |
 | --- | --- | --- |
+| KnackHound, local router skill shortlist | 10/12 | 14/40 |
 | skills.sh, live search endpoint called by its CLI | 2/12 | N/A |
 | SkillsMP, live anonymous keyword API | 0/12 | N/A |
 | rohitg00/SkillKit 1.24.0, bundled marketplace in its local REST server | 1/12 | 6/40 |
@@ -12,6 +13,7 @@ The 12 original fictional briefs were sent unchanged to the public keyword/searc
 
 Raw search payload sizes differ because the endpoints include different amounts of metadata and list lengths. Search latency ends when the result list arrives. These values are recorded in the JSON, and do not measure time to read a usable skill. Search interfaces do not issue KnackHound-style READY claims, ask clarification questions or declare tool/budget/format compliance. Those routing metrics are unavailable for the search products.
 
+- **KnackHound** uses the first three distinct skill IDs in response order, considering selected skills before candidates and excluding resource links. It returned at least one skill on 11/12 original and 34/40 held-out briefs. The local check uses the same metadata scorer and frozen fixtures as the peer searches. Run `node bench/competitors/knackhound.mjs` to reproduce the aggregate results. The held-out briefs stay local.
 - **skills.sh** returned some result on 6/12 original cases. The full-brief Resolve and LinkedIn regressions did not surface a frozen component match. The CLI has its own query fallback and a selected-skill activation flow, which this endpoint-only check did not exercise. [Official CLI implementation](https://github.com/vercel-labs/skills/blob/main/src/find.ts)
 - **SkillsMP** returned some result on 12/12 original cases. The anonymous search API was exercised within its documented quota. The API also supports discovery filters and authenticated search modes that were not exercised here. [Official API docs](https://skillsmp.com/docs/api)
 - **rohitg00/SkillKit** returned some result on 12/12 originals and 38/40 held-out prompts against the official package's 15,120-entry bundled snapshot. Its project-aware recommendations, cross-agent translation, and live multi-registry search are separate surfaces and were not measured. No held-out prompt left localhost for this check. [Official REST docs](https://www.skillkit.sh/docs/rest-api)
