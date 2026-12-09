@@ -1,0 +1,32 @@
+{
+  "id": "3d-games/blender-lighting-lookdev",
+  "name": "blender-lighting-lookdev",
+  "description": "Lighting, cameras and look-dev in Blender 5.3 - studio 3-point and product lighting, HDRI environments, sun/sky exteriors, interiors, light linking, physically based light units, camera focal lengths/composition/DOF, cyclorama backdrops, looping turntables for asset presentation. Use when presenting assets, setting up scenes for rendering, or judging materials under consistent light.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "EL4CTEO/blender-skills",
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-lighting-lookdev",
+    "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+    "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54",
+      "scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "scripts/turntable.py": "a12ee7be3fcf8bd9653f285932286dfe71f6534668d9cf3a52e63234ee972483"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+    }
+  ]
+}

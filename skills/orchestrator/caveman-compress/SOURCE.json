@@ -1,0 +1,44 @@
+{
+  "id": "orchestrator/caveman-compress",
+  "name": "caveman-compress",
+  "description": "Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens, keeping a readable backup. Sends the file's text to the configured model provider. Trigger: /caveman-compress.",
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "path": "skills/caveman-compress",
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "README.md": "6de8dae3136ed5ce445e5fcb7eb1acd8ad621b78992d08ff0cbabe995e751f59",
+      "SECURITY.md": "8f8a9bf09e2892b8241f7c1288ace1e9d315c827fab001c78129f6ef7878e6f5",
+      "SKILL.md": "86c5f0331fc686400ff5d5b49298c8440fb1e7e3c5479e0483f5ec91314bfeb9",
+      "scripts/__init__.py": "429c3e1c5cc5b9705f28d77f303c728304ae68693913ad3d5ce9b5a44c8ee40f",
+      "scripts/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "scripts/benchmark.py": "6ff5098db623154161503595e3ef513516d1d47bed7c264c7e0378581945767b",
+      "scripts/cli.py": "da00e6e790232ff470761ab88749f42f753b42630c9b46360e3c56166c5355e9",
+      "scripts/compress.py": "f7d44311d34171bdeb9b1b8ea12d979e686d48991c9b96b77bdd5c391f87b72f",
+      "scripts/detect.py": "d49428a027db471e3ab2bb667864f457fbf40b4344ff97a6f812ec9be304c07c",
+      "scripts/validate.py": "125ed49ea634fe5f1865bc56263910fe37288f839f931e985ed40b4a868d35fd"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "sourcePath": "NOTICE",
+      "localPath": "upstream-licenses/NOTICE",
+      "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129"
+    }
+  ]
+}

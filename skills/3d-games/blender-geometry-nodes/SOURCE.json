@@ -1,0 +1,33 @@
+{
+  "id": "3d-games/blender-geometry-nodes",
+  "name": "blender-geometry-nodes",
+  "description": "Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zones (simulation/repeat/for-each), closures/bundles, lists, SDF grids, node tools, baking, plus a JSON-to-node-tree builder and socket inspector. Use for scattering, procedural assets/environments, parametric tools and modifier inputs.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "EL4CTEO/blender-skills",
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-geometry-nodes",
+    "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+    "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "64cf885688c36a25ae00d8cf7bed2a0ae4c1641f46a16f5904856fbd67818b06",
+      "references/recipes.md": "9c2438db79ca4bcab6a89b62ef0e65868ccf140b4ffc7a7fb42d3ee0265cf976",
+      "scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "scripts/gn_builder.py": "6dcdd041451d99037b095f1de71356307a02959ab794d01e48a27fbf5aba139a"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+    }
+  ]
+}

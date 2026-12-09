@@ -1,0 +1,46 @@
+{
+  "id": "ui-ux/unslop",
+  "name": "unslop",
+  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
+  "origin": "upstream",
+  "license": "CC-BY-4.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "heydamir/unslop",
+    "url": "https://github.com/heydamir/unslop",
+    "path": "skills/unslop",
+    "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+    "ref": "8091f22aaf303843caf45528541f746b4767e3de"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+      "agents/openai.yaml": "170d0b33a418d9d82beb7d15f8a91e314adef2edf53a81c37155b6f40dd52f06",
+      "references/cjk.md": "065f9a4efea41580ff4ab5aebfdf591ed8b8ed66f0c266b2e354170127789bcc",
+      "references/effects.md": "fde56f95dabe8f104452009bd3595dea65553805c929ec1c954c5cdc16cf7fa2",
+      "references/refs.md": "12a70ce17d574914ea69eb0809e5a9605de044df1b66619159c6d0b38d6b8353",
+      "references/refs/beacon-engraving.webp": "44e7680e9c944f03c8fe45df999bdf74077a106925a8189eebf89e751e306e5b",
+      "references/refs/meadow-3d.webp": "84f526b68021a06fc6d32f162406fab6cc8074da1ef76d2ae4530e1b58219b14",
+      "references/refs/story-dashboard-frames.webp": "cfbf837e40b7626d5a5789dbce54f5c197aab303aa350d13a042048310717137",
+      "references/refs/unslop-dashboard-after.webp": "48067794f86b43dab20515b3810f245d67bff05d10bfa83c0f5885bee93cea52",
+      "references/refs/unslop-hero-after.webp": "92b2d796c5b6116a2039f5ca2b0f3edf700c92b41846b11b9501a4e32f72af6e",
+      "references/rtl.md": "bfa83d78954d51b88ecbe83b68bb0f491c98ca07bf11e54b6375eb39bad0fc5a",
+      "references/signs.md": "ed051b2ed17758145ff5563a3b20fbc9203380f882130b1f25bf6c2e22b69120",
+      "references/tokens.md": "97d932a6a8908cd820f6c56479e9dc12a05b2bf5e61c4db069a80cbb4adb30fc",
+      "references/visuals.md": "7247da579d2d95ace1e051b867c757bd1e05aa02f3ab8dea0ead4cd4bf14d7d7",
+      "scripts/snapshot.mjs": "20f2af03472e64be72f1c342f8d1fc09d523a590d78e2166e2f055d7892e5a28",
+      "scripts/story-path.mjs": "9929d89fcf1df5c10bdc6576e74f55cf39ec60f01c3f076736fe0305092c3927",
+      "scripts/story.mjs": "9c174d940302fb1dffeaebb6a37c74712e04121caba8c6449c489b3e6fe51006"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    }
+  ]
+}

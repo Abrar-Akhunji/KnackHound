@@ -1,8 +1,8 @@
 {
   "schemaVersion": "2.0.0",
   "generatedAt": "2026-11-17",
-  "count": 192,
-  "featuredCount": 69,
+  "count": 248,
+  "featuredCount": 71,
   "skills": [
     {
       "id": "orchestrator/find-skills",
@@ -152,6 +152,77 @@
       "displayName": "swarm"
     },
     {
+      "id": "orchestrator/caveman",
+      "name": "caveman",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/caveman",
+      "description": "Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, \"caveman mode\", \"talk like caveman\", \"be brief\", \"less tokens\". Stays on until \"stop caveman\" or \"normal mode\".",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "caveman"
+    },
+    {
+      "id": "orchestrator/caveman-compress",
+      "name": "caveman-compress",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/caveman-compress",
+      "description": "Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens, keeping a readable backup. Sends the file's text to the configured model provider. Trigger: /caveman-compress.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman-compress",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 13,
+      "displayName": "caveman-compress"
+    },
+    {
+      "id": "orchestrator/caveman-stats",
+      "name": "caveman-stats",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/caveman-stats",
+      "description": "Show recorded output and cache-read token usage and mode attribution for the current Claude Code session, or locate the host's native usage report. Trigger: /caveman-stats.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman-stats",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "caveman-stats"
+    },
+    {
       "id": "orchestrator/context-engineering",
       "name": "context-engineering",
       "domain": "orchestrator",
@@ -196,6 +267,52 @@
       "capabilities": [],
       "files": 3,
       "displayName": "dispatching-parallel-agents"
+    },
+    {
+      "id": "orchestrator/headroom",
+      "name": "headroom",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/headroom",
+      "description": "Use when a Python or TypeScript app sends large tool outputs, logs, JSON, search results or long chat history to an LLM and the task is to cut input tokens, reduce token cost, fit a context window, or trim tool results without losing errors. Adds the headroom-ai compress() call; in-process, no API key, no model download.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "headroomlabs-ai/headroom",
+        "url": "https://github.com/headroomlabs-ai/headroom",
+        "path": "skills/headroom",
+        "commit": "6f1cd68a7dc24fc66600a1e6057784edd35b1c70",
+        "ref": "6f1cd68a7dc24fc66600a1e6057784edd35b1c70"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 4,
+      "displayName": "headroom"
+    },
+    {
+      "id": "orchestrator/megacave",
+      "name": "megacave",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/megacave",
+      "description": "Caveman in Classical Chinese: 文言文 register, far fewer characters, technical terms verbatim. Invoke only with /megacave or /caveman wenyan. Stays on until \"stop caveman\" or \"normal mode\".",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/megacave",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "megacave"
     },
     {
       "id": "orchestrator/prompt-engineering-patterns",
@@ -259,6 +376,29 @@
       "capabilities": [],
       "files": 2,
       "displayName": "swarm_monitor"
+    },
+    {
+      "id": "orchestrator/ultracave",
+      "name": "ultracave",
+      "domain": "orchestrator",
+      "path": "skills/orchestrator/ultracave",
+      "description": "Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until \"stop caveman\" or \"normal mode\".",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/ultracave",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "ultracave"
     },
     {
       "id": "orchestrator/using-agent-skills",
@@ -1190,6 +1330,75 @@
       "displayName": "verify"
     },
     {
+      "id": "engineering-ops/caveman-commit",
+      "name": "caveman-commit",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/caveman-commit",
+      "description": "Write a Conventional Commits message compressed to intent only. Use for \"write a commit\", \"commit message\", /commit or /caveman-commit.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman-commit",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "caveman-commit"
+    },
+    {
+      "id": "engineering-ops/caveman-explore",
+      "name": "caveman-explore",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/caveman-explore",
+      "description": "Read-only repository explorer for cold-start orientation, broad cross-file localization, or when a direct search failed. Skip it when the exact file or symbol is already named. Returns path:line citations only; its reads stay out of main context.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman-explore",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 6,
+      "displayName": "caveman-explore"
+    },
+    {
+      "id": "engineering-ops/caveman-review",
+      "name": "caveman-review",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/caveman-review",
+      "description": "Compressed code review - one line per finding with location, problem and fix. Use for /caveman-review, \"review this PR\", or \"review the diff\".",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman-review",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 5,
+      "displayName": "caveman-review"
+    },
+    {
       "id": "engineering-ops/debugging-and-error-recovery",
       "name": "debugging-and-error-recovery",
       "domain": "engineering-ops",
@@ -1453,6 +1662,56 @@
       "displayName": "incremental-implementation"
     },
     {
+      "id": "engineering-ops/investigate-first",
+      "name": "investigate-first",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/investigate-first",
+      "description": "Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regressions, or investigations needing evidence-ranked hypotheses.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/investigate-first",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "investigate-first"
+    },
+    {
+      "id": "engineering-ops/lean-build",
+      "name": "lean-build",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/lean-build",
+      "description": "Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an explicit stop condition matter.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/lean-build",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "lean-build"
+    },
+    {
       "id": "engineering-ops/memory-leak-debugging",
       "name": "memory-leak-debugging",
       "domain": "engineering-ops",
@@ -1476,6 +1735,31 @@
       ],
       "files": 4,
       "displayName": "memory-leak-debugging"
+    },
+    {
+      "id": "engineering-ops/migration",
+      "name": "migration",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/migration",
+      "description": "Implement reversible compatibility-safe transitions. Use for schema, data, API, protocol, configuration, or dependency migrations requiring rollback and preservation proof.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/migration",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "migration"
     },
     {
       "id": "engineering-ops/observability-and-instrumentation",
@@ -1524,6 +1808,98 @@
       ],
       "files": 4,
       "displayName": "performance-optimization"
+    },
+    {
+      "id": "engineering-ops/ponytail",
+      "name": "ponytail",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/ponytail",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "path": "skills/ponytail",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "ref": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "ponytail"
+    },
+    {
+      "id": "engineering-ops/ponytail-audit",
+      "name": "ponytail-audit",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/ponytail-audit",
+      "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "path": "skills/ponytail-audit",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "ref": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "ponytail-audit"
+    },
+    {
+      "id": "engineering-ops/ponytail-debt",
+      "name": "ponytail-debt",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/ponytail-debt",
+      "description": "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for \"ponytail debt\", \"what did ponytail defer\", \"list the shortcuts\", /ponytail-debt.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "path": "skills/ponytail-debt",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "ref": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "ponytail-debt"
+    },
+    {
+      "id": "engineering-ops/ponytail-review",
+      "name": "ponytail-review",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/ponytail-review",
+      "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "path": "skills/ponytail-review",
+        "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "ref": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "ponytail-review"
     },
     {
       "id": "engineering-ops/pr",
@@ -1654,6 +2030,31 @@
       "displayName": "review-bugbot"
     },
     {
+      "id": "engineering-ops/safe-refactor",
+      "name": "safe-refactor",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/safe-refactor",
+      "description": "Restructure code while preserving behavior. Use for extraction, consolidation, ownership moves, or cleanup where verification must bracket structural edits.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/safe-refactor",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "safe-refactor"
+    },
+    {
       "id": "engineering-ops/setup-pre-commit",
       "name": "setup-pre-commit",
       "domain": "engineering-ops",
@@ -1725,6 +2126,31 @@
       "displayName": "source-driven-development"
     },
     {
+      "id": "engineering-ops/surgical-patch",
+      "name": "surgical-patch",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/surgical-patch",
+      "description": "Fix bugs and small behavior changes at the narrowest responsible layer. Use when regression proof, preserved surrounding behavior, and task-relevant tests matter.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/surgical-patch",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "surgical-patch"
+    },
+    {
       "id": "engineering-ops/test-driven-development",
       "name": "test-driven-development",
       "domain": "engineering-ops",
@@ -1769,6 +2195,31 @@
       "capabilities": [],
       "files": 3,
       "displayName": "using-git-worktrees"
+    },
+    {
+      "id": "engineering-ops/verify-and-stop",
+      "name": "verify-and-stop",
+      "domain": "engineering-ops",
+      "path": "skills/engineering-ops/verify-and-stop",
+      "description": "Prove existing work meets acceptance conditions without expanding scope. Use for validation-only tasks, completion checks, focused gate runs, and last-mile proof.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/verify-and-stop",
+        "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents"
+      ],
+      "files": 5,
+      "displayName": "verify-and-stop"
     },
     {
       "id": "ui-ux/astryx",
@@ -2141,6 +2592,29 @@
       "displayName": "canvas-design"
     },
     {
+      "id": "ui-ux/cockpit-ui",
+      "name": "cockpit-ui",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/cockpit-ui",
+      "description": "Build, change or wire in a UI control styled as the cockpit of a 1990s giant-robot anime (painted pieces mounted on a painted backing sheet, screens drawn live, sound-effect lettering, impact frames and a cut-in panel when used), using the Cockpit UI core. Use when asked to add one of the cockpit-* controls to an app, to change how one reacts, or to make a new control in the same style. Covers the core, the recipe for painting and cutting the pieces, and the rules the set settled on.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "finktheartist/cockpit-ui",
+        "url": "https://github.com/finktheartist/cockpit-ui",
+        "path": "skills/cockpit-ui",
+        "commit": "415c763b80dcd4dabd2ca26abe82df4896d52975",
+        "ref": "415c763b80dcd4dabd2ca26abe82df4896d52975"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 10,
+      "displayName": "cockpit-ui"
+    },
+    {
       "id": "ui-ux/component-canvas",
       "name": "component-canvas",
       "domain": "ui-ux",
@@ -2319,6 +2793,79 @@
       "displayName": "gestures"
     },
     {
+      "id": "ui-ux/hairline-adopt",
+      "name": "hairline-adopt",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/hairline-adopt",
+      "description": "Use when someone has an SVG (an icon, a logo, an illustration) and wants it as a Hairline figure, or runs /hairline-adopt with a file. Reads the drawing, rebuilds its object as an isometric line figure on the engine of @lucasmarkes/hairline, and gives it a gesture that answers the pointer.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "lucasmarkes/hairline",
+        "url": "https://github.com/lucasmarkes/hairline",
+        "path": "skills/hairline-adopt",
+        "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+        "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "hairline-adopt"
+    },
+    {
+      "id": "ui-ux/hairline-create",
+      "name": "hairline-create",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/hairline-create",
+      "description": "Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea. Draws one isometric line figure that answers the pointer, in the style and on the engine of @lucasmarkes/hairline, and hands it over as a single self-contained HTML file.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "lucasmarkes/hairline",
+        "url": "https://github.com/lucasmarkes/hairline",
+        "path": "skills/hairline-create",
+        "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+        "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 15,
+      "displayName": "hairline-create"
+    },
+    {
+      "id": "ui-ux/hallmark",
+      "name": "hallmark",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/hallmark",
+      "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "nutlope/hallmark",
+        "url": "https://github.com/nutlope/hallmark",
+        "path": "skills/hallmark",
+        "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+        "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents",
+        "references",
+        "scripts"
+      ],
+      "files": 189,
+      "displayName": "hallmark"
+    },
+    {
       "id": "ui-ux/hi-fi-design",
       "name": "hi-fi-design",
       "domain": "ui-ux",
@@ -2405,6 +2952,29 @@
       "displayName": "pick-ui-library"
     },
     {
+      "id": "ui-ux/pinball-ui",
+      "name": "pinball-ui",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/pinball-ui",
+      "description": "Build, change or wire in a UI control styled as a real pinball part (a photographed body, a chrome ball drawn live in WebGL that mirrors what is under it, recorded solenoid, relay and chime sounds), using the Pinball UI core. Use when asked to add one of the pinball-* controls to an app, to change how one moves or sounds, or to make a new control in the same style. Covers the core, the recipe for the photographed plates, the ball, the sounds, and the rules the set settled on.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "finktheartist/pinball-ui",
+        "url": "https://github.com/finktheartist/pinball-ui",
+        "path": "skills/pinball-ui",
+        "commit": "d66f222241762b299ec7833d702ee96a8acb59a2",
+        "ref": "d66f222241762b299ec7833d702ee96a8acb59a2"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 6,
+      "displayName": "pinball-ui"
+    },
+    {
       "id": "ui-ux/review-animations",
       "name": "review-animations",
       "domain": "ui-ux",
@@ -2428,6 +2998,29 @@
       "displayName": "review-animations"
     },
     {
+      "id": "ui-ux/rubber-hose-ui",
+      "name": "rubber-hose-ui",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/rubber-hose-ui",
+      "description": "Build, change or wire in a UI control that is a 1930s rubber-hose cartoon character (a painted body with a face, noodle limbs drawn in code, white gloves, big shoes, squash and stretch, hand-lettered sound effects), using the Rubber Hose UI core. Use when asked to add one of the hose-* components to an app, to change how one reacts, or to make a new control in the same style. Covers the core's drawing helpers, the rules the set follows about hands, limbs and joins, and the frame-by-frame look that has to happen before calling it done.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "finktheartist/rubber-hose-ui",
+        "url": "https://github.com/finktheartist/rubber-hose-ui",
+        "path": "skills/rubber-hose-ui",
+        "commit": "e1f52997ceb4752449deb145b35fa62d5cdd4caa",
+        "ref": "e1f52997ceb4752449deb145b35fa62d5cdd4caa"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 8,
+      "displayName": "rubber-hose-ui"
+    },
+    {
       "id": "ui-ux/theme-factory",
       "name": "theme-factory",
       "domain": "ui-ux",
@@ -2449,6 +3042,33 @@
       "capabilities": [],
       "files": 14,
       "displayName": "theme-factory"
+    },
+    {
+      "id": "ui-ux/unslop",
+      "name": "unslop",
+      "domain": "ui-ux",
+      "path": "skills/ui-ux/unslop",
+      "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "CC-BY-4.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "heydamir/unslop",
+        "url": "https://github.com/heydamir/unslop",
+        "path": "skills/unslop",
+        "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+        "ref": "8091f22aaf303843caf45528541f746b4767e3de"
+      },
+      "featured": false,
+      "capabilities": [
+        "agents",
+        "references",
+        "scripts"
+      ],
+      "files": 19,
+      "displayName": "unslop"
     },
     {
       "id": "ui-ux/wireframe",
@@ -3791,6 +4411,32 @@
       "displayName": "algorithmic-art"
     },
     {
+      "id": "media/cartoon-3d-short",
+      "name": "cartoon-3d-short",
+      "domain": "media",
+      "path": "skills/media/cartoon-3d-short",
+      "description": "Make a ~55-70 s vertical cartoon story short in the \"2D characters in a colourful 3D world\" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on \"The Bridge That Fell for a Song\" (2026-10-31). Use when the user asks for another video \"like the bridge video\", \"like the soldiers/bridge short\", \"in that cartoon 3D style\", a history/science story short with cartoon characters in 3D, or says \"use the cartoon short skill\".",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "mromidev/claude-animated-shorts",
+        "url": "https://github.com/mromidev/claude-animated-shorts",
+        "path": ".",
+        "commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+        "ref": "e3b817b6afc6cd413466d43f11ba31209e034bbf"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "templates"
+      ],
+      "files": 99,
+      "displayName": "cartoon-3d-short"
+    },
+    {
       "id": "media/hyperframes-cli",
       "name": "hyperframes-cli",
       "domain": "media",
@@ -3827,6 +4473,33 @@
       ],
       "files": 14,
       "displayName": "hyperframes-registry"
+    },
+    {
+      "id": "media/stickman",
+      "name": "stickman",
+      "domain": "media",
+      "path": "skills/media/stickman",
+      "description": "Make cinematic stickman story videos as MP4 from code, plus ElevenLabs voiceover scripts, a free built-in open-source voiceover (no ElevenLabs needed), YouTube titles and thumbnail prompts. Use for /stickman or any stickman animation request.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "krishnagoswami52/stickman-skill",
+        "url": "https://github.com/krishnagoswami52/stickman-skill",
+        "path": "skills/stickman",
+        "commit": "d3f9321971f81c36de1834503eb1e3c1747a61d8",
+        "ref": "d3f9321971f81c36de1834503eb1e3c1747a61d8"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts",
+        "templates"
+      ],
+      "files": 164,
+      "displayName": "stickman"
     },
     {
       "id": "media/visualize",
@@ -4246,6 +4919,710 @@
       ],
       "files": 5,
       "displayName": "writing-for-agents"
+    },
+    {
+      "id": "3d-games/blender-core",
+      "name": "blender-core",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-core",
+      "description": "Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, locale-safe node lookup, enum discovery, 5.x API changes, verification. Use first for any Blender, bpy, .blend or 3D-asset request; routes to the specialized blender-* skills.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-core",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": true,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 8,
+      "displayName": "blender-core"
+    },
+    {
+      "id": "3d-games/blender-workflow-recipes",
+      "name": "blender-workflow-recipes",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-workflow-recipes",
+      "description": "End-to-end Blender 5.3 playbooks chaining the blender-* skills with QA gates - game props (mid-poly, high-to-low), game characters (sculpt/AI mesh to rigged, animated export), Roblox props/accessories/avatars, AI or downloaded asset cleanup, procedural environments, web/AR assets, product turntables, mood/weather shots (night, rain, snow, fog). Use for complete multi-stage asset requests.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-workflow-recipes",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": true,
+      "capabilities": [],
+      "files": 3,
+      "displayName": "blender-workflow-recipes"
+    },
+    {
+      "id": "3d-games/blender-addon-development",
+      "name": "blender-addon-development",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-addon-development",
+      "description": "Write Blender 5.3 add-ons as extensions - blender_manifest.toml, operators/panels/menus/property groups/preferences, bpy.props rules after 5.0, undo/redo, modal and timer patterns, gpu drawing (no bgl), bundling Python wheels, CLI validate/build/install, testing headless, extensions platform publishing. Use when creating or fixing a Blender add-on, tool, or UI.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-addon-development",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [],
+      "files": 7,
+      "displayName": "blender-addon-development"
+    },
+    {
+      "id": "3d-games/blender-animation",
+      "name": "blender-animation",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-animation",
+      "description": "Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops with pop/hitch checks, NLA clips, pose library, mocap/BVH/Mixamo retargeting with auto bone maps, baking control rigs to export skeletons, root motion, per-clip export. Use for any keyframe, action, NLA, mocap, or animation-export task.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-animation",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 7,
+      "displayName": "blender-animation"
+    },
+    {
+      "id": "3d-games/blender-asset-qa",
+      "name": "blender-asset-qa",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-asset-qa",
+      "description": "Mandatory review gate for any mesh or asset created or edited in Blender. Detects z-fighting, floating/detached parts, inverted or inconsistent normals, non-manifold/open geometry, degenerate faces, duplicate verts, n-gons, unapplied scale, UV problems, bad skin weights, material/texture errors, and renders multi-angle review sheets. Use before calling any modeling, export or delivery task done.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-asset-qa",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-asset-qa"
+    },
+    {
+      "id": "3d-games/blender-character-rigging",
+      "name": "blender-character-rigging",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-character-rigging",
+      "description": "Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK/FK, robust skinning (heat + proxy fallback), weight-painting rules, correctives, engine game skeletons (Unity, Unreal, Roblox R15), rig validation and deformation stress tests. Use for armature, skinning or weights tasks.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-character-rigging",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 8,
+      "displayName": "blender-character-rigging"
+    },
+    {
+      "id": "3d-games/blender-clothing",
+      "name": "blender-clothing",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-clothing",
+      "description": "Game clothing in Blender 5.3 - garments from body regions (ease offset, thickness), skin-weight transfer, hiding covered body faces, cloth-sim draping for folds, body-morph shape keys on garments, layered clothing, pose-aware poke-through checks, sim-to-game-mesh cleanup. Use for shirts, pants, armor, outfits, layered or swappable clothing.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-clothing",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-clothing"
+    },
+    {
+      "id": "3d-games/blender-environment-kits",
+      "name": "blender-environment-kits",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-environment-kits",
+      "description": "Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps for UE/Unity), biome scatter by slope/height/mask with Poisson spacing, modular kit metrics and validation (grid, pivots, seams, texel density). Use for levels, landscapes, forests, modular buildings, dungeons.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-environment-kits",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 7,
+      "displayName": "blender-environment-kits"
+    },
+    {
+      "id": "3d-games/blender-export-pipelines",
+      "name": "blender-export-pipelines",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-export-pipelines",
+      "description": "Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid), Unreal (FBX skeletal, Nanite, UCX), Godot/web (GLB, meshopt/Draco, WebP), USD. Scale/axes, smoothing, tangents, leaf bones, clips, batch export, post-export verification. Use whenever an asset leaves Blender.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-export-pipelines",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 9,
+      "displayName": "blender-export-pipelines"
+    },
+    {
+      "id": "3d-games/blender-facial-shapekeys",
+      "name": "blender-facial-shapekeys",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-facial-shapekeys",
+      "description": "Facial rigs and shape keys in Blender 5.3 - ARKit 52 blendshapes, visemes for lip-sync, sculpting expressions, splitting symmetric shapes into Left/Right, mirroring, corrective and combination shapes, drivers and control rigs, bone+blendshape hybrids, export to engines (Unity, Unreal, Roblox dynamic heads, VRM/web). Use for faces, expressions, lip-sync, or any shape-key work.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-facial-shapekeys",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-facial-shapekeys"
+    },
+    {
+      "id": "3d-games/blender-game-optimization",
+      "name": "blender-game-optimization",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-game-optimization",
+      "description": "Optimize Blender assets for real-time engines - triangle/material/texture/bone budgets per platform (mobile, Roblox, web, VR, console, PC), LOD chains, decimation modes, mesh cleanup, draw-call reduction (material merging, atlases, trim sheets), instancing, vertex-split costs, collision proxies, texture memory. Use when an asset is too heavy, before export, or when targeting a platform budget.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-game-optimization",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-game-optimization"
+    },
+    {
+      "id": "3d-games/blender-geometry-nodes",
+      "name": "blender-geometry-nodes",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-geometry-nodes",
+      "description": "Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zones (simulation/repeat/for-each), closures/bundles, lists, SDF grids, node tools, baking, plus a JSON-to-node-tree builder and socket inspector. Use for scattering, procedural assets/environments, parametric tools and modifier inputs.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-geometry-nodes",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-geometry-nodes"
+    },
+    {
+      "id": "3d-games/blender-hair-grooming",
+      "name": "blender-hair-grooming",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-hair-grooming",
+      "description": "Hair and fur in Blender 5.3 - hair curves on a surface, guides + interpolated children with the bundled hair node assets (clump, curl, noise, droop), density masks, Principled Hair BSDF (melanin), Curves Sculpt combing, 5.2 node Hair Dynamics, game hair cards with a rendered strand atlas, Alembic/USD groom export. Use for hair, fur, beards, eyebrows, grass tufts.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-hair-grooming",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-hair-grooming"
+    },
+    {
+      "id": "3d-games/blender-hardsurface-modeling",
+      "name": "blender-hardsurface-modeling",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-hardsurface-modeling",
+      "description": "Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-destructive modifier stacks (Mirror, Boolean Exact/Manifold, Bevel, Weighted Normal, Smooth by Angle), mid-poly vs subdivision vs high-to-low workflows, shading/custom normals, cylinder segment budgets, edge attributes from Python. Use for weapons, vehicles, props, architecture, mechanical parts.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-hardsurface-modeling",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-hardsurface-modeling"
+    },
+    {
+      "id": "3d-games/blender-lighting-lookdev",
+      "name": "blender-lighting-lookdev",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-lighting-lookdev",
+      "description": "Lighting, cameras and look-dev in Blender 5.3 - studio 3-point and product lighting, HDRI environments, sun/sky exteriors, interiors, light linking, physically based light units, camera focal lengths/composition/DOF, cyclorama backdrops, looping turntables for asset presentation. Use when presenting assets, setting up scenes for rendering, or judging materials under consistent light.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-lighting-lookdev",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-lighting-lookdev"
+    },
+    {
+      "id": "3d-games/blender-pbr-materials",
+      "name": "blender-pbr-materials",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-pbr-materials",
+      "description": "Physically based materials in Blender 5.3 - metal/roughness rules, Principled BSDF inputs, color spaces (sRGB vs Non-Color), measured albedo/F0 values, texture-set auto-wiring, ORM channel packing, DirectX vs OpenGL normals, alpha modes, displacement, view transforms (AgX, Khronos PBR Neutral), engine-ready material rules. Use when creating, fixing, or exporting materials and textures.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-pbr-materials",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-pbr-materials"
+    },
+    {
+      "id": "3d-games/blender-pipeline-automation",
+      "name": "blender-pipeline-automation",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-pipeline-automation",
+      "description": "Automate Blender 5.3 at scale - headless CLI flags, batch convert/inventory/run-any-skill-script over folders of .blend/.fbx/.glb/.obj/.usd, sharding, bpy pip module, library linking, path management, render-farm and CI patterns. Use for batch jobs, format conversion, library maintenance and pipeline tooling.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-pipeline-automation",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-pipeline-automation"
+    },
+    {
+      "id": "3d-games/blender-rendering",
+      "name": "blender-rendering",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-rendering",
+      "description": "Render with Blender 5.3 Cycles/EEVEE/Workbench - quality presets, GPU setup, adaptive sampling, denoising, light paths, color management (AgX, Khronos PBR Neutral, ACES), PNG/EXR/MP4 output, passes, the 5.0 compositor API, CLI and multi-camera batch rendering. Use for any still, animation or turntable render.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-rendering",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-rendering"
+    },
+    {
+      "id": "3d-games/blender-retopology-uv",
+      "name": "blender-retopology-uv",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-retopology-uv",
+      "description": "Retopology and UVs in Blender 5.3 - auto retopo (Quadriflow, Decimate, planar), deformation edge flow, seams, unwrap (Angle Based, Minimum Stretch, Smart), pixel-margin packing, texel density measure/set, lightmap UV2, UDIMs, mirrored UVs. Use to turn sculpts/scans/AI meshes into game meshes or prep UVs for texturing/baking.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-retopology-uv",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 7,
+      "displayName": "blender-retopology-uv"
+    },
+    {
+      "id": "3d-games/blender-scene-setup",
+      "name": "blender-scene-setup",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-scene-setup",
+      "description": "Set up and audit Blender scenes the way studios do - units and real-world scale, collection layout, naming conventions (SM_/SK_/T_/M_), origins, linking vs appending, library overrides, asset libraries and catalogs, collection exporters, orphan/path cleanup. Use when starting a project, organizing a .blend, or before handoff/export.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-scene-setup",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-scene-setup"
+    },
+    {
+      "id": "3d-games/blender-sculpting",
+      "name": "blender-sculpting",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-sculpting",
+      "description": "Sculpting in Blender 5.3 - base-to-detail workflow, voxel remesh, dyntopo, multires, 5.x brush types, masks/face sets, symmetry, plus headless-safe procedural ops for agents (remesh, symmetrize, multires, inflate, noise detail, smooth) and the sculpt-to-game handoff. Use for organic models, characters, creatures, rocks and bake sources.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-sculpting",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-sculpting"
+    },
+    {
+      "id": "3d-games/blender-simulation",
+      "name": "blender-simulation",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-simulation",
+      "description": "Physics in Blender 5.3 - rigid bodies (density mass, shapes, bake to keys), classic cloth presets and pinning, new node-based Cloth/Hair Dynamics (XPBD, Collider, effectors), Mantaflow fluids, hair curves, GN simulation zones, headless baking. Use for destruction, drapes, flags, falling objects, liquids, smoke, hair motion.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-simulation",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-simulation"
+    },
+    {
+      "id": "3d-games/blender-stylized-npr",
+      "name": "blender-stylized-npr",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-stylized-npr",
+      "description": "Stylized / NPR looks in Blender 5.3 - toon and cel shading (bands, shadow tint, rim, hard specular), anime faces with custom normals, inverted-hull outlines with smoothed outline normals for game engines, Line Art and Freestyle lines, Grease Pencil drawing, unlit export. Use for anime, cartoon, comic, cel-shaded or outlined styles.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-stylized-npr",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-stylized-npr"
+    },
+    {
+      "id": "3d-games/blender-texture-baking",
+      "name": "blender-texture-baking",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-texture-baking",
+      "description": "Bake texture maps in Blender 5.3 Cycles - high-to-low normal maps with cage/extrusion, AO, curvature, ID, thickness, base color/roughness/metallic from procedurals, ORM packing, OpenGL vs DirectX, margins, GPU baking, fixing skewing/waviness/seams. Use when transferring sculpt or high-poly detail to game meshes or converting procedural materials to textures.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-texture-baking",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 5,
+      "displayName": "blender-texture-baking"
+    },
+    {
+      "id": "3d-games/blender-texturing",
+      "name": "blender-texturing",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-texturing",
+      "description": "Texture authoring in Blender 5.3 - smart-material layers (edge wear, cavity grime, dust, rust, roughness breakup) from curvature/AO masks, z-fight-safe decal and sticker placement, trim sheets, tiling + vertex-color blends, texture painting, baking the look to game texture sets. Use when a material needs wear, dirt, a decal, trims or hand painting, not just wiring.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-texturing",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 7,
+      "displayName": "blender-texturing"
+    },
+    {
+      "id": "3d-games/blender-time-of-day",
+      "name": "blender-time-of-day",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-time-of-day",
+      "description": "Time of day and atmosphere in Blender 5.3 - measured sky + sun for dawn, morning, noon, golden hour, sunset, blue hour, overcast, night/moonlight with stars and city glow, exposure balance, height fog from visibility, god rays, Cycles vs EEVEE volumes, compositor grade, stylized moods (cyberpunk neon, horror, underwater, desert). Use for any day/night, sunset, foggy or mood lighting scene.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-time-of-day",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 8,
+      "displayName": "blender-time-of-day"
+    },
+    {
+      "id": "3d-games/blender-video-editing",
+      "name": "blender-video-editing",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-video-editing",
+      "description": "Video in Blender 5.3 - Video Sequencer edits from Python (clips, image sequences, crossfades, titles, music fades, proxies, color management, H.264/AAC output) and motion tracking (feature detection, camera solve, scene orientation, tripod and plane tracking, stabilization) for VFX shots. Use to cut renders/footage together or match-move a camera.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-video-editing",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 6,
+      "displayName": "blender-video-editing"
+    },
+    {
+      "id": "3d-games/blender-weather-fx",
+      "name": "blender-weather-fx",
+      "domain": "3d-games",
+      "path": "skills/3d-games/blender-weather-fx",
+      "description": "Weather effects in Blender 5.3 - looping Geometry Nodes rain, snow, dust, ash and embers with ground hits and splashes, wet surfaces, puddles with animated ripples, wall streaks, snow cover (shader + real snow geometry), storm lightning with multi-stroke flashes and bolts, engine-ready weather masks. Use for rain, storm, snow, wet street, puddle, dust or ember scenes.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "EL4CTEO/blender-skills",
+        "url": "https://github.com/EL4CTEO/blender-skills",
+        "path": "skills/blender-weather-fx",
+        "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+        "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references",
+        "scripts"
+      ],
+      "files": 9,
+      "displayName": "blender-weather-fx"
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "id": "3d-games/blender-animation",
+  "name": "blender-animation",
+  "description": "Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops with pop/hitch checks, NLA clips, pose library, mocap/BVH/Mixamo retargeting with auto bone maps, baking control rigs to export skeletons, root motion, per-clip export. Use for any keyframe, action, NLA, mocap, or animation-export task.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "EL4CTEO/blender-skills",
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-animation",
+    "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+    "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "f2ec65cdf89f36dbf4066223a68e29990d031f1f9bc3a99ec72f14b51c0861d5",
+      "scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "scripts/bake_action.py": "ff0e602c9f432872ebe4f34f368d92e36988abf4159c525981708caa962f349c",
+      "scripts/loop_check.py": "02d4301f890a09fdd1057eb728aad1eb001fe87583da864ad5d869971074644d",
+      "scripts/retarget.py": "37f90283ebd72212af135ec25d866ad92f2537425472ec943a216eca1926bafa"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+    }
+  ]
+}

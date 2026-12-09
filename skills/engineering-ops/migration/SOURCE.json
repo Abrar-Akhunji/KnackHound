@@ -1,0 +1,36 @@
+{
+  "id": "engineering-ops/migration",
+  "name": "migration",
+  "description": "Implement reversible compatibility-safe transitions. Use for schema, data, API, protocol, configuration, or dependency migrations requiring rollback and preservation proof.",
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "path": "skills/migration",
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "fe7cf96a58b0521130fbb886dab2a326869d6ed0001e0306fd244014ba7a9662",
+      "agents/openai.yaml": "ca7090ae9c9465fb7075eb650d530757bd73530437a02ae1ed22e41e3bf0ba79"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "sourcePath": "NOTICE",
+      "localPath": "upstream-licenses/NOTICE",
+      "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129"
+    }
+  ]
+}

@@ -315,7 +315,7 @@ if (skillsRegistry && domainsRegistry && resourcesRegistry) {
           const upstream = source.upstream || {};
           if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(upstream.repo || '') ||
               !/^[a-f0-9]{40}$/.test(upstream.commit || '') ||
-              !safeRelative(upstream.path) || upstream.path === 'unverified' ||
+              !(upstream.path === '.' || safeRelative(upstream.path)) || upstream.path === 'unverified' ||
               upstream.url !== `https://github.com/${upstream.repo}`) {
             error(`${label}: upstream source requires a valid repo, URL, safe path and full 40-character commit SHA`);
           }

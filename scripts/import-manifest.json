@@ -848,6 +848,326 @@
         }
       ],
       "commit": "e59ff376a41f7ca47b7541ad5c116495cbade3ee"
+    },
+    {
+      "repo": "JuliusBrussee/caveman",
+      "license": "Apache-2.0",
+      "skills": [
+        {
+          "path": "skills/caveman",
+          "dest": "orchestrator/caveman"
+        },
+        {
+          "path": "skills/ultracave",
+          "dest": "orchestrator/ultracave"
+        },
+        {
+          "path": "skills/megacave",
+          "dest": "orchestrator/megacave"
+        },
+        {
+          "path": "skills/caveman-compress",
+          "dest": "orchestrator/caveman-compress"
+        },
+        {
+          "path": "skills/caveman-stats",
+          "dest": "orchestrator/caveman-stats"
+        },
+        {
+          "path": "skills/caveman-commit",
+          "dest": "engineering-ops/caveman-commit"
+        },
+        {
+          "path": "skills/caveman-review",
+          "dest": "engineering-ops/caveman-review"
+        },
+        {
+          "path": "skills/caveman-explore",
+          "dest": "engineering-ops/caveman-explore"
+        },
+        {
+          "path": "skills/investigate-first",
+          "dest": "engineering-ops/investigate-first"
+        },
+        {
+          "path": "skills/lean-build",
+          "dest": "engineering-ops/lean-build"
+        },
+        {
+          "path": "skills/migration",
+          "dest": "engineering-ops/migration"
+        },
+        {
+          "path": "skills/safe-refactor",
+          "dest": "engineering-ops/safe-refactor"
+        },
+        {
+          "path": "skills/surgical-patch",
+          "dest": "engineering-ops/surgical-patch"
+        },
+        {
+          "path": "skills/verify-and-stop",
+          "dest": "engineering-ops/verify-and-stop"
+        }
+      ],
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/ponytail",
+          "dest": "engineering-ops/ponytail"
+        },
+        {
+          "path": "skills/ponytail-audit",
+          "dest": "engineering-ops/ponytail-audit"
+        },
+        {
+          "path": "skills/ponytail-review",
+          "dest": "engineering-ops/ponytail-review"
+        },
+        {
+          "path": "skills/ponytail-debt",
+          "dest": "engineering-ops/ponytail-debt"
+        }
+      ],
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "headroomlabs-ai/headroom",
+      "license": "Apache-2.0",
+      "skills": [
+        {
+          "path": "skills/headroom",
+          "dest": "orchestrator/headroom"
+        }
+      ],
+      "commit": "6f1cd68a7dc24fc66600a1e6057784edd35b1c70",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/blender-addon-development",
+          "dest": "3d-games/blender-addon-development"
+        },
+        {
+          "path": "skills/blender-animation",
+          "dest": "3d-games/blender-animation"
+        },
+        {
+          "path": "skills/blender-asset-qa",
+          "dest": "3d-games/blender-asset-qa"
+        },
+        {
+          "path": "skills/blender-character-rigging",
+          "dest": "3d-games/blender-character-rigging"
+        },
+        {
+          "path": "skills/blender-clothing",
+          "dest": "3d-games/blender-clothing"
+        },
+        {
+          "path": "skills/blender-core",
+          "dest": "3d-games/blender-core"
+        },
+        {
+          "path": "skills/blender-environment-kits",
+          "dest": "3d-games/blender-environment-kits"
+        },
+        {
+          "path": "skills/blender-export-pipelines",
+          "dest": "3d-games/blender-export-pipelines"
+        },
+        {
+          "path": "skills/blender-facial-shapekeys",
+          "dest": "3d-games/blender-facial-shapekeys"
+        },
+        {
+          "path": "skills/blender-game-optimization",
+          "dest": "3d-games/blender-game-optimization"
+        },
+        {
+          "path": "skills/blender-geometry-nodes",
+          "dest": "3d-games/blender-geometry-nodes"
+        },
+        {
+          "path": "skills/blender-hair-grooming",
+          "dest": "3d-games/blender-hair-grooming"
+        },
+        {
+          "path": "skills/blender-hardsurface-modeling",
+          "dest": "3d-games/blender-hardsurface-modeling"
+        },
+        {
+          "path": "skills/blender-lighting-lookdev",
+          "dest": "3d-games/blender-lighting-lookdev"
+        },
+        {
+          "path": "skills/blender-pbr-materials",
+          "dest": "3d-games/blender-pbr-materials"
+        },
+        {
+          "path": "skills/blender-pipeline-automation",
+          "dest": "3d-games/blender-pipeline-automation"
+        },
+        {
+          "path": "skills/blender-rendering",
+          "dest": "3d-games/blender-rendering"
+        },
+        {
+          "path": "skills/blender-retopology-uv",
+          "dest": "3d-games/blender-retopology-uv"
+        },
+        {
+          "path": "skills/blender-scene-setup",
+          "dest": "3d-games/blender-scene-setup"
+        },
+        {
+          "path": "skills/blender-sculpting",
+          "dest": "3d-games/blender-sculpting"
+        },
+        {
+          "path": "skills/blender-simulation",
+          "dest": "3d-games/blender-simulation"
+        },
+        {
+          "path": "skills/blender-stylized-npr",
+          "dest": "3d-games/blender-stylized-npr"
+        },
+        {
+          "path": "skills/blender-texture-baking",
+          "dest": "3d-games/blender-texture-baking"
+        },
+        {
+          "path": "skills/blender-texturing",
+          "dest": "3d-games/blender-texturing"
+        },
+        {
+          "path": "skills/blender-time-of-day",
+          "dest": "3d-games/blender-time-of-day"
+        },
+        {
+          "path": "skills/blender-video-editing",
+          "dest": "3d-games/blender-video-editing"
+        },
+        {
+          "path": "skills/blender-weather-fx",
+          "dest": "3d-games/blender-weather-fx"
+        },
+        {
+          "path": "skills/blender-workflow-recipes",
+          "dest": "3d-games/blender-workflow-recipes"
+        }
+      ],
+      "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "finktheartist/cockpit-ui",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/cockpit-ui",
+          "dest": "ui-ux/cockpit-ui"
+        }
+      ],
+      "commit": "415c763b80dcd4dabd2ca26abe82df4896d52975",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "finktheartist/pinball-ui",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/pinball-ui",
+          "dest": "ui-ux/pinball-ui"
+        }
+      ],
+      "commit": "d66f222241762b299ec7833d702ee96a8acb59a2",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "finktheartist/rubber-hose-ui",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/rubber-hose-ui",
+          "dest": "ui-ux/rubber-hose-ui"
+        }
+      ],
+      "commit": "e1f52997ceb4752449deb145b35fa62d5cdd4caa",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "lucasmarkes/hairline",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/hairline-create",
+          "dest": "ui-ux/hairline-create"
+        },
+        {
+          "path": "skills/hairline-adopt",
+          "dest": "ui-ux/hairline-adopt"
+        }
+      ],
+      "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "nutlope/hallmark",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/hallmark",
+          "dest": "ui-ux/hallmark"
+        }
+      ],
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "skills": [
+        {
+          "path": "skills/unslop",
+          "dest": "ui-ux/unslop"
+        }
+      ],
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "krishnagoswami52/stickman-skill",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/stickman",
+          "dest": "media/stickman"
+        }
+      ],
+      "commit": "d3f9321971f81c36de1834503eb1e3c1747a61d8",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "mromidev/claude-animated-shorts",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": ".",
+          "dest": "media/cartoon-3d-short"
+        }
+      ],
+      "commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "retrievedAt": "2026-12-09"
     }
   ]
 }

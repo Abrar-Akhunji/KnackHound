@@ -1,0 +1,35 @@
+{
+  "id": "ui-ux/rubber-hose-ui",
+  "name": "rubber-hose-ui",
+  "description": "Build, change or wire in a UI control that is a 1930s rubber-hose cartoon character (a painted body with a face, noodle limbs drawn in code, white gloves, big shoes, squash and stretch, hand-lettered sound effects), using the Rubber Hose UI core. Use when asked to add one of the hose-* components to an app, to change how one reacts, or to make a new control in the same style. Covers the core's drawing helpers, the rules the set follows about hands, limbs and joins, and the frame-by-frame look that has to happen before calling it done.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "finktheartist/rubber-hose-ui",
+    "url": "https://github.com/finktheartist/rubber-hose-ui",
+    "path": "skills/rubber-hose-ui",
+    "commit": "e1f52997ceb4752449deb145b35fa62d5cdd4caa",
+    "ref": "e1f52997ceb4752449deb145b35fa62d5cdd4caa"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "e876ebb0bc295e8bbb9749bcbbe36dd199b2fdb25b49efe253f9b244aeaf5905",
+      "art/star-0.webp": "c10a643232b6a293504cc98a43aa138014ea7226d384a0f09d8005a0d64cf85a",
+      "art/star-1.webp": "9cb4f66b2736cd353a7d141223f4307f0324abc5f27de2404485d2e09f6cd552",
+      "core.js": "152eebffe844b8e94770f6d4927638fe1493aed0fde5b876ba4a1d9b13b76d2f",
+      "look.mjs": "965e31bfd5b83f2e86d447efecd042432d4560237da8e8bacd171379361f4993",
+      "starter.html": "b2c659ee94a9396e9ae7bfdeb4a5d96907451e932d8cc344ceca6a5e3abaea3f"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "056e3d84530a1353df8ccad533823e2fd3a8cd94bec7dac2342b1d33eb60d624"
+    }
+  ]
+}

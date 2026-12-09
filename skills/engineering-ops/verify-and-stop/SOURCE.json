@@ -1,0 +1,36 @@
+{
+  "id": "engineering-ops/verify-and-stop",
+  "name": "verify-and-stop",
+  "description": "Prove existing work meets acceptance conditions without expanding scope. Use for validation-only tasks, completion checks, focused gate runs, and last-mile proof.",
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "path": "skills/verify-and-stop",
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "3d5599f49771b864eba94f27f456fda295c48c1a37fa6ba2f65fdcb13cc32acb",
+      "agents/openai.yaml": "9efaaae6ffe812827c1c70af326ebc58b75455f99512f11dc3afccd0298cb45d"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "sourcePath": "NOTICE",
+      "localPath": "upstream-licenses/NOTICE",
+      "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129"
+    }
+  ]
+}

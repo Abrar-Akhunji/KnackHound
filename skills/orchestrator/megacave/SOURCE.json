@@ -1,0 +1,36 @@
+{
+  "id": "orchestrator/megacave",
+  "name": "megacave",
+  "description": "Caveman in Classical Chinese: 文言文 register, far fewer characters, technical terms verbatim. Invoke only with /megacave or /caveman wenyan. Stays on until \"stop caveman\" or \"normal mode\".",
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "path": "skills/megacave",
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "README.md": "abeda79940cf9368492e3376744b92e88d38700432b6b06da9125d98e6c25977",
+      "SKILL.md": "139105296c0686c1ee24610caca1db293ab84162beb0d94aa7a9ad7cbc3352bf"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "sourcePath": "NOTICE",
+      "localPath": "upstream-licenses/NOTICE",
+      "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129"
+    }
+  ]
+}

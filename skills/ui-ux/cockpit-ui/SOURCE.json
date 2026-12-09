@@ -1,0 +1,37 @@
+{
+  "id": "ui-ux/cockpit-ui",
+  "name": "cockpit-ui",
+  "description": "Build, change or wire in a UI control styled as the cockpit of a 1990s giant-robot anime (painted pieces mounted on a painted backing sheet, screens drawn live, sound-effect lettering, impact frames and a cut-in panel when used), using the Cockpit UI core. Use when asked to add one of the cockpit-* controls to an app, to change how one reacts, or to make a new control in the same style. Covers the core, the recipe for painting and cutting the pieces, and the rules the set settled on.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "finktheartist/cockpit-ui",
+    "url": "https://github.com/finktheartist/cockpit-ui",
+    "path": "skills/cockpit-ui",
+    "commit": "415c763b80dcd4dabd2ca26abe82df4896d52975",
+    "ref": "415c763b80dcd4dabd2ca26abe82df4896d52975"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "b24d61096a1ec0a1808009ceb761ec1caeff6ffd1272f97e3ff424c67cf72f83",
+      "art/kachi.webp": "43d31fb205a03b28adc76a580d83ac23dc2cd944bdf335cdc8ac12a5510a46d0",
+      "art/lock.webp": "dc5b280392f6b63821173545a7d4e4f6d32291f0ae85a6f8f28dd07d4823d78f",
+      "art/release.webp": "a80ae7b821260e368c0a0cfb7d17011dd238b3932a936da0a1a6582c7250b4ba",
+      "art/tile.webp": "0861267fb5f0832739a49d2bb0b3ac80d458d6a67d86e5b5fc1d16c40063b33f",
+      "core.js": "5c26200dd471e470fcb53814c538c47b638f63efcad09c7599bd2e74eb1ddd4b",
+      "look.mjs": "8fca62d024836fc8d1af846ee37d6396d5b4e4b4fb6769115a9438a5f268a375",
+      "starter.html": "19d96e91ae27e762016d238e5b3aa34b9c6b8cf5e659b69c24ab0724eefa4739"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "056e3d84530a1353df8ccad533823e2fd3a8cd94bec7dac2342b1d33eb60d624"
+    }
+  ]
+}

@@ -41,6 +41,8 @@ DOMAINS = [
      "Programmatic video, motion design, canvas, and generative art."),
     ("agent-tooling", "Agent Tooling & Configuration",
      "Creating, configuring, and operating skills, hooks, rules, subagents, and agent CLIs."),
+    ("3d-games", "3D, Games & Real-Time",
+     "Blender modeling, rigging, texturing, rendering and export, and game development."),
 ]
 
 CATEGORY_TITLES = {
@@ -59,6 +61,8 @@ CATEGORY_TITLES = {
 
 
 FEATURED = {
+    "3d-games/blender-core",
+    "3d-games/blender-workflow-recipes",
     "orchestrator/gravitas",
     "orchestrator/grill-me",
     "orchestrator/grilling",

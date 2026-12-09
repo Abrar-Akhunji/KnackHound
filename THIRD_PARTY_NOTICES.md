@@ -7,7 +7,7 @@ Each upstream skill keeps its exact source files and executable bits. Its `SOURC
 
 The repository-level MIT license in `LICENSE` covers the original work in this repository (curation, registry, CLI, documentation). It does not relicense vendored third-party content.
 
-## Vendored upstream projects (19)
+## Vendored upstream projects (31)
 
 ### [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
 
@@ -33,11 +33,53 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - Vendored commit: `b8facde20b7a92c40ce3e6b86b71c4b92aa44040`
 - Skills: `backend-api/dbt-analytics-engineering`, `backend-api/dbt-job-troubleshooting`, `backend-api/dbt-unit-testing`
 
+### [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+
+- License: MIT
+- Vendored commit: `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`
+- Skills: `engineering-ops/ponytail`, `engineering-ops/ponytail-audit`, `engineering-ops/ponytail-debt`, `engineering-ops/ponytail-review`
+
+### [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills)
+
+- License: MIT
+- Vendored commit: `6a3a46fe136f07a00f27ac961d6cb3762057e7a0`
+- Skills: `3d-games/blender-core`, `3d-games/blender-workflow-recipes`, `3d-games/blender-addon-development`, `3d-games/blender-animation`, `3d-games/blender-asset-qa`, `3d-games/blender-character-rigging`, `3d-games/blender-clothing`, `3d-games/blender-environment-kits`, `3d-games/blender-export-pipelines`, `3d-games/blender-facial-shapekeys`, `3d-games/blender-game-optimization`, `3d-games/blender-geometry-nodes`, `3d-games/blender-hair-grooming`, `3d-games/blender-hardsurface-modeling`, `3d-games/blender-lighting-lookdev`, `3d-games/blender-pbr-materials`, `3d-games/blender-pipeline-automation`, `3d-games/blender-rendering`, `3d-games/blender-retopology-uv`, `3d-games/blender-scene-setup`, `3d-games/blender-sculpting`, `3d-games/blender-simulation`, `3d-games/blender-stylized-npr`, `3d-games/blender-texture-baking`, `3d-games/blender-texturing`, `3d-games/blender-time-of-day`, `3d-games/blender-video-editing`, `3d-games/blender-weather-fx`
+
 ### [emilkowalski/skills](https://github.com/emilkowalski/skills)
 
 - License: MIT
 - Vendored commit: `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`
 - Skills: `ui-ux/emil-design-eng`, `ui-ux/animate`, `ui-ux/animation-vocabulary`, `ui-ux/apple-design`, `ui-ux/find-animation-opportunities`, `ui-ux/gestures`, `ui-ux/improve-animations`, `ui-ux/pick-ui-library`, `ui-ux/review-animations`, `mobile/animate-expo`, `mobile/mobile-native`, `mobile/write-swift`
+
+### [finktheartist/cockpit-ui](https://github.com/finktheartist/cockpit-ui)
+
+- License: MIT
+- Vendored commit: `415c763b80dcd4dabd2ca26abe82df4896d52975`
+- Skills: `ui-ux/cockpit-ui`
+
+### [finktheartist/pinball-ui](https://github.com/finktheartist/pinball-ui)
+
+- License: MIT
+- Vendored commit: `d66f222241762b299ec7833d702ee96a8acb59a2`
+- Skills: `ui-ux/pinball-ui`
+
+### [finktheartist/rubber-hose-ui](https://github.com/finktheartist/rubber-hose-ui)
+
+- License: MIT
+- Vendored commit: `e1f52997ceb4752449deb145b35fa62d5cdd4caa`
+- Skills: `ui-ux/rubber-hose-ui`
+
+### [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+
+- License: Apache-2.0
+- Vendored commit: `6f1cd68a7dc24fc66600a1e6057784edd35b1c70`
+- Skills: `orchestrator/headroom`
+
+### [heydamir/unslop](https://github.com/heydamir/unslop)
+
+- License: CC-BY-4.0
+- Vendored commit: `8091f22aaf303843caf45528541f746b4767e3de`
+- Skills: `ui-ux/unslop`
 
 ### [ibelick/ui-skills](https://github.com/ibelick/ui-skills)
 
@@ -45,11 +87,29 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - Vendored commit: `65cc0edb4f64fe8bfe7e9c59466074de25bece76`
 - Skills: `ui-ux/baseline-ui`, `ui-ux/improve-ui`, `ui-ux/ui-skills-root`, `ui-ux/component-canvas`, `ui-ux/create-canvas`, `ui-ux/create-design-md`, `ui-ux/fixing-accessibility`, `ui-ux/fixing-motion-performance`, `frontend/fixing-metadata`
 
+### [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+
+- License: Apache-2.0
+- Vendored commit: `c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97`
+- Skills: `orchestrator/caveman`, `orchestrator/caveman-compress`, `orchestrator/caveman-stats`, `orchestrator/megacave`, `orchestrator/ultracave`, `engineering-ops/caveman-commit`, `engineering-ops/caveman-explore`, `engineering-ops/caveman-review`, `engineering-ops/investigate-first`, `engineering-ops/lean-build`, `engineering-ops/migration`, `engineering-ops/safe-refactor`, `engineering-ops/surgical-patch`, `engineering-ops/verify-and-stop`
+
+### [krishnagoswami52/stickman-skill](https://github.com/krishnagoswami52/stickman-skill)
+
+- License: MIT
+- Vendored commit: `d3f9321971f81c36de1834503eb1e3c1747a61d8`
+- Skills: `media/stickman`
+
 ### [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill)
 
 - License: MIT
 - Vendored commit: `f6b76575f949707b4e3c37cd86cb44b0b98643e8`
 - Skills: `ui-ux/taste-skill`
+
+### [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline)
+
+- License: MIT
+- Vendored commit: `034f4bf9902c6adcf3cf39d82f85e6010cb4e094`
+- Skills: `ui-ux/hairline-adopt`, `ui-ux/hairline-create`
 
 ### [mattpocock/skills](https://github.com/mattpocock/skills)
 
@@ -62,6 +122,12 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - License: MIT
 - Vendored commit: `0fbecc659b1eda97e0f2e689a83ce4b0f5b083d4`
 - Skills: `ui-ux/astryx`
+
+### [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts)
+
+- License: MIT
+- Vendored commit: `e3b817b6afc6cd413466d43f11ba31209e034bbf`
+- Skills: `media/cartoon-3d-short`
 
 ### [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
 
@@ -80,6 +146,12 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - License: MIT
 - Vendored commit: `e59ff376a41f7ca47b7541ad5c116495cbade3ee`
 - Skills: `ui-ux/ui-ux-pro-max`
+
+### [nutlope/hallmark](https://github.com/nutlope/hallmark)
+
+- License: MIT
+- Vendored commit: `04977e15f3dfd6ee4b74c887dac3eb52665d6c92`
+- Skills: `ui-ux/hallmark`
 
 ### [obra/superpowers](https://github.com/obra/superpowers)
 

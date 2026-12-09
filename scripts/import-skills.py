@@ -4,6 +4,8 @@
 Existing directories are skipped unless --refresh is explicit. --check compares
 against pinned source archives without writing to the repository. --offline uses
 previously downloaded archives, never a moving branch or invented commit.
+Archives come from codeload.github.com. Where that host refuses the request, or with
+KNACKHOUND_FETCH=git, the same archive is built with git archive at the pinned commit.
 """
 import argparse
 import hashlib
@@ -13,9 +15,11 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 
 sys.dont_write_bytecode = True
@@ -44,8 +48,10 @@ def read_archive(file, skill_paths=None, license_evidence=None):
     """Read regular files only; never extract archive paths or follow links."""
     files = SourceFiles()
     executable_paths = set()
-    prefixes = tuple(p + '/' for p in (skill_paths or []))
-    ancestors = {str(a) for p in (skill_paths or []) for a in PurePosixPath(p).parents}
+    # A path of '.' is a skill whose SKILL.md sits at the repository root: the whole tree is the skill.
+    whole = '.' in (skill_paths or [])
+    prefixes = tuple(p + '/' for p in (skill_paths or []) if p != '.')
+    ancestors = {str(a) for p in (skill_paths or []) if p != '.' for a in PurePosixPath(p).parents}
     with tarfile.open(file, 'r:gz') as archive:
         for member in archive:
             parts = PurePosixPath(member.name).parts
@@ -53,7 +59,7 @@ def read_archive(file, skill_paths=None, license_evidence=None):
                 continue
             rel = '/'.join(parts[1:])
             safe_relative(rel)
-            if skill_paths and not (rel.startswith(prefixes) or rel == license_evidence or
+            if skill_paths and not whole and not (rel.startswith(prefixes) or rel == license_evidence or
                     (str(PurePosixPath(rel).parent) in ancestors and NOTICE_RE.fullmatch(PurePosixPath(rel).name))):
                 continue
             if member.issym() or member.islnk():
@@ -78,21 +84,47 @@ def archive_for(repo, cache, offline=False):
     if not file.exists():
         if offline:
             raise ValueError(f'missing offline archive: {file}')
-        request = urllib.request.Request(
-            f"https://codeload.github.com/{repo['repo']}/tar.gz/{sha}",
-            headers={'User-Agent': 'knackhound-source-import/2'},
-        )
-        with urllib.request.urlopen(request, timeout=120) as response:
-            data = response.read()
         temporary = file.with_suffix('.download')
-        temporary.write_bytes(data)
+        if os.environ.get('KNACKHOUND_FETCH') == 'git':
+            git_archive(repo['repo'], sha, temporary)
+        else:
+            request = urllib.request.Request(
+                f"https://codeload.github.com/{repo['repo']}/tar.gz/{sha}",
+                headers={'User-Agent': 'knackhound-source-import/2'},
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    temporary.write_bytes(response.read())
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (403, 404, 429):
+                    raise
+                # Some networks refuse codeload but allow git. The archive is built from the same commit.
+                print(f"codeload refused {repo['repo']} ({exc.code}); fetching the pinned commit with git", file=sys.stderr)
+                git_archive(repo['repo'], sha, temporary)
         temporary.replace(file)
     return file
 
 
+def git_archive(name, sha, target):
+    """Write the tar.gz that codeload serves for name@sha, built with git archive from that exact commit."""
+    with tempfile.TemporaryDirectory(prefix='knackhound-git-') as work:
+        git = ['git', '-c', 'core.autocrlf=false', '-c', 'core.symlinks=true', '-C', work]
+        run = lambda *cmd: subprocess.run(git + list(cmd), check=True, capture_output=True, timeout=600)
+        run('init', '-q')
+        run('fetch', '-q', '--depth', '1', '--no-tags', f'https://github.com/{name}.git', sha)
+        fetched = run('rev-parse', 'FETCH_HEAD^{commit}').stdout.decode().strip()
+        if fetched != sha:
+            raise ValueError(f'{name}: git returned {fetched}, expected pinned commit {sha}')
+        prefix = name.split('/')[1] + '-' + sha + '/'
+        with open(target, 'wb') as out:
+            subprocess.run(git + ['archive', '--format=tar.gz', '--prefix=' + prefix, sha],
+                           check=True, stdout=out, timeout=600)
+
+
 def snapshot(files, skill_path, license_evidence=None):
-    safe_relative(skill_path)
-    prefix = skill_path + '/'
+    if skill_path != '.':
+        safe_relative(skill_path)
+    prefix = '' if skill_path == '.' else skill_path + '/'
     content = SourceFiles({p[len(prefix):]: b for p, b in files.items() if p.startswith(prefix)})
     content.executable_paths = frozenset(p[len(prefix):] for p in getattr(files, 'executable_paths', ()) if p.startswith(prefix))
     if 'SKILL.md' not in content:
@@ -103,7 +135,7 @@ def snapshot(files, skill_path, license_evidence=None):
         raise ValueError(f'{skill_path}: upstream files collide with provenance sidecars')
     inherited = {}
     # Ancestor notices retain their repository-relative paths and exact bytes.
-    ancestors = {str(p) for p in PurePosixPath(skill_path).parents}
+    ancestors = set() if skill_path == '.' else {str(p) for p in PurePosixPath(skill_path).parents}
     for p, b in files.items():
         if str(PurePosixPath(p).parent) in ancestors and NOTICE_RE.fullmatch(PurePosixPath(p).name):
             if b is None:
@@ -151,7 +183,7 @@ def source_for(repo, entry, content, licenses, manifest, parser):
         'description': fm.get('description') or parser.body_description(text),
         'origin': 'upstream', 'license': entry.get('license', repo['license']),
         'licenseStatus': 'declared-in-readme' if repo.get('licenseEvidence') else 'declared',
-        'retrievedAt': manifest['retrievedAt'],
+        'retrievedAt': repo.get('retrievedAt', manifest['retrievedAt']),
         'upstream': {'repo': repo['repo'], 'url': f"https://github.com/{repo['repo']}",
                      'path': entry['path'], 'commit': repo['commit'], 'ref': repo['commit']},
         'contentIntegrity': {'algorithm': 'sha256', 'files': {p: digest(b) for p, b in sorted(content.items())},
@@ -284,6 +316,6 @@ def main(argv=None):
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, OSError, KeyError, tarfile.TarError) as exc:
+    except (ValueError, OSError, KeyError, tarfile.TarError, subprocess.CalledProcessError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         sys.exit(1)

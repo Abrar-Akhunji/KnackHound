@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.0.0",
-  "count": 14,
+  "count": 15,
   "domains": [
     {
       "id": "orchestrator",
       "name": "Agent Orchestration & Governance",
       "description": "Routing, grilling, multi-agent coordination, context control, and reliability invariants.",
       "path": "skills/orchestrator",
-      "skillCount": 13,
+      "skillCount": 19,
       "flagshipSkills": [
         "find-skills",
         "gravitas",
@@ -51,7 +51,7 @@
       "name": "Engineering Operations & Code Quality",
       "description": "TDD, debugging, review, verification, migrations, performance, and dead-code cleanup.",
       "path": "skills/engineering-ops",
-      "skillCount": 36,
+      "skillCount": 49,
       "flagshipSkills": [
         "code-review",
         "code-review-and-quality",
@@ -67,7 +67,7 @@
       "name": "UI/UX, Design Systems & Motion",
       "description": "Visual hierarchy, design tokens, accessibility, taste, and production motion.",
       "path": "skills/ui-ux",
-      "skillCount": 31,
+      "skillCount": 38,
       "flagshipSkills": [
         "astryx",
         "baseline-ui",
@@ -174,7 +174,7 @@
       "name": "Video, Motion & Generative Media",
       "description": "Programmatic video, motion design, canvas, and generative art.",
       "path": "skills/media",
-      "skillCount": 8,
+      "skillCount": 10,
       "flagshipSkills": [
         "canvas",
         "hyperframes",
@@ -195,6 +195,17 @@
         "skill-creator",
         "split-to-prs",
         "writing-skills"
+      ]
+    },
+    {
+      "id": "3d-games",
+      "name": "3D, Games & Real-Time",
+      "description": "Blender modeling, rigging, texturing, rendering and export, and game development.",
+      "path": "skills/3d-games",
+      "skillCount": 28,
+      "flagshipSkills": [
+        "blender-core",
+        "blender-workflow-recipes"
       ]
     }
   ]

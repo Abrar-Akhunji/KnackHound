@@ -1,0 +1,36 @@
+{
+  "id": "orchestrator/ultracave",
+  "name": "ultracave",
+  "description": "Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until \"stop caveman\" or \"normal mode\".",
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "path": "skills/ultracave",
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "README.md": "3f4138ddc07c08bb41946f96a41e4cee8800d979ed458d0eec35959686ea781a",
+      "SKILL.md": "a8da5b0b3501b853e1b98f2ae09fe8dc9c0edf481b1d3fa9529f8557011c1ef8"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "sourcePath": "NOTICE",
+      "localPath": "upstream-licenses/NOTICE",
+      "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129"
+    }
+  ]
+}

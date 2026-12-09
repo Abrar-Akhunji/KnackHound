@@ -1,0 +1,35 @@
+{
+  "id": "3d-games/blender-character-rigging",
+  "name": "blender-character-rigging",
+  "description": "Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK/FK, robust skinning (heat + proxy fallback), weight-painting rules, correctives, engine game skeletons (Unity, Unreal, Roblox R15), rig validation and deformation stress tests. Use for armature, skinning or weights tasks.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "EL4CTEO/blender-skills",
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-character-rigging",
+    "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+    "ref": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "c10ccac932b023af9c3252e2a46b0bb9c8bb2cd706ecfcad0ae3ac8eba0a1a3d",
+      "scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "scripts/bind_mesh.py": "b56feaf9542a1433179248a8b6069e1a1b0dfd668d6a252745845de7f44a18b0",
+      "scripts/rig_check.py": "64de8edd97891c13a9b40d9111e71269358b342af458a35c47adf58b1287e552",
+      "scripts/rigify_build.py": "66c242c512da7b10222feb859e11deb10a3c6273652eceb275357ccd7c8a6efc",
+      "scripts/stress_poses.py": "a4bd17b7f8d889cbbb776633097082b3627a0b6aa1e69771f850f8e518c647a2"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+    }
+  ]
+}

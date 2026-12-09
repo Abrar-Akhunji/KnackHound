@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter: a favourite button who is a star</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #ecd7ac; }
+</style>
+</head>
+<body>
+<fave-button></fave-button>
+<script src="core.js"></script>
+<script>
+// The smallest whole example: a favourite button built on the Rubber Hose core.
+// It shows the five things every component does: a real control in a shadow root, a painted body with two drawings,
+// limbs drawn in code that start inside the body, one frame() that the shared clock calls, and a line to say.
+(() => {
+const fx = window.RubberHose, { FPS, ring, beat, art, place, arm, leg, ticks } = fx;
+// The painted layers. The shipped components carry theirs as data URIs (tools/build.mjs stamps them in); a path works too.
+fx.addArt({ 'star-0': 'art/star-0.webp', 'star-1': 'art/star-1.webp' });
+const CX = 150, CY = 110, G = 196, SW = 96, SH = SW * 288 / 300;   // the drawing is 300 by 210; G is the floor
+
+class FaveButton extends fx.Base {
+  static delegates = true;                       // focus goes to the button inside
+  // .hit is the core's class for a control that lies over the whole drawing and shows nothing but a focus ring
+  render() { return '<button class="hit" type="button" aria-pressed="false" aria-label="Favourite"></button>'; }
+  setup() {
+    const b = this.$('button'), g = this.g, A = { on: art('star-0'), off: art('star-1') };
+    let on = false, at = -9;                     // at: when it last changed, on the shared clock
+    b.addEventListener('click', () => {
+      on = !on; at = fx.calm ? -99 : fx.now; b.setAttribute('aria-pressed', String(on));
+      this.say(on ? 'Favourited. He is delighted and will not be quiet about it.' : 'Unfavourited. He has gone back to bed.');
+      this.emit('change');
+    });
+    this.say('Press the star to wake him.');
+    this.frame = (t) => {
+      const k = (t - at) * FPS, calm = fx.calm, bob = on && !calm ? beat(t) : 0, pop = calm ? 0 : ring(k, 12);   // k counts drawings since the change
+      g.begin();
+      if (!on) { place(g, A.off, CX, CY + 30 + SH / 2, SW * 0.92, { ay: 1, sy: 1 - 0.14 * Math.max(0, pop) }); return; }   // asleep: one drawing, lower down
+      const y = CY - bob * 6, s = 1 + 0.3 * pop;
+      // limbs first, starting well inside the body, so the body is drawn over their roots and no join shows
+      leg(g, CX - 14, y + SH * 0.17, CX - 20, G - 8, -4, { dir: -1, w: 36 });
+      leg(g, CX + 14, y + SH * 0.17, CX + 20, G - 8, 4, { dir: 1, w: 36 });
+      arm(g, 'fist', CX - SW * 0.22, y - 4, CX - SW * 0.5, y - SH * 0.5 - bob * 4, -6, { w: 27 });
+      arm(g, 'fist', CX + SW * 0.22, y - 4, CX + SW * 0.5, y - SH * 0.5 - bob * 4, 6, { w: 27 });
+      place(g, A.on, CX, y + SH / 2, SW, { ay: 1, sx: s * (1 - 0.03 * bob), sy: s * (1 + 0.04 * bob) });   // squash and stretch about his feet
+      if (!calm && k >= 0 && k < 8) ticks(g, CX, y, 9, 56 + k, 66 + k * 2, 0, Math.PI * 2, 2.4, Math.floor(k / 2));   // the marks that say it just happened
+    };
+  }
+}
+fx.define('fave-button', FaveButton);
+})();
+</script>
+</body>
+</html>

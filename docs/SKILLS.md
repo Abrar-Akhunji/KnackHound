@@ -2,15 +2,15 @@
 
 Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `npm run build:registry && npm run docs`.
 
-192 skills across 14 domains, 69 featured (marked ★).
+248 skills across 15 domains, 71 featured (marked ★).
 
 | Domain | Skills | Featured |
 | :--- | ---: | ---: |
-| [Agent Orchestration & Governance](#orchestrator) `orchestrator` | 13 | 7 |
+| [Agent Orchestration & Governance](#orchestrator) `orchestrator` | 19 | 7 |
 | [Planning, Specs & Requirements](#planning) `planning` | 22 | 5 |
 | [Architecture & Knowledge Modeling](#architecture) `architecture` | 6 | 5 |
-| [Engineering Operations & Code Quality](#engineering-ops) `engineering-ops` | 36 | 7 |
-| [UI/UX, Design Systems & Motion](#ui-ux) `ui-ux` | 31 | 10 |
+| [Engineering Operations & Code Quality](#engineering-ops) `engineering-ops` | 49 | 7 |
+| [UI/UX, Design Systems & Motion](#ui-ux) `ui-ux` | 38 | 10 |
 | [Frontend Engineering](#frontend) `frontend` | 15 | 6 |
 | [Mobile Engineering](#mobile) `mobile` | 5 | 2 |
 | [Backend, APIs & Data](#backend-api) `backend-api` | 11 | 3 |
@@ -18,8 +18,9 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | [Browser Agents & Automations](#automations) `automations` | 6 | 5 |
 | [Scraping & Lead Generation](#scraping-leads) `scraping-leads` | 2 | 2 |
 | [Writing & Social Publishing](#social-media) `social-media` | 11 | 4 |
-| [Video, Motion & Generative Media](#media) `media` | 8 | 4 |
+| [Video, Motion & Generative Media](#media) `media` | 10 | 4 |
 | [Agent Tooling & Configuration](#agent-tooling) `agent-tooling` | 22 | 6 |
+| [3D, Games & Real-Time](#3d-games) `3d-games` | 28 | 2 |
 
 <a id="orchestrator"></a>
 
@@ -36,11 +37,17 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | ★ **master-router** | `skills/orchestrator/master-router` | unverified | Route a developer's task to KnackHound workflows, skills, resources, and verification steps. Use when starting a build, planning a change, reviewing work, or preparing a release with KnackHound. |
 | ★ **model-council** | `skills/orchestrator/model-council` | CC0-1.0 | The user invoked Model Council. Run their query independently across several frontier models in parallel, then synthesize one model-forward answer organized around where the models agree, disagree, and diverge. The synt… |
 | ★ **swarm** | `skills/orchestrator/swarm` | unverified | (Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at t… |
+| **caveman** | `skills/orchestrator/caveman` | Apache-2.0 | Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, "caveman mode", "talk like caveman", "be brief", "less tokens". Stays on until "stop caveman" or "normal mode". |
+| **caveman-compress** | `skills/orchestrator/caveman-compress` | Apache-2.0 | Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens, keeping a readable backup. Sends the file's text to the configured model provider. Trigger: /caveman-compress. |
+| **caveman-stats** | `skills/orchestrator/caveman-stats` | Apache-2.0 | Show recorded output and cache-read token usage and mode attribution for the current Claude Code session, or locate the host's native usage report. Trigger: /caveman-stats. |
 | **context-engineering** | `skills/orchestrator/context-engineering` | MIT | Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project. |
 | **dispatching-parallel-agents** | `skills/orchestrator/dispatching-parallel-agents` | MIT | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| **headroom** | `skills/orchestrator/headroom` | Apache-2.0 | Use when a Python or TypeScript app sends large tool outputs, logs, JSON, search results or long chat history to an LLM and the task is to cut input tokens, reduce token cost, fit a context window, or trim tool results … |
+| **megacave** | `skills/orchestrator/megacave` | Apache-2.0 | Caveman in Classical Chinese: 文言文 register, far fewer characters, technical terms verbatim. Invoke only with /megacave or /caveman wenyan. Stays on until "stop caveman" or "normal mode". |
 | **prompt-engineering-patterns** | `skills/orchestrator/prompt-engineering-patterns` | unverified | This skill should be used when the user asks to "optimize a prompt", "improve prompt performance", "design a prompt template", "write better prompts", "debug prompt issues", "use chain-of-thought", "structured prompting… |
 | **subagent-driven-development** | `skills/orchestrator/subagent-driven-development` | MIT | Use when executing implementation plans with independent tasks in the current session |
 | **swarm_monitor** | `skills/orchestrator/swarm-monitor` | unverified | ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load … |
+| **ultracave** | `skills/orchestrator/ultracave` | Apache-2.0 | Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until "stop caveman" or "normal mode". |
 | **using-agent-skills** | `skills/orchestrator/using-agent-skills` | MIT | Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or workflow applies to the piece of work at hand. This is the meta-skill that governs how all other skills are disc… |
 
 <a id="planning"></a>
@@ -108,6 +115,9 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | **debug** | `skills/engineering-ops/anthropic-debug` | CC0-1.0 | Enable debug logging for this session and help diagnose issues |
 | **simplify** | `skills/engineering-ops/anthropic-simplify` | CC0-1.0 | Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that. |
 | **verify** | `skills/engineering-ops/anthropic-verify` | CC0-1.0 | Verify that a code change actually does what it's supposed to by exercising it end-to-end and observing behavior — drive the affected flow, not just tests or typecheck. Run before committing nontrivial changes; bootstra… |
+| **caveman-commit** | `skills/engineering-ops/caveman-commit` | Apache-2.0 | Write a Conventional Commits message compressed to intent only. Use for "write a commit", "commit message", /commit or /caveman-commit. |
+| **caveman-explore** | `skills/engineering-ops/caveman-explore` | Apache-2.0 | Read-only repository explorer for cold-start orientation, broad cross-file localization, or when a direct search failed. Skip it when the exact file or symbol is already named. Returns path:line citations only; its read… |
+| **caveman-review** | `skills/engineering-ops/caveman-review` | Apache-2.0 | Compressed code review - one line per finding with location, problem and fix. Use for /caveman-review, "review this PR", or "review the diff". |
 | **debugging-and-error-recovery** | `skills/engineering-ops/debugging-and-error-recovery` | MIT | Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure o… |
 | **deprecation-and-migration** | `skills/engineering-ops/deprecation-and-migration` | MIT | Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or d… |
 | **diagnosing-bugs** | `skills/engineering-ops/diagnosing-bugs` | MIT | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. |
@@ -119,20 +129,30 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | **implement** | `skills/engineering-ops/implement` | MIT | Implement a piece of work based on a spec or set of tickets. |
 | **implement-spec** | `skills/engineering-ops/implement-spec` | MIT | Implement the result of /to-spec and /to-tickets in code. |
 | **incremental-implementation** | `skills/engineering-ops/incremental-implementation` | MIT | Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that touches more than one file, or when picking up the next task from a plan. Use when rolling a change out behind … |
+| **investigate-first** | `skills/engineering-ops/investigate-first` | Apache-2.0 | Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regressions, or investigations needing evidence-ranked hypotheses. |
+| **lean-build** | `skills/engineering-ops/lean-build` | Apache-2.0 | Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an explicit stop condition matter. |
 | **memory-leak-debugging** | `skills/engineering-ops/memory-leak-debugging` | CC0-1.0 | Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to capture, compare, or inspect heap snapshots with Chrome DevTools MCP memory tool… |
+| **migration** | `skills/engineering-ops/migration` | Apache-2.0 | Implement reversible compatibility-safe transitions. Use for schema, data, API, protocol, configuration, or dependency migrations requiring rollback and preservation proof. |
 | **observability-and-instrumentation** | `skills/engineering-ops/observability-and-instrumentation` | MIT | Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when … |
 | **performance-optimization** | `skills/engineering-ops/performance-optimization` | MIT | Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement,… |
+| **ponytail** | `skills/engineering-ops/ponytail` | MIT | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when th… |
+| **ponytail-audit** | `skills/engineering-ops/ponytail-audit` | MIT | Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot repor… |
+| **ponytail-debt** | `skills/engineering-ops/ponytail-debt` | MIT | List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for "ponytail debt", "what did ponytail defer", "list the shortcuts", /ponytail-debt. |
+| **ponytail-review** | `skills/engineering-ops/ponytail-review` | MIT | Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is e… |
 | **pr** | `skills/engineering-ops/pr` | MIT | Use when writing a PR body. |
 | **receiving-code-review** | `skills/engineering-ops/receiving-code-review` | MIT | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind… |
 | **requesting-code-review** | `skills/engineering-ops/requesting-code-review` | MIT | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
 | **review** | `skills/engineering-ops/review` | unverified | Review code changes with the Bugbot or Security Review subagent. |
 | **review-agent** | `skills/engineering-ops/review-agent` | CC0-1.0 | Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review ins… |
 | **review-bugbot** | `skills/engineering-ops/review-bugbot` | unverified | Review code changes with Bugbot subagent. |
+| **safe-refactor** | `skills/engineering-ops/safe-refactor` | Apache-2.0 | Restructure code while preserving behavior. Use for extraction, consolidation, ownership moves, or cleanup where verification must bracket structural edits. |
 | **setup-pre-commit** | `skills/engineering-ops/setup-pre-commit` | MIT | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/ty… |
 | **shipping-and-launch** | `skills/engineering-ops/shipping-and-launch` | MIT | Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a s… |
 | **source-driven-development** | `skills/engineering-ops/source-driven-development` | MIT | Grounds every implementation decision in official documentation. Use when you want to verify an approach against the official docs before implementing it, or when you want authoritative, source-cited code free from outd… |
+| **surgical-patch** | `skills/engineering-ops/surgical-patch` | Apache-2.0 | Fix bugs and small behavior changes at the narrowest responsible layer. Use when regression proof, preserved surrounding behavior, and task-relevant tests matter. |
 | **test-driven-development** | `skills/engineering-ops/test-driven-development` | MIT | Use when implementing any feature or bugfix, before writing implementation code |
 | **using-git-worktrees** | `skills/engineering-ops/using-git-worktrees` | MIT | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback |
+| **verify-and-stop** | `skills/engineering-ops/verify-and-stop` | Apache-2.0 | Prove existing work meets acceptance conditions without expanding scope. Use for validation-only tasks, completion checks, focused gate runs, and last-mile proof. |
 
 <a id="ui-ux"></a>
 
@@ -158,6 +178,7 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | **apple-design** | `skills/ui-ux/apple-design` | MIT | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible tra… |
 | **brand-guidelines** | `skills/ui-ux/brand-guidelines` | Apache-2.0 | Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design… |
 | **canvas-design** | `skills/ui-ux/canvas-design` | Apache-2.0 | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual design… |
+| **cockpit-ui** | `skills/ui-ux/cockpit-ui` | MIT | Build, change or wire in a UI control styled as the cockpit of a 1990s giant-robot anime (painted pieces mounted on a painted backing sheet, screens drawn live, sound-effect lettering, impact frames and a cut-in panel w… |
 | **component-canvas** | `skills/ui-ux/component-canvas` | MIT | Build a full-screen, interactive canvas to explore existing UI components and their variants with pan and zoom. |
 | **create-canvas** | `skills/ui-ux/create-canvas` | MIT | Build a freeform canvas to explore, compare, and iterate on anything. |
 | **create-design-md** | `skills/ui-ux/create-design-md` | MIT | Create or update a DESIGN.md from an existing product repository or public website. Use when asked to document an interface's design language, reconstruct its visual system, extract design tokens and guidance from curre… |
@@ -166,12 +187,18 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | **fixing-motion-performance** | `skills/ui-ux/fixing-motion-performance` | MIT | Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performa… |
 | **framer-ui-skills** | `skills/ui-ux/framer-ui-skills` | MIT | Framer's UI design system. Use when building interfaces inspired by Framer's aesthetic - dark mode, Inter font, 4px grid. |
 | **gestures** | `skills/ui-ux/gestures` | MIT | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swip… |
+| **hairline-adopt** | `skills/ui-ux/hairline-adopt` | MIT | Use when someone has an SVG (an icon, a logo, an illustration) and wants it as a Hairline figure, or runs /hairline-adopt with a file. Reads the drawing, rebuilds its object as an isometric line figure on the engine of … |
+| **hairline-create** | `skills/ui-ux/hairline-create` | MIT | Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea. Draws one isometric line figure that answers the pointer, in the style and on the engine of @lucasmarkes/hairline, and hands it ove… |
+| **hallmark** | `skills/ui-ux/hallmark` | MIT | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, a… |
 | **hi-fi-design** | `skills/ui-ux/hi-fi-design` | CC0-1.0 | The design process for high-fidelity, polished work — the system prompt tells Claude to invoke it before starting any design |
 | **improve-animations** | `skills/ui-ux/improve-animations` | MIT | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source cod… |
 | **linear-ui-skills** | `skills/ui-ux/linear-ui-skills` | MIT | Linear's UI design system. Use when building interfaces inspired by Linear's aesthetic - dark mode, Inter font, 4px grid. |
 | **pick-ui-library** | `skills/ui-ux/pick-ui-library` | MIT | Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling. |
+| **pinball-ui** | `skills/ui-ux/pinball-ui` | MIT | Build, change or wire in a UI control styled as a real pinball part (a photographed body, a chrome ball drawn live in WebGL that mirrors what is under it, recorded solenoid, relay and chime sounds), using the Pinball UI… |
 | **review-animations** | `skills/ui-ux/review-animations` | MIT | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. |
+| **rubber-hose-ui** | `skills/ui-ux/rubber-hose-ui` | MIT | Build, change or wire in a UI control that is a 1930s rubber-hose cartoon character (a painted body with a face, noodle limbs drawn in code, white gloves, big shoes, squash and stretch, hand-lettered sound effects), usi… |
 | **theme-factory** | `skills/ui-ux/theme-factory` | Apache-2.0 | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creati… |
+| **unslop** | `skills/ui-ux/unslop` | CC-BY-4.0 | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order… |
 | **wireframe** | `skills/ui-ux/wireframe` | CC0-1.0 | Explore many ideas with wireframes and storyboards |
 
 <a id="frontend"></a>
@@ -304,8 +331,10 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | ★ **media-use** | `skills/media/media-use` | unverified | Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix… |
 | ★ **motion-reel** | `skills/media/motion-reel` | unverified | Produce a beat-synced product launch reel / showreel / promo video in code. The pipeline captures a product URL's real brand assets, writes a style guide, measures the beat grid, and gets a shotlist approved. It then bu… |
 | **algorithmic-art** | `skills/media/algorithmic-art` | Apache-2.0 | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. … |
+| **cartoon-3d-short** | `skills/media/cartoon-3d-short` | MIT | Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-fiel… |
 | **hyperframes-cli** | `skills/media/hyperframes-cli` | unverified | The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures. |
 | **hyperframes-registry** | `skills/media/hyperframes-registry` | unverified | About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named … |
+| **stickman** | `skills/media/stickman` | MIT | Make cinematic stickman story videos as MP4 from code, plus ElevenLabs voiceover scripts, a free built-in open-source voiceover (no ElevenLabs needed), YouTube titles and thumbnail prompts. Use for /stickman or any stic… |
 | **visualize** | `skills/media/visualize` | unverified | Use /visualize for creating compact charts, diagrams, or other visuals inline as part of the conversation itself. It chooses among Markdown tables, Mermaid, inline HTML, and other supported in-transcript forms. Use Canv… |
 
 <a id="agent-tooling"></a>
@@ -338,4 +367,41 @@ Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand: run `n
 | **update-cli-config** | `skills/agent-tooling/update-cli-config` | unverified | View and modify Codex CLI configuration settings in ~/.cursor/cli-config.json. Use when the user wants to change CLI settings, configure permissions, switch approval mode, enable vim mode, toggle display options, config… |
 | **update-cursor-settings** | `skills/agent-tooling/update-cursor-settings` | unverified | Modify Codex/VSCode user settings in settings.json. Use when you want to change editor settings, preferences, configuration, themes, font size, tab size, format on save, auto save, keybindings, or any settings.json valu… |
 | **writing-for-agents** | `skills/agent-tooling/writing-for-agents` | MIT | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
+
+<a id="3d-games"></a>
+
+## 3D, Games & Real-Time
+
+`skills/3d-games` — Blender modeling, rigging, texturing, rendering and export, and game development.
+
+| Skill | Path | License | What it does |
+| :--- | :--- | :--- | :--- |
+| ★ **blender-core** | `skills/3d-games/blender-core` | MIT | Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, locale-safe node lookup, enum discovery, 5.x API changes, verification. Use first for any Blender, bp… |
+| ★ **blender-workflow-recipes** | `skills/3d-games/blender-workflow-recipes` | MIT | End-to-end Blender 5.3 playbooks chaining the blender-* skills with QA gates - game props (mid-poly, high-to-low), game characters (sculpt/AI mesh to rigged, animated export), Roblox props/accessories/avatars, AI or dow… |
+| **blender-addon-development** | `skills/3d-games/blender-addon-development` | MIT | Write Blender 5.3 add-ons as extensions - blender_manifest.toml, operators/panels/menus/property groups/preferences, bpy.props rules after 5.0, undo/redo, modal and timer patterns, gpu drawing (no bgl), bundling Python … |
+| **blender-animation** | `skills/3d-games/blender-animation` | MIT | Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops with pop/hitch checks, NLA clips, pose library, mocap/BVH/Mixamo retargeting with auto bone maps, baking… |
+| **blender-asset-qa** | `skills/3d-games/blender-asset-qa` | MIT | Mandatory review gate for any mesh or asset created or edited in Blender. Detects z-fighting, floating/detached parts, inverted or inconsistent normals, non-manifold/open geometry, degenerate faces, duplicate verts, n-g… |
+| **blender-character-rigging** | `skills/3d-games/blender-character-rigging` | MIT | Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK/FK, robust skinning (heat + proxy fallback), weight-painting rules, correctives, engine game skele… |
+| **blender-clothing** | `skills/3d-games/blender-clothing` | MIT | Game clothing in Blender 5.3 - garments from body regions (ease offset, thickness), skin-weight transfer, hiding covered body faces, cloth-sim draping for folds, body-morph shape keys on garments, layered clothing, pose… |
+| **blender-environment-kits** | `skills/3d-games/blender-environment-kits` | MIT | Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps for UE/Unity), biome scatter by slope/height/mask with Poisson s… |
+| **blender-export-pipelines** | `skills/3d-games/blender-export-pipelines` | MIT | Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid), Unreal (FBX skeletal, Nanite, UCX), Godot/web (GLB, meshopt/Draco, WebP), USD. Scale/axes, smoothi… |
+| **blender-facial-shapekeys** | `skills/3d-games/blender-facial-shapekeys` | MIT | Facial rigs and shape keys in Blender 5.3 - ARKit 52 blendshapes, visemes for lip-sync, sculpting expressions, splitting symmetric shapes into Left/Right, mirroring, corrective and combination shapes, drivers and contro… |
+| **blender-game-optimization** | `skills/3d-games/blender-game-optimization` | MIT | Optimize Blender assets for real-time engines - triangle/material/texture/bone budgets per platform (mobile, Roblox, web, VR, console, PC), LOD chains, decimation modes, mesh cleanup, draw-call reduction (material mergi… |
+| **blender-geometry-nodes** | `skills/3d-games/blender-geometry-nodes` | MIT | Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zones (simulation/repeat/for-each), closures/bundles, lists, SDF grids, node tools, baking, plus a JSON-to-node-tree builder and socket inspector.… |
+| **blender-hair-grooming** | `skills/3d-games/blender-hair-grooming` | MIT | Hair and fur in Blender 5.3 - hair curves on a surface, guides + interpolated children with the bundled hair node assets (clump, curl, noise, droop), density masks, Principled Hair BSDF (melanin), Curves Sculpt combing,… |
+| **blender-hardsurface-modeling** | `skills/3d-games/blender-hardsurface-modeling` | MIT | Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-destructive modifier stacks (Mirror, Boolean Exact/Manifold, Bevel, Weighted Normal, Smooth by Angle), mid-poly vs subdivision vs high-to-low … |
+| **blender-lighting-lookdev** | `skills/3d-games/blender-lighting-lookdev` | MIT | Lighting, cameras and look-dev in Blender 5.3 - studio 3-point and product lighting, HDRI environments, sun/sky exteriors, interiors, light linking, physically based light units, camera focal lengths/composition/DOF, cy… |
+| **blender-pbr-materials** | `skills/3d-games/blender-pbr-materials` | MIT | Physically based materials in Blender 5.3 - metal/roughness rules, Principled BSDF inputs, color spaces (sRGB vs Non-Color), measured albedo/F0 values, texture-set auto-wiring, ORM channel packing, DirectX vs OpenGL nor… |
+| **blender-pipeline-automation** | `skills/3d-games/blender-pipeline-automation` | MIT | Automate Blender 5.3 at scale - headless CLI flags, batch convert/inventory/run-any-skill-script over folders of .blend/.fbx/.glb/.obj/.usd, sharding, bpy pip module, library linking, path management, render-farm and CI… |
+| **blender-rendering** | `skills/3d-games/blender-rendering` | MIT | Render with Blender 5.3 Cycles/EEVEE/Workbench - quality presets, GPU setup, adaptive sampling, denoising, light paths, color management (AgX, Khronos PBR Neutral, ACES), PNG/EXR/MP4 output, passes, the 5.0 compositor A… |
+| **blender-retopology-uv** | `skills/3d-games/blender-retopology-uv` | MIT | Retopology and UVs in Blender 5.3 - auto retopo (Quadriflow, Decimate, planar), deformation edge flow, seams, unwrap (Angle Based, Minimum Stretch, Smart), pixel-margin packing, texel density measure/set, lightmap UV2, … |
+| **blender-scene-setup** | `skills/3d-games/blender-scene-setup` | MIT | Set up and audit Blender scenes the way studios do - units and real-world scale, collection layout, naming conventions (SM_/SK_/T_/M_), origins, linking vs appending, library overrides, asset libraries and catalogs, col… |
+| **blender-sculpting** | `skills/3d-games/blender-sculpting` | MIT | Sculpting in Blender 5.3 - base-to-detail workflow, voxel remesh, dyntopo, multires, 5.x brush types, masks/face sets, symmetry, plus headless-safe procedural ops for agents (remesh, symmetrize, multires, inflate, noise… |
+| **blender-simulation** | `skills/3d-games/blender-simulation` | MIT | Physics in Blender 5.3 - rigid bodies (density mass, shapes, bake to keys), classic cloth presets and pinning, new node-based Cloth/Hair Dynamics (XPBD, Collider, effectors), Mantaflow fluids, hair curves, GN simulation… |
+| **blender-stylized-npr** | `skills/3d-games/blender-stylized-npr` | MIT | Stylized / NPR looks in Blender 5.3 - toon and cel shading (bands, shadow tint, rim, hard specular), anime faces with custom normals, inverted-hull outlines with smoothed outline normals for game engines, Line Art and F… |
+| **blender-texture-baking** | `skills/3d-games/blender-texture-baking` | MIT | Bake texture maps in Blender 5.3 Cycles - high-to-low normal maps with cage/extrusion, AO, curvature, ID, thickness, base color/roughness/metallic from procedurals, ORM packing, OpenGL vs DirectX, margins, GPU baking, f… |
+| **blender-texturing** | `skills/3d-games/blender-texturing` | MIT | Texture authoring in Blender 5.3 - smart-material layers (edge wear, cavity grime, dust, rust, roughness breakup) from curvature/AO masks, z-fight-safe decal and sticker placement, trim sheets, tiling + vertex-color ble… |
+| **blender-time-of-day** | `skills/3d-games/blender-time-of-day` | MIT | Time of day and atmosphere in Blender 5.3 - measured sky + sun for dawn, morning, noon, golden hour, sunset, blue hour, overcast, night/moonlight with stars and city glow, exposure balance, height fog from visibility, g… |
+| **blender-video-editing** | `skills/3d-games/blender-video-editing` | MIT | Video in Blender 5.3 - Video Sequencer edits from Python (clips, image sequences, crossfades, titles, music fades, proxies, color management, H.264/AAC output) and motion tracking (feature detection, camera solve, scene… |
+| **blender-weather-fx** | `skills/3d-games/blender-weather-fx` | MIT | Weather effects in Blender 5.3 - looping Geometry Nodes rain, snow, dust, ash and embers with ground hits and splashes, wet surfaces, puddles with animated ripples, wall streaks, snow cover (shader + real snow geometry)… |
 

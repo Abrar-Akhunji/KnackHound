@@ -1,0 +1,33 @@
+{
+  "id": "ui-ux/pinball-ui",
+  "name": "pinball-ui",
+  "description": "Build, change or wire in a UI control styled as a real pinball part (a photographed body, a chrome ball drawn live in WebGL that mirrors what is under it, recorded solenoid, relay and chime sounds), using the Pinball UI core. Use when asked to add one of the pinball-* controls to an app, to change how one moves or sounds, or to make a new control in the same style. Covers the core, the recipe for the photographed plates, the ball, the sounds, and the rules the set settled on.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "finktheartist/pinball-ui",
+    "url": "https://github.com/finktheartist/pinball-ui",
+    "path": "skills/pinball-ui",
+    "commit": "d66f222241762b299ec7833d702ee96a8acb59a2",
+    "ref": "d66f222241762b299ec7833d702ee96a8acb59a2"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "8e5bb2ccbd24a983c42e0d24561681c94974573851560930ded5ee805801317d",
+      "core.js": "3abe0768030c6646d4b9f4135b11393c1afb41784765f637051881d9c0bf0965",
+      "look.mjs": "44c3e749dd88422c0c01fa46ca48fffe1f043e2896d040088592a958d3162e3e",
+      "starter.html": "cf822358fa80b2b7beff23c0b979b4f410d4039ec970814f77defd02a65c5b92"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "056e3d84530a1353df8ccad533823e2fd3a8cd94bec7dac2342b1d33eb60d624"
+    }
+  ]
+}
