@@ -1,0 +1,30 @@
+{
+  "id": "orchestrator/token-budget-advisor",
+  "name": "token-budget-advisor",
+  "description": "Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. Use when the user asks to control response length or token budget, such as 'token budget', 'short version', 'brief answer', 'respuesta corta vs larga', 'cuántos tokens', 'ahorrar tokens', 'responde al 50%', 'dame la versión corta', 'quiero controlar cuánto usas'. Skip if depth is already set this session or 'token' means an auth/payment token.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "path": "skills/token-budget-advisor",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "7f037a58306a6bd5c5a024491a6c4529cd8373309e413eda517ad2430420e25a"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    }
+  ]
+}

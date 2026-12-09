@@ -1,0 +1,30 @@
+{
+  "id": "engineering-ops/laravel-verification",
+  "name": "laravel-verification",
+  "description": "Verification loop for Laravel projects: env checks, linting, static analysis, tests with coverage, security scans, and deployment readiness. Use when verifying a Laravel project before merge or deploy — lint, static analysis, tests, coverage, security.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "path": "skills/laravel-verification",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "577f592e4d570e8a6c4a0106acb8102063f67bea53c98eb6eae222191c038c35"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    }
+  ]
+}

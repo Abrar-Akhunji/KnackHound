@@ -4,7 +4,7 @@
   "groups": [
     {
       "area": "infra", "topic": "kubernetes", "expect": "match",
-      "accept": ["k8s-review", "azure-kubernetes", "devops-skills/(security|upgrade)-review"],
+      "accept": ["k8s-review", "azure-kubernetes", "devops-skills/(security|upgrade)-review", "engineering-ops/kubernetes-patterns"],
       "briefs": [
         "Review my Kubernetes manifests for misconfigurations before we go to production",
         "Check our Helm chart for missing resource limits and liveness probes",
@@ -23,7 +23,7 @@
     },
     {
       "area": "infra", "topic": "terraform", "expect": "match",
-      "accept": ["terraform-review", "devops-skills/(security|upgrade)-review"],
+      "accept": ["terraform-review", "devops-skills/(security|upgrade)-review", "engineering-ops/terraform-patterns"],
       "briefs": [
         "Review my Terraform modules for security issues and bad practices",
         "Audit our OpenTofu code before we apply it to production",
@@ -106,7 +106,7 @@
     },
     {
       "area": "security", "topic": "web-appsec", "expect": "match",
-      "accept": ["security-and-hardening", "anthropic-security-review", "input-validation-review", "owasp-web-review", "secure-code-review", "cloudflare/security-audit-skill"],
+      "accept": ["security-and-hardening", "anthropic-security-review", "input-validation-review", "owasp-web-review", "secure-code-review", "cloudflare/security-audit-skill", "security-bug-bounty/(django|rails|laravel|springboot|quarkus|perl)-security"],
       "briefs": [
         "Audit my web app for XSS vulnerabilities",
         "Check our Express API for SQL injection",
@@ -155,7 +155,7 @@
     },
     {
       "area": "security", "topic": "auth-review", "expect": "match",
-      "accept": ["auth-session-review", "security-and-hardening", "owasp-web-review", "secure-code-review", "dreitagebart/skills/auth", "neon-auth"],
+      "accept": ["auth-session-review", "security-and-hardening", "owasp-web-review", "secure-code-review", "dreitagebart/skills/auth", "neon-auth", "security-bug-bounty/(django|rails|laravel|springboot|quarkus)-security"],
       "briefs": [
         "Review our login and session handling for security problems",
         "Check our JWT implementation for common mistakes",
@@ -291,7 +291,7 @@
     },
     {
       "area": "mobile", "topic": "ios-swift", "expect": "match",
-      "accept": ["mobile/(write-swift|mobile-native)", "ui-ux/apple-design", "bjornmelin/dev-skills/native-"],
+      "accept": ["mobile/(write-swift|mobile-native)", "ui-ux/apple-design", "bjornmelin/dev-skills/native-", "mobile/(swiftui-patterns|swift-concurrency-6-2|swift-protocol-di-testing|liquid-glass-design)"],
       "briefs": [
         "Write a SwiftUI settings screen with toggles and navigation",
         "Build an iOS onboarding flow in SwiftUI",
@@ -450,7 +450,7 @@
     },
     {
       "area": "backend", "topic": "redis", "expect": "match",
-      "accept": ["redis/agent-skills/"],
+      "accept": ["redis/agent-skills/", "backend-api/redis-patterns"],
       "briefs": [
         "Choose the right Redis data structures for a leaderboard and sessions",
         "Configure Redis connections and pooling for our Node API",
@@ -513,7 +513,7 @@
     },
     {
       "area": "backend", "topic": "go", "expect": "match",
-      "accept": ["spf13/go-skills/"],
+      "accept": ["spf13/go-skills/", "backend-api/golang-patterns", "engineering-ops/golang-testing"],
       "briefs": [
         "Write a Go HTTP service with graceful shutdown",
         "Review my Go code for idiomatic error handling",
@@ -565,7 +565,7 @@
     },
     {
       "area": "engineering", "topic": "testing", "expect": "match",
-      "accept": ["test-driven-development", "react-frontend-skills/(vitest|tdd|playwright)", "durable-test-collateral", "dbt-unit-testing", "connorgriffin/skills/tdd", "property-testing", "webapp-testing", "test-scenarios"],
+      "accept": ["test-driven-development", "react-frontend-skills/(vitest|tdd|playwright)", "durable-test-collateral", "dbt-unit-testing", "connorgriffin/skills/tdd", "property-testing", "webapp-testing", "test-scenarios", "engineering-ops/(python|rust|golang|kotlin|csharp|fsharp|cpp)-testing", "engineering-ops/(laravel|springboot|quarkus)-tdd"],
       "briefs": [
         "Write unit tests for my Python FastAPI service",
         "Add tests for the date parsing utility using TDD",
@@ -687,7 +687,7 @@
     },
     {
       "area": "content", "topic": "blog-newsletter", "expect": "match",
-      "accept": ["timonwa/writing-skills/", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter"],
+      "accept": ["timonwa/writing-skills/", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter", "careers-writing/article-writing"],
       "briefs": [
         "Write a blog post explaining our new feature",
         "Edit my article for clarity and flow",
@@ -746,7 +746,7 @@
     },
     {
       "area": "office", "topic": "documents", "expect": "match",
-      "accept": ["anthropics/skills/(pdf|docx|xlsx|pptx)", "dsh-data-analysis-mode/pdf", "spreadsheet-integrity", "slidev"],
+      "accept": ["anthropics/skills/(pdf|docx|xlsx|pptx)", "dsh-data-analysis-mode/pdf", "spreadsheet-integrity", "slidev", "office-productivity/nutrient-document-processing"],
       "briefs": [
         "Merge these PDFs and extract the tables into a spreadsheet",
         "Create a Word document report from this data",
@@ -816,7 +816,7 @@
     },
     {
       "area": "content", "topic": "short-form-social", "expect": "match",
-      "accept": ["social-media-skills/skills/", "reel-export", "posteyai", "n1arko/redaktura-skills/post"],
+      "accept": ["social-media-skills/skills/", "reel-export", "posteyai", "n1arko/redaktura-skills/post", "marketing-sales/(content-engine|crosspost)"],
       "forbid": ["linkedin-prospecting"],
       "briefs": [
         "Write Instagram captions for a week of posts for my bakery",
@@ -855,6 +855,41 @@
       ]
     },
     {
+      "area": "backend", "topic": "springboot", "expect": "match",
+      "accept": ["backend-api/springboot-patterns", "backend-api/java-coding-standards"],
+      "briefs": [
+        "Write a Spring Boot REST API in Java"
+      ]
+    },
+    {
+      "area": "backend", "topic": "rails", "expect": "match",
+      "accept": ["backend-api/rails-patterns"],
+      "briefs": [
+        "Write a Ruby on Rails app with Hotwire"
+      ]
+    },
+    {
+      "area": "mobile", "topic": "kotlin-compose", "expect": "match",
+      "accept": ["mobile/compose-multiplatform-patterns", "mobile/android-clean-architecture"],
+      "briefs": [
+        "Write a Kotlin Jetpack Compose screen for Android"
+      ]
+    },
+    {
+      "area": "media", "topic": "godot", "expect": "match",
+      "accept": ["3d-games/godot-patterns"],
+      "briefs": [
+        "Make a 2D platformer in Godot"
+      ]
+    },
+    {
+      "area": "media", "topic": "blender", "expect": "match",
+      "accept": ["3d-games/blender-(core|sculpting|retopology-uv|hardsurface-modeling|stylized-npr|workflow-recipes)"],
+      "briefs": [
+        "Model a low-poly character in Blender"
+      ]
+    },
+    {
       "area": "uncovered", "topic": "uncovered-stacks-2", "expect": "none",
       "accept": [],
       "briefs": [
@@ -876,9 +911,7 @@
       "briefs": [
         "Build a Laravel admin panel with Livewire",
         "Write a WordPress plugin that adds a custom post type",
-        "Make a 2D platformer in Godot",
         "Build a desktop app with Tauri and Svelte",
-        "Model a low-poly character in Blender",
         "Create a Chrome extension that blocks ads",
         "Write a Firefox browser extension for saving tabs",
         "Speed up our webpack build",
@@ -897,11 +930,8 @@
         "Integrate Auth0 login into a Remix app",
         "Send SMS notifications with Twilio",
         "Build a Discord bot that moderates messages",
-        "Write a Spring Boot REST API in Java",
         "Build a Unity game with C# scripts for player movement",
-        "Write a Ruby on Rails app with Hotwire",
         "Configure Nginx as a reverse proxy with TLS",
-        "Write a Kotlin Jetpack Compose screen for Android",
         "Set up Prometheus and Grafana dashboards for our cluster",
         "Train a scikit-learn model to predict customer churn"
       ]

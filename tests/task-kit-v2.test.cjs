@@ -67,10 +67,15 @@ test('coverage of a compound brief requires both outputs', () => {
   assert.deepEqual(both.workflows, ['graphic-design', 'video-edit']);
   assert.equal(both.question, undefined);
 
-  const partial = findKit({ task: 'Write a draft article and a spreadsheet' }, localOnly);
+  // A spreadsheet goes to a workspace skill, not to a database analytics skill.
+  const sheet = findKit({ task: 'Write a draft article and a spreadsheet' }, localOnly);
+  assert.equal(sheet.status, 'ready');
+  assert.deepEqual(sheet.stages.find((s) => s.id === 'spreadsheet/build').skills, ['office-productivity/google-workspace-ops']);
+
+  const partial = findKit({ task: 'Write a draft article and a pdf' }, localOnly);
   assert.equal(partial.status, 'partial');
   assert.deepEqual(skillIds(partial), ['social-media/writing-shape']);
-  assert.match(partial.gaps[0], /spreadsheet/);
+  assert.match(partial.gaps[0], /pdf/);
   assert.equal(partial.question, undefined);
 });
 

@@ -1176,6 +1176,502 @@
       ],
       "commit": "688229314fb219c4317351c25483ecc3c56a519b",
       "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/benchmark-methodology",
+          "dest": "business-finance/benchmark-methodology"
+        },
+        {
+          "path": "skills/carrier-relationship-management",
+          "dest": "business-finance/carrier-relationship-management",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/competitive-platform-analysis",
+          "dest": "business-finance/competitive-platform-analysis"
+        },
+        {
+          "path": "skills/competitive-report-structure",
+          "dest": "business-finance/competitive-report-structure"
+        },
+        {
+          "path": "skills/customer-billing-ops",
+          "dest": "business-finance/customer-billing-ops"
+        },
+        {
+          "path": "skills/energy-procurement",
+          "dest": "business-finance/energy-procurement",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/inventory-demand-planning",
+          "dest": "business-finance/inventory-demand-planning",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/investor-materials",
+          "dest": "business-finance/investor-materials"
+        },
+        {
+          "path": "skills/investor-outreach",
+          "dest": "business-finance/investor-outreach"
+        },
+        {
+          "path": "skills/logistics-exception-management",
+          "dest": "business-finance/logistics-exception-management",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/market-research",
+          "dest": "business-finance/market-research"
+        },
+        {
+          "path": "skills/product-lens",
+          "dest": "business-finance/product-lens"
+        },
+        {
+          "path": "skills/production-scheduling",
+          "dest": "business-finance/production-scheduling",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/quality-nonconformance",
+          "dest": "business-finance/quality-nonconformance",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/returns-reverse-logistics",
+          "dest": "business-finance/returns-reverse-logistics",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/brand-discovery",
+          "dest": "marketing-sales/brand-discovery"
+        },
+        {
+          "path": "skills/brand-voice",
+          "dest": "marketing-sales/brand-voice"
+        },
+        {
+          "path": "skills/content-engine",
+          "dest": "marketing-sales/content-engine"
+        },
+        {
+          "path": "skills/crosspost",
+          "dest": "marketing-sales/crosspost"
+        },
+        {
+          "path": "skills/lead-intelligence",
+          "dest": "marketing-sales/lead-intelligence"
+        },
+        {
+          "path": "skills/marketing-campaign",
+          "dest": "marketing-sales/marketing-campaign"
+        },
+        {
+          "path": "skills/article-writing",
+          "dest": "careers-writing/article-writing"
+        },
+        {
+          "path": "skills/customs-trade-compliance",
+          "dest": "legal-compliance/customs-trade-compliance",
+          "license": "Apache-2.0"
+        },
+        {
+          "path": "skills/esign-field-placement",
+          "dest": "legal-compliance/esign-field-placement"
+        },
+        {
+          "path": "skills/healthcare-phi-compliance",
+          "dest": "legal-compliance/healthcare-phi-compliance"
+        },
+        {
+          "path": "skills/hipaa-compliance",
+          "dest": "legal-compliance/hipaa-compliance"
+        },
+        {
+          "path": "skills/master-agreement-generator",
+          "dest": "legal-compliance/master-agreement-generator"
+        },
+        {
+          "path": "skills/deep-research",
+          "dest": "research-science/deep-research"
+        },
+        {
+          "path": "skills/scientific-db-openalex-database",
+          "dest": "research-science/scientific-db-openalex-database"
+        },
+        {
+          "path": "skills/scientific-db-pubmed-database",
+          "dest": "research-science/scientific-db-pubmed-database"
+        },
+        {
+          "path": "skills/scientific-db-uspto-database",
+          "dest": "research-science/scientific-db-uspto-database"
+        },
+        {
+          "path": "skills/scientific-pkg-gget",
+          "dest": "research-science/scientific-pkg-gget"
+        },
+        {
+          "path": "skills/scientific-thinking-literature-review",
+          "dest": "research-science/scientific-thinking-literature-review"
+        },
+        {
+          "path": "skills/scientific-thinking-scholar-evaluation",
+          "dest": "research-science/scientific-thinking-scholar-evaluation"
+        },
+        {
+          "path": "skills/google-workspace-ops",
+          "dest": "office-productivity/google-workspace-ops"
+        },
+        {
+          "path": "skills/jira-integration",
+          "dest": "office-productivity/jira-integration"
+        },
+        {
+          "path": "skills/nutrient-document-processing",
+          "dest": "office-productivity/nutrient-document-processing"
+        },
+        {
+          "path": "skills/visa-doc-translate",
+          "dest": "office-productivity/visa-doc-translate"
+        },
+        {
+          "path": "skills/cost-aware-llm-pipeline",
+          "dest": "orchestrator/cost-aware-llm-pipeline"
+        },
+        {
+          "path": "skills/council",
+          "dest": "orchestrator/council"
+        },
+        {
+          "path": "skills/prompt-caching-strategy",
+          "dest": "orchestrator/prompt-caching-strategy"
+        },
+        {
+          "path": "skills/recursive-decision-ledger",
+          "dest": "orchestrator/recursive-decision-ledger"
+        },
+        {
+          "path": "skills/santa-method",
+          "dest": "orchestrator/santa-method"
+        },
+        {
+          "path": "skills/token-budget-advisor",
+          "dest": "orchestrator/token-budget-advisor"
+        },
+        {
+          "path": "skills/blender-motion-state-inspection",
+          "dest": "3d-games/blender-motion-state-inspection"
+        },
+        {
+          "path": "skills/godot-patterns",
+          "dest": "3d-games/godot-patterns"
+        },
+        {
+          "path": "skills/godot-testing",
+          "dest": "3d-games/godot-testing"
+        },
+        {
+          "path": "skills/cisco-ios-patterns",
+          "dest": "engineering-ops/cisco-ios-patterns"
+        },
+        {
+          "path": "skills/cpp-testing",
+          "dest": "engineering-ops/cpp-testing"
+        },
+        {
+          "path": "skills/csharp-testing",
+          "dest": "engineering-ops/csharp-testing"
+        },
+        {
+          "path": "skills/django-verification",
+          "dest": "engineering-ops/django-verification"
+        },
+        {
+          "path": "skills/fsharp-testing",
+          "dest": "engineering-ops/fsharp-testing"
+        },
+        {
+          "path": "skills/golang-testing",
+          "dest": "engineering-ops/golang-testing"
+        },
+        {
+          "path": "skills/homelab-network-readiness",
+          "dest": "engineering-ops/homelab-network-readiness"
+        },
+        {
+          "path": "skills/homelab-network-setup",
+          "dest": "engineering-ops/homelab-network-setup"
+        },
+        {
+          "path": "skills/homelab-pihole-dns",
+          "dest": "engineering-ops/homelab-pihole-dns"
+        },
+        {
+          "path": "skills/homelab-vlan-segmentation",
+          "dest": "engineering-ops/homelab-vlan-segmentation"
+        },
+        {
+          "path": "skills/homelab-wireguard-vpn",
+          "dest": "engineering-ops/homelab-wireguard-vpn"
+        },
+        {
+          "path": "skills/kotlin-testing",
+          "dest": "engineering-ops/kotlin-testing"
+        },
+        {
+          "path": "skills/kubernetes-patterns",
+          "dest": "engineering-ops/kubernetes-patterns"
+        },
+        {
+          "path": "skills/laravel-tdd",
+          "dest": "engineering-ops/laravel-tdd"
+        },
+        {
+          "path": "skills/laravel-verification",
+          "dest": "engineering-ops/laravel-verification"
+        },
+        {
+          "path": "skills/netmiko-ssh-automation",
+          "dest": "engineering-ops/netmiko-ssh-automation"
+        },
+        {
+          "path": "skills/network-bgp-diagnostics",
+          "dest": "engineering-ops/network-bgp-diagnostics"
+        },
+        {
+          "path": "skills/network-config-validation",
+          "dest": "engineering-ops/network-config-validation"
+        },
+        {
+          "path": "skills/network-interface-health",
+          "dest": "engineering-ops/network-interface-health"
+        },
+        {
+          "path": "skills/python-testing",
+          "dest": "engineering-ops/python-testing"
+        },
+        {
+          "path": "skills/quarkus-tdd",
+          "dest": "engineering-ops/quarkus-tdd"
+        },
+        {
+          "path": "skills/quarkus-verification",
+          "dest": "engineering-ops/quarkus-verification"
+        },
+        {
+          "path": "skills/rust-testing",
+          "dest": "engineering-ops/rust-testing"
+        },
+        {
+          "path": "skills/springboot-tdd",
+          "dest": "engineering-ops/springboot-tdd"
+        },
+        {
+          "path": "skills/springboot-verification",
+          "dest": "engineering-ops/springboot-verification"
+        },
+        {
+          "path": "skills/terraform-patterns",
+          "dest": "engineering-ops/terraform-patterns"
+        },
+        {
+          "path": "skills/windows-desktop-e2e",
+          "dest": "engineering-ops/windows-desktop-e2e"
+        },
+        {
+          "path": "skills/bun-runtime",
+          "dest": "backend-api/bun-runtime"
+        },
+        {
+          "path": "skills/clickhouse-io",
+          "dest": "backend-api/clickhouse-io"
+        },
+        {
+          "path": "skills/cpp-coding-standards",
+          "dest": "backend-api/cpp-coding-standards"
+        },
+        {
+          "path": "skills/django-celery",
+          "dest": "backend-api/django-celery"
+        },
+        {
+          "path": "skills/django-patterns",
+          "dest": "backend-api/django-patterns"
+        },
+        {
+          "path": "skills/dotnet-patterns",
+          "dest": "backend-api/dotnet-patterns"
+        },
+        {
+          "path": "skills/fastapi-patterns",
+          "dest": "backend-api/fastapi-patterns"
+        },
+        {
+          "path": "skills/golang-patterns",
+          "dest": "backend-api/golang-patterns"
+        },
+        {
+          "path": "skills/healthcare-cdss-patterns",
+          "dest": "backend-api/healthcare-cdss-patterns"
+        },
+        {
+          "path": "skills/healthcare-emr-patterns",
+          "dest": "backend-api/healthcare-emr-patterns"
+        },
+        {
+          "path": "skills/healthcare-eval-harness",
+          "dest": "backend-api/healthcare-eval-harness"
+        },
+        {
+          "path": "skills/java-coding-standards",
+          "dest": "backend-api/java-coding-standards"
+        },
+        {
+          "path": "skills/jpa-patterns",
+          "dest": "backend-api/jpa-patterns"
+        },
+        {
+          "path": "skills/kotlin-ktor-patterns",
+          "dest": "backend-api/kotlin-ktor-patterns"
+        },
+        {
+          "path": "skills/kotlin-patterns",
+          "dest": "backend-api/kotlin-patterns"
+        },
+        {
+          "path": "skills/laravel-patterns",
+          "dest": "backend-api/laravel-patterns"
+        },
+        {
+          "path": "skills/nestjs-patterns",
+          "dest": "backend-api/nestjs-patterns"
+        },
+        {
+          "path": "skills/perl-patterns",
+          "dest": "backend-api/perl-patterns"
+        },
+        {
+          "path": "skills/prisma-patterns",
+          "dest": "backend-api/prisma-patterns"
+        },
+        {
+          "path": "skills/python-patterns",
+          "dest": "backend-api/python-patterns"
+        },
+        {
+          "path": "skills/pytorch-patterns",
+          "dest": "backend-api/pytorch-patterns"
+        },
+        {
+          "path": "skills/quarkus-patterns",
+          "dest": "backend-api/quarkus-patterns"
+        },
+        {
+          "path": "skills/rails-patterns",
+          "dest": "backend-api/rails-patterns"
+        },
+        {
+          "path": "skills/recsys-pipeline-architect",
+          "dest": "backend-api/recsys-pipeline-architect"
+        },
+        {
+          "path": "skills/redis-patterns",
+          "dest": "backend-api/redis-patterns"
+        },
+        {
+          "path": "skills/rust-patterns",
+          "dest": "backend-api/rust-patterns"
+        },
+        {
+          "path": "skills/springboot-patterns",
+          "dest": "backend-api/springboot-patterns"
+        },
+        {
+          "path": "skills/defi-amm-security",
+          "dest": "security-bug-bounty/defi-amm-security"
+        },
+        {
+          "path": "skills/django-security",
+          "dest": "security-bug-bounty/django-security"
+        },
+        {
+          "path": "skills/laravel-security",
+          "dest": "security-bug-bounty/laravel-security"
+        },
+        {
+          "path": "skills/llm-trading-agent-security",
+          "dest": "security-bug-bounty/llm-trading-agent-security"
+        },
+        {
+          "path": "skills/perl-security",
+          "dest": "security-bug-bounty/perl-security"
+        },
+        {
+          "path": "skills/quarkus-security",
+          "dest": "security-bug-bounty/quarkus-security"
+        },
+        {
+          "path": "skills/rails-security",
+          "dest": "security-bug-bounty/rails-security"
+        },
+        {
+          "path": "skills/springboot-security",
+          "dest": "security-bug-bounty/springboot-security"
+        },
+        {
+          "path": "skills/nuxt4-patterns",
+          "dest": "frontend/nuxt4-patterns"
+        },
+        {
+          "path": "skills/vite-patterns",
+          "dest": "frontend/vite-patterns"
+        },
+        {
+          "path": "skills/vue-patterns",
+          "dest": "frontend/vue-patterns"
+        },
+        {
+          "path": "skills/android-clean-architecture",
+          "dest": "mobile/android-clean-architecture"
+        },
+        {
+          "path": "skills/compose-multiplatform-patterns",
+          "dest": "mobile/compose-multiplatform-patterns"
+        },
+        {
+          "path": "skills/foundation-models-on-device",
+          "dest": "mobile/foundation-models-on-device"
+        },
+        {
+          "path": "skills/kotlin-coroutines-flows",
+          "dest": "mobile/kotlin-coroutines-flows"
+        },
+        {
+          "path": "skills/liquid-glass-design",
+          "dest": "mobile/liquid-glass-design"
+        },
+        {
+          "path": "skills/swift-concurrency-6-2",
+          "dest": "mobile/swift-concurrency-6-2"
+        },
+        {
+          "path": "skills/swift-protocol-di-testing",
+          "dest": "mobile/swift-protocol-di-testing"
+        },
+        {
+          "path": "skills/swiftui-patterns",
+          "dest": "mobile/swiftui-patterns"
+        }
+      ],
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "retrievedAt": "2026-12-09"
     }
   ]
 }

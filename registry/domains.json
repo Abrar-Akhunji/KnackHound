@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.0.0",
-  "count": 15,
+  "count": 21,
   "domains": [
     {
       "id": "orchestrator",
       "name": "Agent Orchestration & Governance",
       "description": "Routing, grilling, multi-agent coordination, context control, and reliability invariants.",
       "path": "skills/orchestrator",
-      "skillCount": 19,
+      "skillCount": 25,
       "flagshipSkills": [
         "find-skills",
         "gravitas",
@@ -51,7 +51,7 @@
       "name": "Engineering Operations & Code Quality",
       "description": "TDD, debugging, review, verification, migrations, performance, and dead-code cleanup.",
       "path": "skills/engineering-ops",
-      "skillCount": 49,
+      "skillCount": 76,
       "flagshipSkills": [
         "code-review",
         "code-review-and-quality",
@@ -86,7 +86,7 @@
       "name": "Frontend Engineering",
       "description": "React, Next.js, Three.js, web APIs, performance, and production UI implementation.",
       "path": "skills/frontend",
-      "skillCount": 15,
+      "skillCount": 18,
       "flagshipSkills": [
         "composition-patterns",
         "dataviz",
@@ -101,7 +101,7 @@
       "name": "Mobile Engineering",
       "description": "Flutter, React Native, SwiftUI, Jetpack Compose, and native interaction patterns.",
       "path": "skills/mobile",
-      "skillCount": 5,
+      "skillCount": 13,
       "flagshipSkills": [
         "flutter-architecture",
         "react-native-skills"
@@ -112,7 +112,7 @@
       "name": "Backend, APIs & Data",
       "description": "API contracts, MCP servers, databases, ORMs, and analytical pipelines.",
       "path": "skills/backend-api",
-      "skillCount": 11,
+      "skillCount": 38,
       "flagshipSkills": [
         "mcp-builder",
         "prisma-orm-setup",
@@ -124,7 +124,7 @@
       "name": "Security & Reverse Engineering",
       "description": "Security review, hardening, reverse engineering, recon, and vulnerability analysis.",
       "path": "skills/security-bug-bounty",
-      "skillCount": 4,
+      "skillCount": 12,
       "flagshipSkills": [
         "reverse-engineer-anything",
         "review-security",
@@ -198,11 +198,71 @@
       ]
     },
     {
+      "id": "careers-writing",
+      "name": "Careers & Writing",
+      "description": "Resumes, cover letters, interviews, articles, editing, and long-form writing.",
+      "path": "skills/careers-writing",
+      "skillCount": 1,
+      "flagshipSkills": [
+        "article-writing"
+      ]
+    },
+    {
+      "id": "business-finance",
+      "name": "Business, Operations & Finance",
+      "description": "Strategy, market research, investors, pricing, supply chain, operations, and personal finance.",
+      "path": "skills/business-finance",
+      "skillCount": 15,
+      "flagshipSkills": [
+        "market-research"
+      ]
+    },
+    {
+      "id": "legal-compliance",
+      "name": "Legal & Compliance",
+      "description": "Contract drafting and review, privacy, regulatory compliance, and trade rules. Not legal advice.",
+      "path": "skills/legal-compliance",
+      "skillCount": 5,
+      "flagshipSkills": [
+        "customs-trade-compliance"
+      ]
+    },
+    {
+      "id": "research-science",
+      "name": "Research & Science",
+      "description": "Literature search, scholarly databases, evidence review, data analysis, and scientific workflows.",
+      "path": "skills/research-science",
+      "skillCount": 7,
+      "flagshipSkills": [
+        "scientific-thinking-literature-review"
+      ]
+    },
+    {
+      "id": "office-productivity",
+      "name": "Office & Productivity",
+      "description": "Documents, spreadsheets, slides, email, calendars, PDFs, and workspace tools.",
+      "path": "skills/office-productivity",
+      "skillCount": 4,
+      "flagshipSkills": [
+        "google-workspace-ops"
+      ]
+    },
+    {
+      "id": "marketing-sales",
+      "name": "Marketing & Sales",
+      "description": "Campaigns, brand voice, content systems, SEO, lead research, and sales outreach.",
+      "path": "skills/marketing-sales",
+      "skillCount": 6,
+      "flagshipSkills": [
+        "marketing-campaign"
+      ]
+    },
+    {
       "id": "3d-games",
       "name": "3D, Games & Real-Time",
       "description": "Blender modeling, rigging, texturing, rendering and export, and game development.",
       "path": "skills/3d-games",
-      "skillCount": 28,
+      "skillCount": 31,
       "flagshipSkills": [
         "blender-core",
         "blender-workflow-recipes"

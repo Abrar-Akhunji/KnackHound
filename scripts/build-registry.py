@@ -41,6 +41,18 @@ DOMAINS = [
      "Programmatic video, motion design, canvas, and generative art."),
     ("agent-tooling", "Agent Tooling & Configuration",
      "Creating, configuring, and operating skills, hooks, rules, subagents, and agent CLIs."),
+    ("careers-writing", "Careers & Writing",
+     "Resumes, cover letters, interviews, articles, editing, and long-form writing."),
+    ("business-finance", "Business, Operations & Finance",
+     "Strategy, market research, investors, pricing, supply chain, operations, and personal finance."),
+    ("legal-compliance", "Legal & Compliance",
+     "Contract drafting and review, privacy, regulatory compliance, and trade rules. Not legal advice."),
+    ("research-science", "Research & Science",
+     "Literature search, scholarly databases, evidence review, data analysis, and scientific workflows."),
+    ("office-productivity", "Office & Productivity",
+     "Documents, spreadsheets, slides, email, calendars, PDFs, and workspace tools."),
+    ("marketing-sales", "Marketing & Sales",
+     "Campaigns, brand voice, content systems, SEO, lead research, and sales outreach."),
     ("3d-games", "3D, Games & Real-Time",
      "Blender modeling, rigging, texturing, rendering and export, and game development."),
 ]
@@ -62,6 +74,12 @@ CATEGORY_TITLES = {
 
 
 FEATURED = {
+    "business-finance/market-research",
+    "careers-writing/article-writing",
+    "legal-compliance/customs-trade-compliance",
+    "marketing-sales/marketing-campaign",
+    "office-productivity/google-workspace-ops",
+    "research-science/scientific-thinking-literature-review",
     "3d-games/blender-core",
     "3d-games/blender-workflow-recipes",
     "orchestrator/gravitas",

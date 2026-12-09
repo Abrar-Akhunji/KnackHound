@@ -1,0 +1,35 @@
+{
+  "id": "legal-compliance/master-agreement-generator",
+  "name": "master-agreement-generator",
+  "description": "Generate review drafts of counterparty master agreements from one template plus a JSON spec, with role-selected clauses and a Schedule A workflow limited to the executed agreement's notice authority. Use when you need reproducible drafting and separately reviewed execution preparation.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "path": "skills/master-agreement-generator",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "46f8c847b3fc406929a52c0064214715abb5412ecabb068730e6d4af50f89ac6",
+      "references/master-template.example.md": "165f3a7b8cffd03dbf2bfb52fdf600be3fd1a16d77f3fa91ab7364ff7fa3203b",
+      "references/spec.example.json": "66046914a2d257721c101cacfc97f1ca5fe001c80fa7befbf46e81dc9473541e",
+      "scripts/build-agreement.js": "6806f46261f3229857f7d9f3402c3712f9222eafebb412e5b9c524b4c13cab94"
+    },
+    "executablePaths": [
+      "scripts/build-agreement.js"
+    ]
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    }
+  ]
+}
