@@ -198,6 +198,7 @@ The current engine is already hybrid (BM25 plus semantic embeddings, `lib/hybrid
 - Not done: the per-domain pick rate (item 6) waits for enough reports from Phase 5.
 - The scorecard `--check`, the adversarial bench (unchanged) and `npm run bench` pass. On `npm run bench`, every correctness metric equals the pre-Phase 4 run. That is why the fallback prompt is a non-blocking `followUp` and not a clarification `question`.
 - The largest card stays within the 2,048-byte budget.
+- Fixed after the Phase 4 commit: "Plan my meal prep" was READY as a software plan, because a sales call-prep skill matching "prep" counted as a specialist. A specialist now rescues an off-domain plan only when its domain matches the brief's inferred domain. "Plan our Google Ads campaign structure" stays READY. Both scorecards and `npm run bench` are unchanged by the fix.
 
 ### Phase 5: feedback and analytics funnel
 
@@ -209,6 +210,17 @@ What exists: `report_outcome` (opt-in, consent required, scrubbed brief), `scrip
 4. **Weekly report.** Extend `feedback-report.js` to produce a gap dashboard: misses by domain, rank of the picked skill, skills offered but never picked, and the suggestions queue. A person moves useful briefs into the scorecard with hand-written labels. Reports never become labels automatically.
 5. **Closing the loop.** The domains with the most misses feed the coverage queries in `lib/federation-refresh.js`, so the next refresh looks where users found nothing.
 6. **Privacy.** Update `docs/FEEDBACK.md` and the site privacy text before anything new is collected.
+
+**Phase 5 status (2026-12-09).** The code is done. Nothing is collected until the operator creates a private Blob store on the Vercel project and sets the variables in `docs/FEEDBACK.md`; the privacy text was updated first.
+
+1. **Sink.** `lib/feedback.js` accepts a private Vercel Blob store, which the website registers in `site/lib/kit-server.ts` with `@vercel/blob` (a site dependency, not one of the npm package's). Each record is its own private blob with a random suffix, with optional expiry. The existing file and HTTPS collector sinks are unchanged. Writes are capped per instance and minute (60 outcomes, 30 suggestions, 300 gap counts), and no per-person state is kept.
+2. **Site feedback.** The task page has Useful, Mixed and Not useful ratings; a "What were you looking for?" note that is sent only when its box is ticked, and is scrubbed; and a "Suggest a skill or resource" form. The suggestion is an HTTPS link, with its query and fragment dropped, plus a scrubbed note of up to 300 characters. Both post to `/api/feedback`, which refuses cross-origin requests. The task page also shows the Phase 4 `followUp` question.
+3. **Gap signals.** `countGap` runs on find_kit (MCP), `/api/find-kit` and `/api/kit` cards. A `no_match` or `partial` card adds one blob named `gaps/<day>/<status>/<domain>/<action>/`. The domain comes from the contract's domain list and the action from the workflow or deliverable IDs, or the value is `unknown`. The write runs after the response.
+4. **Weekly report.** `npm --prefix site run feedback:export` reads the store into JSON lines. `scripts/feedback-report.js` re-validates every line and writes `gap-report.json` (gitignored) and a Markdown summary: misses by domain and action, the picked skill's rank, skills offered five or more times and never picked, and the suggestions queue.
+5. **Closing the loop.** The report writes `catalog/gap-queries.json`: the five most-missed known domains, as their names in words. `scripts/refresh-federation.js` checks the file again and adds the phrases to its GitHub topic and SkillsMP queries. skills.sh stays sitemap-only.
+6. **Privacy.** `docs/FEEDBACK.md` covers site ratings, gap counters, suggestions, the Blob variables, the write caps and Vercel's own request processing. The site links to it from the feedback form.
+- Tests: `tests/feedback-funnel.test.cjs` has 7 tests. The site check ran in a browser against `next dev` with a file sink: the rating was stored with the email in its note scrubbed, the suggestion was stored, and the console showed no errors.
+- Not done: per-domain pick rate in ranking (Phase 4 item 6) needs real reports first. Creating the Blob store and setting its variables on the Vercel project is an operator step and is not done yet.
 
 ### Phase 6: verification and release
 

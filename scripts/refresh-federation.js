@@ -29,6 +29,19 @@ function resolveGithubToken() {
   }
 }
 
+function readGapQueries(file = path.join(__dirname, '..', 'catalog', 'gap-queries.json')) {
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return [];
+  }
+  const { taskDomains } = require('../lib/intent-contract');
+  return (Array.isArray(data.queries) ? data.queries : []).slice(0, 5)
+    .filter(({ domain, query }) => taskDomains.includes(domain) && query === domain.replace(/-/g, ' '))
+    .map(({ query }) => query);
+}
+
 function writeAtomic(target, data) {
   const temporary = target + '.' + process.pid + '.tmp';
   try {
@@ -68,11 +81,15 @@ async function main() {
   // Keep token purely in memory; never log, write to disk, or serialize.
   const token = resolveGithubToken();
   const env = token ? { ...process.env, GITHUB_TOKEN: token } : { ...process.env };
+  // Domains where people found nothing (scripts/feedback-report.js) widen the search. The phrases
+  // are domain names only, and they are checked again here because the file is generated.
+  const gapQueries = readGapQueries();
+  if (gapQueries.length) process.stderr.write('Gap queries from feedback: ' + gapQueries.join(', ') + '\n');
   const adapters = createAdapters({
     env,
-    topicQueries: expandedTopicQueries,
+    topicQueries: [...new Set([...expandedTopicQueries, ...gapQueries])],
     codeQueries: expandedCodeQueries,
-    skillsmpQueries: expandedSkillsmpQueries,
+    skillsmpQueries: [...new Set([...expandedSkillsmpQueries, ...gapQueries])],
     awesomeRepoLimit: 120,
     skipSkillsSh: true,
     inventoryLimit: maxInventory,

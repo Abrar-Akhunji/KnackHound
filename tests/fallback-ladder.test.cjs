@@ -24,6 +24,10 @@ test('the planning workflow is verified only for software work', () => {
   const software = findKit({ task: 'Plan our next two week sprint' });
   assert.equal(software.status, 'ready');
   assert.deepEqual(software.workflows, ['plan']);
+  // A specialist rescues an off-domain plan only from the brief's own domain: a sales call-prep
+  // skill matching "prep" does not make meal prep a software plan; a Google Ads skill on an ads plan does.
+  assert.notEqual(findKit({ task: 'Plan my meal prep' }).status, 'ready');
+  assert.equal(findKit({ task: 'Plan our Google Ads campaign structure' }).status, 'ready');
 });
 
 test('a brief nothing in the catalog relates to gets one question and no unrelated skill', () => {

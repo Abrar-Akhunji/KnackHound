@@ -11,12 +11,14 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:mcp": "node --test tests/mcp-server.test.cjs",
-    "test:catalog": "node --test tests/catalog-integrity.test.cjs"
+    "test:catalog": "node --test tests/catalog-integrity.test.cjs",
+    "feedback:export": "node scripts/export-feedback.mjs"
   },
   "dependencies": {
     "@astryxdesign/cli": "^0.7.12",
     "@astryxdesign/core": "^0.7.12",
     "@astryxdesign/theme-neutral": "^0.7.12",
+    "@vercel/blob": "^2.9.0",
     "animejs": "^4.5.0",
     "ascii-magic-art": "1.1.0",
     "clsx": "^2.1.1",

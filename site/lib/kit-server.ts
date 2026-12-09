@@ -1,9 +1,19 @@
 import path from "node:path";
+import { put } from "@vercel/blob";
+import { after } from "next/server";
 
 // Shared with the public repository's standalone server and CLI.
 const { handleRequest } = require("../../lib/kit-http") as {
   handleRequest(request: Request, catalogRoot: string, options: { website: boolean }): Promise<Response>;
 };
+
+// The website's feedback store: a private Vercel Blob store (docs/FEEDBACK.md). Nothing is written
+// unless the operator sets KNACKHOUND_FEEDBACK_BLOB=1; gap counts also need KNACKHOUND_GAP_COUNTERS=1.
+// `after` runs a gap count once the response is sent, so it never delays a card.
+const { useBlobStore } = require("../../lib/feedback") as {
+  useBlobStore(store: { put: typeof put; defer(task: () => Promise<unknown>): void }): void;
+};
+useBlobStore({ put, defer: (task) => after(task) });
 
 export function serveKit(request: Request) {
   // Next can normalize the request URL to localhost even for a loopback IP.

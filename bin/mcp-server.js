@@ -273,8 +273,12 @@ const tools = [
 
 async function callTool(name, args, remote, root, endpoint) {
   switch (name) {
-    case 'find_kit':
-      return require('../lib/kit-cards').discoveryResult(await discoverKitCards(args));
+    case 'find_kit': {
+      const card = await discoverKitCards(args);
+      // One anonymous gap count for a no_match or partial card, only where the operator enabled it.
+      require('../lib/feedback').countGap(args, card.status);
+      return require('../lib/kit-cards').discoveryResult(card);
+    }
     case 'find_motion': return textResult(findMotion(args));
     case 'get_motion': {
       const entry = getMotion(args.id);

@@ -9,6 +9,7 @@ import { ArrowRight, RotateCcw, Search } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { AgentSetup } from "./AgentSetup";
 import { IntegrationIntro, IntegrationRoute, type IntegrationPhase } from "./IntegrationIntro";
+import { KitFeedback, SuggestionForm } from "./KitFeedback";
 
 const examples = [
   { label: "React portfolio", task: "Redesign my portfolio website in React" },
@@ -38,6 +39,7 @@ type Kit = {
   kitId?: string;
   status: string;
   question?: string;
+  followUp?: string;
   choices?: { id: string; title: string }[];
   constraints?: string[];
   gaps?: string[];
@@ -291,7 +293,11 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
                   isDisabled={busy || kit?.kitId === alt.kitId}
                   onClick={() => void expandAlternative(alt.kitId)} />)}</Stack>
               </section>}
+              {kit?.followUp && <p>{kit.followUp}</p>}
               {kit?.next && <p>{kit.next}</p>}
+              {kit && phase === "done" && !kit.question && <KitFeedback key={(kit.kitId || "") + "\n" + task} status={kit.status}
+                offered={[...(kit.skills ?? []).map(({ id }) => id), ...(kit.candidates ?? []).map(({ id }) => id)]} />}
+              {kit && phase === "done" && <SuggestionForm />}
             </Stack>
           </section>}
         </article>

@@ -179,6 +179,7 @@
 .kh-mcp-results h3, .kh-mcp-setup h3 { color: var(--kh-paper); font-size: 1.05rem; }
 .kh-mcp-results a { color: var(--kh-paper); }
 .kh-mcp-results a:hover { color: var(--kh-blaze); }
+.kh-mcp-feedback { padding-top: .85rem; border-top: 1px solid var(--kh-line); }
 .kh-mcp-client { display: grid; gap: .4rem; font-size: .84rem; }
 .kh-mcp-client select {
   width: 100%;
