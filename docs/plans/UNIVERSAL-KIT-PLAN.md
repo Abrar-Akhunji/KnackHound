@@ -153,6 +153,16 @@ These come from `AGENTS.md` and `docs/SOURCES.md`, and the plan does not bend th
 5. **Quality gate.** The existing scan, quality score and trust score apply to all of it. Skills with less than a minimum description, or that are only maintainer or internal skills, are not routable.
 6. **Target.** Roughly 8,000–12,000 deliverable skills after license and duplicate filtering. This is an estimate, not a promise, because the license gate will reject a large share. The real number is reported after the run.
 
+**Phase 3 status (2026-12-09), first batch.** `lib/git-source.js`, `lib/skills-sh-sitemap.js` and `scripts/intake-skills-sh.js` are in place. The live skills.sh site now serves a bot checkpoint, so the batch used the two skill sitemaps saved earlier that day while `robots.txt` allowed them (19,972 listed skills in 2,256 repositories). The batch, `catalog/intake/2026-12-skills-sh.json`, took the 14 repositories above, plus `googleworkspace/cli` for office work and four tutoring and lesson-planning repositories, with `affaan-m/ECC` as link-only. 2,689 listed skills were read, and 2,537 resolved to a `SKILL.md` at a pinned commit: 1,327 passed every gate and are deliverable, 1,092 are metadata-only links, and 120 are quarantined by the static scan. 150 listed skills no longer exist under that name in their repository, and they are kept as unresolved candidates. Most metadata-only entries come from mixed-license repositories (ECC, awesome-copilot, knowledge-work-plugins, claude-skills) or from a share-alike license (trailofbits); the license gate was not relaxed. Deliverable community skills went from 1,567 to 2,890, and all deliverable skills from 1,882 to 3,205. The 8,000–12,000 estimate needs further batches. Fingerprint dedup found 2 copies. Entries that no domain rule matched take the most common domain of their repository's matched skills (197 entries; 15 of 16 spot-checked were right).
+
+Routing changes that came with the batch, so the larger catalog does not cost accuracy:
+- Vendor and field publishers (AWS toolkit, Google Workspace CLI, .NET, designer, finance, product, marketing, legal, science and mengto collections) are scoped like the vendored ECC stacks. Their skills reach a card only when the brief names the vendor or field. AWS service skills also need their own service named.
+- A design specialist joins a visual route's compose stage instead of withholding it.
+- Among close specialists, and in route ranking, the one doing the asked kind of work (review, plan, test) wins.
+- No-match candidates that contain one of the brief's two rarest catalog terms are listed first.
+
+Results: the core scorecard shows no regression (Top-1 69.2%, confident wrong 8.7%). On the universal suite, Top-1 went from 35.2% to 38.9%, Recall@5 from 55.4% to 61.1%, and empty cards from 18.7% to 16.7%. The adversarial bench is unchanged. Labels were extended under the scorecard README policy.
+
 ### Phase 4: routing accuracy (find_kit)
 
 The current engine is already hybrid (BM25 plus semantic embeddings, `lib/hybrid-search.js`), not just keywords. The weak point is what happens after search.

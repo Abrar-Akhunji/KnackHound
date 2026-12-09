@@ -207,7 +207,8 @@
         "content-research",
         "scientific",
         "deep-research",
-        "review-writing"
+        "review-writing",
+        "suzheng/k2f/k2f-(thesis|academic-paper)"
       ],
       "briefs": [
         "Do a literature review on microplastics in drinking water",

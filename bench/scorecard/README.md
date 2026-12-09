@@ -17,7 +17,7 @@ Labels were written from the catalog's skill descriptions before the hybrid retr
 
 ### Label changes when the catalog grows
 
-When newly vendored skills cover a group's topic, their IDs are added to `accept`. The test is the new skill's own description, never what the router returns. When a new skill covers a brief in an `expect: none` group, the brief moves to its own `match` group. The baseline is not rewritten for these changes.
+When newly vendored or newly verified catalog skills cover a group's topic, their IDs are added to `accept`. The test is the new skill's own description, never what the router returns. When a new skill covers a brief in an `expect: none` group, the brief moves to its own `match` group. The baseline is not rewritten for these changes.
 
 | Date | Change | Reason |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ When newly vendored skills cover a group's topic, their IDs are added to `accept
 | 2026-12-09 | `web-appsec` and `auth-review` += the Django, Rails, Laravel, Spring Boot and Quarkus security skills (`web-appsec` also gets Perl) | Each description covers authentication, authorization, CSRF and injection for its framework. A scope gate keeps them off briefs that do not name the framework. |
 | 2026-12-09 | `ios-swift` += `swiftui-patterns`, `swift-concurrency-6-2`, `swift-protocol-di-testing`, `liquid-glass-design`; `testing` += stack testing and TDD skills | Swift, SwiftUI and per-stack testing guides. |
 | 2026-12-09 | `blog-newsletter` += `careers-writing/article-writing`; `documents` += `office-productivity/nutrient-document-processing`; `short-form-social` += `marketing-sales/(content-engine\|crosspost)` | The descriptions name blog posts and newsletters, PDF processing, and multi-platform social content. |
+| 2026-12-09 | `kubernetes` += wshobson Helm chart, manifest and security-policy skills; `terraform` += `claude-skills/terraform-patterns`, `wshobson/agents/terraform-module-library`; `docker` += `claude-skills/docker-development`; `ci-cd` += `dotnet/skills/authoring-github-workflows`; `hf-training` += `lora-qlora-recipes`; `react-native-expo` += `react-native-architecture`; `ios-swift` += `mobile-ios-design`; `seo` += `canonical-tag`, `xml-sitemap`; `pipelines` += `spark-optimization`, `data-quality-frameworks`; `debugging` += `debugging-strategies`; `web-motion-libs` += `cinematic-scroll-storytelling`; `remotion` += `motionsmith/motion-architect` | Auto-verified community skills from the skills.sh sitemap intake (`catalog/intake/2026-12-skills-sh.json`). Each description names the group's stack or tool and the work. AWS-only skills (for example Spark on Glue or EMR) and design-only skills were not added. |
+| 2026-12-09 | universal `literature-review` += `suzheng/k2f/k2f-(thesis\|academic-paper)` | Both descriptions cover synthesizing literature into a thesis or manuscript. `k2f-grant-proposal` was not added: grant writing is not the group's topic. |
 | 2026-12-09 | Moved from `uncovered-stacks` to `match` groups: Spring Boot REST API, Rails with Hotwire, Kotlin Jetpack Compose, 2D platformer in Godot, low-poly character in Blender | A vendored skill's description now names the stack and the work. Laravel with Livewire and Nuxt 3 stay uncovered: no description mentions Livewire, and the Nuxt skill targets Nuxt 4. |
 
 ## Splits

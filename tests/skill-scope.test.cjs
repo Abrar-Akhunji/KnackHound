@@ -51,3 +51,36 @@ test('a scoped skill is offered when the brief names its stack', () => {
   const ids = [...(kit.skills || []).map(({ id }) => id), ...(kit.candidates || []).map(({ id }) => id)];
   assert.ok(ids.includes('backend-api/rails-patterns'), ids.join(', '));
 });
+
+test('vendor and field publishers are scoped to briefs that name the vendor or field', () => {
+  const { outOfPublisherScope } = require('../lib/skill-scope');
+  const aws = 'federated/aws/agent-toolkit-for-aws/';
+  assert.equal(outOfPublisherScope(aws + 'troubleshoot-spark-job', 'Our Spark job is slow, find out why'), true, 'AWS is not named');
+  assert.equal(outOfPublisherScope(aws + 'troubleshoot-spark-job', 'Our Spark job on EMR is slow, find out why'), false);
+  assert.equal(outOfPublisherScope(aws + 'amazon-elasticache', 'Check this Terraform for an AWS VPC and RDS setup'), true, 'AWS alone does not name ElastiCache');
+  assert.equal(outOfPublisherScope(aws + 'amazon-elasticache', 'Set up ElastiCache for our API on AWS'), false);
+  assert.equal(outOfPublisherScope(aws + 'tf-best-practices', 'Upgrade the AWS provider in Terraform'), false, 'tf is read as terraform');
+  const finance = 'federated/joellewis/finance_skills/account-opening-compliance';
+  assert.equal(outOfPublisherScope(finance, 'Audit the password reset flow for account takeover risks'), true);
+  assert.equal(outOfPublisherScope(finance, 'Design KYC checks for opening brokerage accounts'), false);
+  const designer = 'federated/owl-listener/designer-skills/version-control-strategy';
+  assert.equal(outOfPublisherScope(designer, 'Define a branching and versioning strategy for our team'), true);
+  assert.equal(outOfPublisherScope(designer, 'Set up version control for our Figma design files'), false);
+  // A vendor's general-purpose skill (its description does not name the vendor) stays available.
+  const workflows = 'federated/dotnet/skills/authoring-github-workflows';
+  assert.equal(outOfPublisherScope(workflows, 'Add a matrix build to our GitHub Actions', 'Author and review GitHub Actions workflow YAML safely.'), false);
+  assert.equal(outOfPublisherScope('federated/dotnet/skills/msbuild-server', 'Speed up our build', 'Use the MSBuild server for .NET builds.'), true);
+  assert.equal(outOfPublisherScope('engineering-ops/code-review', 'anything'), false, 'curated skills use name scopes only');
+});
+
+test('field-scoped publisher skills stay off cards for engineering briefs', () => {
+  for (const [task, banned] of [
+    ['Give me feedback on the quality of this module', /lenny-skills|designer-skills|marketing-skills/],
+    ['Define a branching and versioning strategy for our team', /designer-skills/],
+    ['Audit the password reset flow for account takeover risks', /finance_skills/],
+    ['We accidentally committed an AWS key, what do we do now?', /agent-toolkit-for-aws\/signing-in-to-aws/],
+  ]) {
+    const ids = returned(findKitCards({ task }));
+    assert.ok(!ids.some((id) => banned.test(id)), task + ' returned ' + ids.join(', '));
+  }
+});

@@ -28,9 +28,11 @@ test('analysis keeps technology names intact', () => {
 test('hybrid retrieval finds specialists that keyword routing missed', () => {
   const top = (query) => search(query, { limit: 5 }).map(({ id }) => id);
   assert.ok(top('Audit my web app for XSS vulnerabilities').some((id) => /security|owasp|input-validation/.test(id)));
-  assert.ok(top('Set up a Kubernetes deployment with Helm').some((id) => /k8s-review/.test(id)));
+  assert.ok(top('Set up a Kubernetes deployment with Helm').some((id) => /k8s|helm|kubernetes/.test(id)));
   assert.ok(top('Merge these PDFs and extract the tables').some((id) => id === 'federated/anthropics/skills/pdf'));
-  assert.ok(top('Build a Flutter login screen').every((id) => /flutter/.test(id)));
+  assert.ok(top('Build a Flutter login screen').slice(0, 3).every((id) => /flutter/.test(id)));
+  // Lexical neighbours (a web signup-page generator) may reach raw search, never the card.
+  assert.ok(findKit({ task: 'Build a Flutter login screen' }).candidates.every(({ id }) => /flutter/.test(id)));
   assert.ok(search('Give me a recipe for vegan lasagna', { limit: 5 }).every(({ cosine: value }) => value < 0.4));
 });
 
@@ -40,10 +42,11 @@ test('rare-term coverage identifies specialists that address the brief', () => {
 });
 
 test('a brief without a curated route gets gated catalog candidates instead of nothing', () => {
-  const kit = findKit({ task: 'Set up a Kubernetes deployment with Helm' });
+  // No curated or verified route does ArgoCD setup; the Kubernetes and GitOps specialists are offered.
+  const kit = findKit({ task: 'Set up ArgoCD for our Kubernetes cluster' });
   assert.notEqual(kit.status, 'ready');
   assert.ok(kit.candidates.length > 0 && kit.candidates.length <= 5);
-  assert.ok(kit.candidates.some(({ id }) => /k8s-review/.test(id)));
+  assert.ok(kit.candidates.some(({ id }) => /gitops|k8s|kubernetes/.test(id)));
   assert.ok(kit.candidates.every(({ id, reason, license }) => id && reason && license));
 });
 
@@ -106,7 +109,7 @@ test('rank treats missing signals as neutral and penalizes archived repositories
 test('a non-ready kit with candidates stays inside the 2 KiB first-response budget', () => {
   for (const task of [
     'Edit my interview video in DaVinci Resolve Studio. I need the Resolve timeline as the deliverable.',
-    'Set up a Kubernetes deployment with Helm',
+    'Set up ArgoCD for our Kubernetes cluster',
     'Add Stripe subscription billing to my Next.js app',
   ]) {
     const kit = findKit({ task });
@@ -114,4 +117,22 @@ test('a non-ready kit with candidates stays inside the 2 KiB first-response budg
     assert.ok(Buffer.byteLength(JSON.stringify(kit)) < 2048, task);
     assert.ok(kit.candidates?.length >= 1, task);
   }
+});
+
+test('a review brief gets a reviewer, not a scaffolder that shares its stack', () => {
+  const kit = findKit({ task: 'Review my Helm chart and Kubernetes manifests for security issues' });
+  assert.equal(kit.status, 'ready');
+  assert.ok(kit.skills.some(({ id }) => /devops-skills\/(?:k8s|security)-review/.test(id)), kit.skills.map(({ id }) => id).join(', '));
+});
+
+test('a design specialist joins a visual route instead of withholding it', () => {
+  const kit = findKit({ task: 'Design a festival poster using only free resources' });
+  assert.equal(kit.status, 'ready');
+  const ids = kit.stages.flatMap(({ skills }) => skills);
+  assert.ok(ids.includes('ui-ux/canvas-design'), ids.join(', '));
+});
+
+test('candidates naming the brief\'s most specific term come first', () => {
+  const kit = findKit({ task: 'Make a quick Gradio web interface for this Python function' });
+  assert.match(kit.candidates[0].id, /gradio/);
 });

@@ -4,7 +4,7 @@
   "groups": [
     {
       "area": "infra", "topic": "kubernetes", "expect": "match",
-      "accept": ["k8s-review", "azure-kubernetes", "devops-skills/(security|upgrade)-review", "engineering-ops/kubernetes-patterns"],
+      "accept": ["k8s-review", "azure-kubernetes", "devops-skills/(security|upgrade)-review", "engineering-ops/kubernetes-patterns", "wshobson/agents/(helm-chart-scaffolding|k8s-manifest-generator|k8s-security-policies)"],
       "briefs": [
         "Review my Kubernetes manifests for misconfigurations before we go to production",
         "Check our Helm chart for missing resource limits and liveness probes",
@@ -23,7 +23,7 @@
     },
     {
       "area": "infra", "topic": "terraform", "expect": "match",
-      "accept": ["terraform-review", "devops-skills/(security|upgrade)-review", "engineering-ops/terraform-patterns"],
+      "accept": ["terraform-review", "devops-skills/(security|upgrade)-review", "engineering-ops/terraform-patterns", "claude-skills/terraform-patterns", "wshobson/agents/terraform-module-library"],
       "briefs": [
         "Review my Terraform modules for security issues and bad practices",
         "Audit our OpenTofu code before we apply it to production",
@@ -40,7 +40,7 @@
     },
     {
       "area": "infra", "topic": "docker", "expect": "match",
-      "accept": ["dockerize-anything", "docker-review", "dockerfile-hardening", "dockerfile-sandbox-gen", "skills/containers$", "docker-and-compose", "cogni-ai-agent-skills/dockerfile", "build-context-audit"],
+      "accept": ["dockerize-anything", "docker-review", "dockerfile-hardening", "dockerfile-sandbox-gen", "skills/containers$", "docker-and-compose", "cogni-ai-agent-skills/dockerfile", "build-context-audit", "claude-skills/docker-development"],
       "briefs": [
         "Write a production Dockerfile and docker-compose.yml for my Node API",
         "Dockerize this Python Flask app with a small secure image",
@@ -58,7 +58,7 @@
     },
     {
       "area": "infra", "topic": "ci-cd", "expect": "match",
-      "accept": ["ci-pipeline-synthesizer", "ci-security-gate", "reproducing-ci-locally", "ci-pipeline-and-gates"],
+      "accept": ["ci-pipeline-synthesizer", "ci-security-gate", "reproducing-ci-locally", "ci-pipeline-and-gates", "dotnet/skills/authoring-github-workflows"],
       "briefs": [
         "Set up GitHub Actions CI to build and test my npm library on every pull request",
         "Create a GitHub Actions workflow that runs lint, tests and build for a Python package",
@@ -193,7 +193,7 @@
     },
     {
       "area": "ml", "topic": "hf-training", "expect": "match",
-      "accept": ["huggingface-llm-trainer", "huggingface/skills/", "tao-"],
+      "accept": ["huggingface-llm-trainer", "huggingface/skills/", "tao-", "wshobson/agents/lora-qlora-recipes"],
       "briefs": [
         "Fine-tune a small language model on our support tickets with Hugging Face",
         "Train a LoRA adapter for Llama on our own instruction dataset",
@@ -275,7 +275,7 @@
     },
     {
       "area": "mobile", "topic": "react-native-expo", "expect": "match",
-      "accept": ["mobile/(react-native-skills|animate-expo|mobile-native)", "expo/skills/"],
+      "accept": ["mobile/(react-native-skills|animate-expo|mobile-native)", "expo/skills/", "wshobson/agents/react-native-architecture"],
       "briefs": [
         "Build a React Native screen with a list and pull to refresh",
         "Add smooth Reanimated animations to my Expo app",
@@ -291,7 +291,7 @@
     },
     {
       "area": "mobile", "topic": "ios-swift", "expect": "match",
-      "accept": ["mobile/(write-swift|mobile-native)", "ui-ux/apple-design", "bjornmelin/dev-skills/native-", "mobile/(swiftui-patterns|swift-concurrency-6-2|swift-protocol-di-testing|liquid-glass-design)"],
+      "accept": ["mobile/(write-swift|mobile-native)", "ui-ux/apple-design", "bjornmelin/dev-skills/native-", "mobile/(swiftui-patterns|swift-concurrency-6-2|swift-protocol-di-testing|liquid-glass-design)", "wshobson/agents/mobile-ios-design"],
       "briefs": [
         "Write a SwiftUI settings screen with toggles and navigation",
         "Build an iOS onboarding flow in SwiftUI",
@@ -398,7 +398,7 @@
     },
     {
       "area": "frontend", "topic": "seo", "expect": "match",
-      "accept": ["fixing-metadata", "seo", "web-quality-audit"],
+      "accept": ["fixing-metadata", "seo", "web-quality-audit", "marketing-skills/(canonical-tag|xml-sitemap)"],
       "briefs": [
         "Fix the meta tags and Open Graph images on our Next.js site",
         "Do an SEO audit of our marketing website",
@@ -499,7 +499,7 @@
     },
     {
       "area": "data", "topic": "pipelines", "expect": "match",
-      "accept": ["airflow", "etl", "data-engineering-agent-skills/", "spark-observability-skills/", "lakehouse-agent-skills/"],
+      "accept": ["airflow", "etl", "data-engineering-agent-skills/", "spark-observability-skills/", "lakehouse-agent-skills/", "wshobson/agents/(spark-optimization|data-quality-frameworks)"],
       "briefs": [
         "Write an Airflow DAG that loads data from an API into our warehouse daily",
         "Design an ELT pipeline from Postgres to our data warehouse",
@@ -535,7 +535,7 @@
     },
     {
       "area": "engineering", "topic": "debugging", "expect": "match",
-      "accept": ["engineering-ops/(systematic-debugging|debugging-and-error-recovery|diagnosing-bugs|anthropic-debug|memory-leak-debugging)"],
+      "accept": ["engineering-ops/(systematic-debugging|debugging-and-error-recovery|diagnosing-bugs|anthropic-debug|memory-leak-debugging)", "wshobson/agents/debugging-strategies"],
       "briefs": [
         "Our tests fail intermittently on CI, find the root cause",
         "Users report a crash when they upload large files, debug it",
@@ -715,7 +715,7 @@
     },
     {
       "area": "media", "topic": "remotion", "expect": "match",
-      "accept": ["remotion"],
+      "accept": ["remotion", "motionsmith/motion-architect"],
       "briefs": [
         "Create a Remotion video intro for our product",
         "Render an animated explainer video with Remotion",
@@ -805,7 +805,7 @@
     },
     {
       "area": "frontend", "topic": "web-motion-libs", "expect": "match",
-      "accept": ["lottie", "gsap", "motion-design", "web-animation-skills/"],
+      "accept": ["lottie", "gsap", "motion-design", "web-animation-skills/", "mengto/skills/cinematic-scroll-storytelling"],
       "briefs": [
         "Add a scroll-triggered GSAP animation to our hero section",
         "Embed a Lottie animation on our landing page and make it performant",
