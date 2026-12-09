@@ -52,3 +52,18 @@ Before the hybrid retriever (commit `7d4409e`) and after it, all 516 briefs:
 The held-out test split alone after the change: top-1 63.8%, recall@5 88.3%, confident wrong 7.6%, correct abstain 95.8%.
 
 Limits: groups share labels, so a brief whose best answer differs from its group's is scored against the group. Several "top-1 misses" are kits where a curated process skill leads and the specialist follows it. The 60 no-fit briefs are judged only on not answering READY; returning candidates for them is allowed, because the calling agent judges candidates.
+
+## Universal suite
+
+`universal.json` holds 203 everyday and non-developer briefs (careers, legal, finance, education, health, research, office, marketing, business, sales, 3D and games, agent efficiency, media, design, writing, translation) and 10 briefs that no skill fits. They were labeled on 9 December 2026 from catalog descriptions and the planned intake in `docs/plans/UNIVERSAL-KIT-PLAN.md`, before any routing change.
+
+```bash
+node bench/scorecard/run.mjs --suite universal                  # print the universal scorecard
+node bench/scorecard/run.mjs --suite universal --check          # compare with universal-baseline.json
+```
+
+Differences from the core suite:
+
+- A group whose accept patterns match no routable skill yet is a **coverage gap**. It is still scored, because people still send those briefs, and it is listed under the table instead of stopping the run.
+- `acceptResources` lists resource ID patterns that also count as a useful answer. **Useful@5** is an acceptable skill in the first five or an acceptable resource.
+- **Empty card** is the share of all briefs where the card offers no skill, candidate, alternative or resource. The target is 0%.

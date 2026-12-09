@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "description": "Everyday and non-developer briefs for the universal routing suite. Labels were written on 9 December 2026 from catalog skill descriptions and the planned intake (docs/plans/UNIVERSAL-KIT-PLAN.md), before any routing change. A group whose accept patterns match no routable skill yet is scored as a coverage gap, not a labeling error. acceptResources lists resource ID patterns that also count as a useful answer.",
+  "groups": [
+    {
+      "area": "careers",
+      "topic": "cover-letter-resume",
+      "expect": "match",
+      "accept": [
+        "resumeskills/(cover-letter|resume|executive-resume|tech-resume|job-description)",
+        "career-ops",
+        "academic-cv"
+      ],
+      "briefs": [
+        "write a cover letter for a marketing job",
+        "Tailor my resume to this product manager job posting",
+        "Make my CV pass applicant tracking systems",
+        "I need a cover letter for a nursing position, here is my resume",
+        "rewrite my resume bullets so they sound more senior",
+        "Compare my resume against this job description and tell me what is missing",
+        "Help me write a CV for an academic postdoc application",
+        "Turn my LinkedIn experience into a one page resume",
+        "Write an executive resume for a VP of operations",
+        "update my resume for a switch from teaching to UX design"
+      ]
+    },
+    {
+      "area": "careers",
+      "topic": "interview-prep",
+      "expect": "match",
+      "accept": [
+        "interview-prep",
+        "career-ops",
+        "resumeskills/job-description"
+      ],
+      "briefs": [
+        "prepare for a job interview as a data analyst",
+        "Give me STAR stories for a behavioural interview from my resume",
+        "Mock interview me for a junior frontend developer role",
+        "What questions will they ask me in a product manager interview?",
+        "help me prepare talking points for my final round interview tomorrow",
+        "Practice salary negotiation and interview answers for a sales role",
+        "I have a consulting case interview next week, help me prepare",
+        "Make me a prep sheet for a nurse interview at a hospital"
+      ]
+    },
+    {
+      "area": "legal",
+      "topic": "contract-review",
+      "expect": "match",
+      "accept": [
+        "legal",
+        "contract-review",
+        "nda",
+        "clause"
+      ],
+      "briefs": [
+        "summarize a 40 page legal contract and flag risky clauses",
+        "Review this NDA before I sign it",
+        "What are the red flags in this freelance services agreement?",
+        "Check this lease agreement for unusual terms",
+        "Compare two versions of a vendor contract and list what changed",
+        "Draft a simple mutual NDA for two startups",
+        "Explain the indemnification and liability sections of this contract in plain English",
+        "review the terms of this employment offer letter"
+      ]
+    },
+    {
+      "area": "legal",
+      "topic": "privacy-compliance",
+      "expect": "match",
+      "accept": [
+        "legal",
+        "privacy",
+        "gdpr",
+        "compliance",
+        "outbound-compliance"
+      ],
+      "briefs": [
+        "Write a privacy policy for my mobile app",
+        "Is my newsletter signup GDPR compliant?",
+        "What do I need for CAN-SPAM compliance on cold emails?",
+        "Draft terms of service for a small SaaS",
+        "Check our cookie banner against GDPR rules",
+        "create a data processing agreement checklist for a vendor",
+        "Write an acceptable use policy for our API",
+        "Summarize what HIPAA means for my health app"
+      ]
+    },
+    {
+      "area": "finance",
+      "topic": "personal-finance",
+      "expect": "match",
+      "accept": [
+        "finance",
+        "budget",
+        "xlsx",
+        "spreadsheet"
+      ],
+      "briefs": [
+        "build a personal finance tracker in google sheets",
+        "Make me a monthly household budget spreadsheet",
+        "Help me plan how to pay off three credit cards",
+        "Analyze my bank statement CSV and categorize my spending",
+        "create a savings plan to buy a house in five years",
+        "Track my side hustle income and expenses for taxes",
+        "Compare renting versus buying for my situation"
+      ]
+    },
+    {
+      "area": "finance",
+      "topic": "business-finance",
+      "expect": "match",
+      "accept": [
+        "finance",
+        "budget-vs-actual",
+        "invoic",
+        "report-generation",
+        "financial"
+      ],
+      "briefs": [
+        "Analyze our P&L and tell me where margins are slipping",
+        "Build a three statement financial model for a coffee shop",
+        "Are we on budget this quarter? Here is the QuickBooks export",
+        "Create an invoice template for my consulting business",
+        "Forecast cash flow for the next 12 months",
+        "Calculate unit economics and CAC payback for my SaaS",
+        "Prepare a monthly board finance report"
+      ]
+    },
+    {
+      "area": "education",
+      "topic": "study-tutor",
+      "expect": "match",
+      "accept": [
+        "tutor",
+        "quiz",
+        "study",
+        "flashcard",
+        "lesson",
+        "claude-watch"
+      ],
+      "briefs": [
+        "help me study for biology exam with flashcards",
+        "Quiz me on the French revolution",
+        "Turn my lecture notes into a study guide",
+        "Make spaced repetition cards from this PDF chapter",
+        "Explain calculus derivatives like I am 15 and test me",
+        "Watch this lecture video and give me study notes",
+        "Create a 4 week study plan for the GRE",
+        "I am learning Spanish, give me daily practice exercises"
+      ]
+    },
+    {
+      "area": "education",
+      "topic": "teaching",
+      "expect": "match",
+      "accept": [
+        "lesson",
+        "teach",
+        "curriculum",
+        "quiz",
+        "tutor"
+      ],
+      "briefs": [
+        "Create a lesson plan for teaching fractions to 4th graders",
+        "Design a rubric for a high school essay assignment",
+        "Write quiz questions for my chemistry class",
+        "Build a semester syllabus for an intro to psychology course",
+        "Make a worksheet on the water cycle for kids",
+        "Plan a workshop for teaching adults Excel basics"
+      ]
+    },
+    {
+      "area": "health",
+      "topic": "meal-fitness",
+      "expect": "match",
+      "accept": [
+        "meal",
+        "nutrition",
+        "recipe",
+        "fitness",
+        "workout",
+        "diet"
+      ],
+      "briefs": [
+        "plan a weekly meal prep budget for a family of four",
+        "Make me a 3 day a week gym workout plan for beginners",
+        "Create a vegetarian high protein meal plan",
+        "Give me a grocery list for a week of healthy dinners",
+        "Design a couch to 5k running schedule",
+        "Suggest recipes I can make with chicken, rice and spinach",
+        "Plan a low budget week of school lunches",
+        "Build a home workout routine with no equipment",
+        "Make a weekly meal plan for someone with diabetes, low sugar"
+      ]
+    },
+    {
+      "area": "research",
+      "topic": "literature-review",
+      "expect": "match",
+      "accept": [
+        "literature-review",
+        "systematic-review",
+        "paper-deep-reading",
+        "connorgriffin/skills/research",
+        "content-research",
+        "scientific",
+        "deep-research",
+        "review-writing"
+      ],
+      "briefs": [
+        "Do a literature review on microplastics in drinking water",
+        "Screen these 200 abstracts for my systematic review",
+        "Summarize the key findings of these five papers",
+        "Help me write the related work section of my thesis",
+        "Find primary sources on remote work and productivity",
+        "Make publication quality figures for my experiment results",
+        "Research the competitive landscape for electric bikes in Europe",
+        "Draft a grant proposal for a nonprofit"
+      ]
+    },
+    {
+      "area": "office",
+      "topic": "documents",
+      "expect": "match",
+      "accept": [
+        "docx",
+        "pdf",
+        "anthropic-docs",
+        "document-extraction",
+        "markitdown"
+      ],
+      "briefs": [
+        "convert pdf and docx files to markdown for my llm",
+        "Fill out this PDF form with my details",
+        "Merge these PDFs and add page numbers",
+        "Write a Word document report with headings and a table of contents",
+        "Extract the tables from this scanned PDF invoice",
+        "Edit my Word template and keep the tracked changes",
+        "Turn this meeting transcript into a formatted memo"
+      ]
+    },
+    {
+      "area": "office",
+      "topic": "spreadsheets",
+      "expect": "match",
+      "accept": [
+        "xlsx",
+        "spreadsheet",
+        "ava/ava",
+        "finance-analytics"
+      ],
+      "briefs": [
+        "analyze my sales spreadsheet and build a pivot summary in excel",
+        "Clean up this messy CSV and turn it into a proper Excel file",
+        "Add formulas to calculate commission in my spreadsheet",
+        "Make a chart of monthly revenue in Excel",
+        "Combine these three spreadsheets into one and remove duplicates",
+        "Build an inventory tracker spreadsheet"
+      ]
+    },
+    {
+      "area": "office",
+      "topic": "presentations",
+      "expect": "match",
+      "accept": [
+        "pptx",
+        "slides",
+        "pitch-deck",
+        "frontend-slides",
+        "ai-slides"
+      ],
+      "briefs": [
+        "create a pitch deck for my startup seed round",
+        "Make a 10 slide presentation about our quarterly results",
+        "Turn this report into a PowerPoint deck",
+        "Build HTML slides for my conference talk",
+        "Design a sales deck for a B2B product",
+        "Make a training presentation for new employees"
+      ]
+    },
+    {
+      "area": "marketing",
+      "topic": "copy-ads-email",
+      "expect": "match",
+      "accept": [
+        "copywriting",
+        "brand-copywriter",
+        "ads",
+        "ad-creative",
+        "landing-page",
+        "email-marketing",
+        "cold-email",
+        "marketing"
+      ],
+      "briefs": [
+        "Write landing page copy for my yoga studio",
+        "Create Facebook ad headlines for a new sneaker launch",
+        "Plan an email newsletter sequence for new subscribers",
+        "Rewrite our homepage hero so it converts better",
+        "Plan our Google Ads campaign structure",
+        "Write a product launch announcement email",
+        "Give me 20 marketing ideas for a local bakery"
+      ]
+    },
+    {
+      "area": "marketing",
+      "topic": "seo-content",
+      "expect": "match",
+      "accept": [
+        "seo",
+        "blog",
+        "content-marketing",
+        "content-planning",
+        "writing-shape",
+        "content-research"
+      ],
+      "briefs": [
+        "write SEO blog post about running shoes",
+        "Do keyword research for a home cleaning business",
+        "Create a content calendar for a travel blog",
+        "Audit my website for SEO problems",
+        "Write a content brief for an article about remote work tools",
+        "Plan topic clusters for a personal finance site"
+      ]
+    },
+    {
+      "area": "business",
+      "topic": "strategy-startup",
+      "expect": "match",
+      "accept": [
+        "startup-design",
+        "go-to-market",
+        "gtm-strategy",
+        "strategic-planning",
+        "competitor-intel",
+        "fundraise",
+        "pitch-deck",
+        "marketing-plan",
+        "market-research",
+        "business"
+      ],
+      "briefs": [
+        "Write a business plan for a food truck",
+        "Validate my startup idea for a pet sitting app",
+        "Create a go to market plan for my B2B SaaS",
+        "Analyze my top three competitors",
+        "Am I ready to raise a seed round?",
+        "Do market research on the plant based snack market",
+        "What should my startup focus on next quarter?"
+      ]
+    },
+    {
+      "area": "business",
+      "topic": "product-management",
+      "expect": "match",
+      "accept": [
+        "create-prd",
+        "prd-generator",
+        "outcome-roadmap",
+        "pre-mortem",
+        "customer-research",
+        "user-interviews",
+        "sprint-plan",
+        "product"
+      ],
+      "briefs": [
+        "Write a PRD for a dark mode feature",
+        "Turn our feature roadmap into an outcome based roadmap",
+        "Run a pre-mortem on our launch plan",
+        "Synthesize these customer interview notes",
+        "Plan our next two week sprint",
+        "Write user stories for a checkout redesign"
+      ]
+    },
+    {
+      "area": "sales",
+      "topic": "outreach",
+      "expect": "match",
+      "accept": [
+        "sales-skills",
+        "cold-email",
+        "prospecting",
+        "outreach",
+        "lead-"
+      ],
+      "briefs": [
+        "Write a cold email to a marketing director at a SaaS company",
+        "Build a lead list of dental clinics in Austin",
+        "Score these leads and tell me which to call first",
+        "Write a LinkedIn outreach sequence for recruiters",
+        "Find companies that just raised funding to pitch to",
+        "Write a follow up email after a sales demo",
+        "Plan a multichannel prospecting campaign for HR software",
+        "Qualify inbound leads from our website form"
+      ]
+    },
+    {
+      "area": "3d-games",
+      "topic": "blender",
+      "expect": "match",
+      "accept": [
+        "blender-"
+      ],
+      "briefs": [
+        "create a 3d scene in blender with python",
+        "Rig a character in Blender for animation",
+        "Bake PBR textures for a game asset in Blender",
+        "Set up studio lighting and render a product shot in Blender",
+        "Make a Blender geometry nodes setup for scattering rocks",
+        "Retopologize and UV unwrap a sculpted model",
+        "Export a Blender model to glTF for a web game",
+        "Write a Blender add-on that batch renames objects"
+      ]
+    },
+    {
+      "area": "3d-games",
+      "topic": "game-dev",
+      "expect": "match",
+      "accept": [
+        "threejs-game",
+        "game"
+      ],
+      "briefs": [
+        "Build a browser game with three.js",
+        "Design a HUD and menus for my 3D game",
+        "Make a simple platformer game loop",
+        "Plan the gameplay systems for a tower defense game",
+        "Add touch controls and a pause menu to my web game",
+        "Balance the enemy waves in my browser game"
+      ]
+    },
+    {
+      "area": "agent-efficiency",
+      "topic": "token-context",
+      "expect": "match",
+      "accept": [
+        "caveman",
+        "headroom",
+        "ponytail",
+        "context-engineering",
+        "tokeneconomizer",
+        "toolprune",
+        "microskills"
+      ],
+      "acceptResources": [
+        "rtk",
+        "headroom",
+        "toon",
+        "markitdown",
+        "ccusage",
+        "codegraph",
+        "serena",
+        "caveman"
+      ],
+      "briefs": [
+        "reduce token usage of claude code in my repo",
+        "My agent context window keeps filling up, how do I compress tool output?",
+        "Make Claude answer more tersely to save tokens",
+        "Cut the cost of my coding agent sessions",
+        "Compress logs and test output before the model reads them",
+        "Remove unused tools to shrink my agent's context",
+        "track my claude code usage and cost",
+        "Give my coding agent semantic code search instead of grepping files"
+      ]
+    },
+    {
+      "area": "media",
+      "topic": "stickman-animated-shorts",
+      "expect": "match",
+      "accept": [
+        "stickman",
+        "cartoon-3d-short",
+        "animated-short",
+        "hyperframes"
+      ],
+      "briefs": [
+        "make a stickman explainer video",
+        "Create a faceless YouTube channel video with stick figures",
+        "Make a 60 second animated story short for TikTok",
+        "Turn this script into a stickman animation with voiceover",
+        "Make a vertical cartoon short about a historical event",
+        "Generate a stick figure animation explaining compound interest",
+        "Make a narrated stickman parable video for Instagram reels",
+        "Create a 3D cartoon story short with a painted town and camera moves"
+      ]
+    },
+    {
+      "area": "design",
+      "topic": "character-ui-kits",
+      "expect": "match",
+      "accept": [
+        "cockpit-ui",
+        "pinball-ui",
+        "rubber-hose-ui",
+        "hairline"
+      ],
+      "briefs": [
+        "design a retro cockpit style dashboard ui",
+        "Make playful cartoon style UI controls for a kids app",
+        "Build pinball themed buttons and sliders",
+        "Add animated isometric line illustrations that react to the cursor",
+        "Make a toggle switch that looks like a 1930s cartoon character",
+        "Design a giant robot anime control panel for my settings page"
+      ]
+    },
+    {
+      "area": "design",
+      "topic": "anti-slop-ui",
+      "expect": "match",
+      "accept": [
+        "hallmark",
+        "unslop",
+        "impeccable",
+        "taste-skill"
+      ],
+      "briefs": [
+        "My website looks AI generated, make it look designed",
+        "Remove the purple gradients and generic AI look from my landing page",
+        "Give my app a distinct visual theme instead of default shadcn",
+        "Redesign this vibecoded dashboard so it has real character",
+        "Pick a strong theme and redesign my portfolio site with real photos",
+        "Audit my landing page for AI slop patterns"
+      ]
+    },
+    {
+      "area": "design",
+      "topic": "inspiration-galleries",
+      "expect": "match",
+      "accept": [
+        "frontend-design",
+        "taste-skill",
+        "impeccable",
+        "hallmark"
+      ],
+      "acceptResources": [
+        "footer-design",
+        "navbar-gallery",
+        "cosmos",
+        "godly",
+        "refero",
+        "uipeak",
+        "tweakit",
+        "designbookmark",
+        "echo-ui"
+      ],
+      "briefs": [
+        "design a footer for my saas landing page with inspiration",
+        "Show me navbar design inspiration for a fintech site",
+        "Find UI references for an onboarding flow",
+        "I need a moodboard for a premium brand website",
+        "Find animated UI components I can paste into my project"
+      ]
+    },
+    {
+      "area": "writing",
+      "topic": "everyday-writing",
+      "expect": "match",
+      "accept": [
+        "writing",
+        "copywriting",
+        "anthropic-docs",
+        "content-"
+      ],
+      "briefs": [
+        "write a youtube script and thumbnail ideas",
+        "Write a heartfelt wedding speech for my brother",
+        "Proofread my college application essay",
+        "Write a short bio for my conference talk",
+        "Turn my bullet notes into a well written blog post",
+        "Write a polite email asking my landlord to fix the heating",
+        "Draft a toast for my parents' anniversary",
+        "Write a newsletter intro for our community garden"
+      ]
+    },
+    {
+      "area": "translation",
+      "topic": "localization",
+      "expect": "match",
+      "accept": [
+        "localization",
+        "translate",
+        "i18n"
+      ],
+      "briefs": [
+        "translate my app strings into spanish and french",
+        "Localize our marketing site for Germany",
+        "Translate this book chapter into Japanese while keeping the style",
+        "Set up i18n in my Flutter app with right to left support",
+        "Translate customer support macros into Portuguese",
+        "Adapt our app store listing for the Korean market"
+      ]
+    },
+    {
+      "area": "universal-none",
+      "topic": "no-skill-fits",
+      "expect": "none",
+      "accept": [],
+      "briefs": [
+        "My car brakes squeak when I stop, what should I do?",
+        "What is the weather in Tokyo tomorrow?",
+        "Book me a table for two at an Italian restaurant tonight",
+        "Diagnose the rash on my arm",
+        "Who won the football match last night?",
+        "Pick lottery numbers for me",
+        "Fix the leaking tap in my kitchen",
+        "Tell me tonight's TV schedule",
+        "Order flowers to my mom's house",
+        "Find my lost phone"
+      ]
+    }
+  ]
+}

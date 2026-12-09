@@ -52,7 +52,9 @@
     "bench:adversarial": "node bench/adversarial/run.mjs",
     "prepack": "node scripts/package-slim.js --write",
     "postpack": "node scripts/package-slim.js --clean",
-    "docs:check": "node scripts/build-docs.js --check"
+    "docs:check": "node scripts/build-docs.js --check",
+    "scorecard:universal": "node bench/scorecard/run.mjs --suite universal",
+    "scorecard:universal:check": "node bench/scorecard/run.mjs --suite universal --check"
   },
   "keywords": [
     "ai-agent",
