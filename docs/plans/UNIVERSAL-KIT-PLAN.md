@@ -229,6 +229,17 @@ What exists: `report_outcome` (opt-in, consent required, scrubbed brief), `scrip
 3. Spot-check 50 random newly added skills by hand for license, content and routing.
 4. Update `docs/SOURCES.md` for every new source decision.
 
+**Phase 6 status (2026-12-09).**
+
+- The full chain passes: `build-registry.py`, `build:index`, `validate`, `build-docs.js`, `npm test`, both scorecard `--check` runs, `bench:adversarial`, `npm run bench`, the release fixtures and `check-mcp.js`.
+- Before-and-after numbers against `d11d0a2`, with the same labels, are in [BENCHMARKS](../BENCHMARKS.md#universal-catalog-and-routing-2026-12-09), losses and remaining probe misses included.
+- The 50-skill spot check is recorded there and in [SOURCES](../SOURCES.md).
+- Open for the maintainer:
+  - The 66 deprecated `kostja94/marketing-skills` stubs.
+  - Domain-tag errors (8 of 50 in the sample).
+  - Whether to commit a new scorecard baseline, which the website's proof figures read.
+  - Creating the private Blob store and setting the feedback variables on the Vercel project.
+
 ## 4. Environment needs
 
 - `codeload.github.com` must be allowed for the pinned importer (`import-skills.py` downloads archives from it). It is blocked now. The git adapter in Phase 3 is the fallback.

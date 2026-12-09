@@ -39,6 +39,57 @@ The fixes gate every fallback candidate before ranking (platform conflicts, a di
 
 The router is more conservative: it now shows fewer candidates where it cannot verify a fit, and on 0.9% of briefs that loses an acceptable candidate from the first five. Content-free briefs such as “Make it better.” now get one question and no candidates.
 
+## Universal catalog and routing (2026-12-09)
+
+The supplied sources were added, along with 1,325 verified community skills from skills.sh repositories, a reviewed ECC subset, life and work domains, domain-first routing and the labeled fallback ladder ([plan](plans/UNIVERSAL-KIT-PLAN.md)). Every figure compares commit `d11d0a2`, before any of this work, with the current commit, using the **same current labels** on both. Neither baseline file was rewritten.
+
+| 516 stratified briefs | Before | After |
+| :--- | :--- | :--- |
+| Top-1 | 68.4% | 73% |
+| Recall@5 | 85.4% | 89.4% |
+| False NO_MATCH ↓ | 8.1% | 4.9% |
+| Confident wrong ↓ | 7.8% | 7.4% |
+| READY precision | 83.4% | 84.6% |
+| Correct abstain | 91.1% | 91.1% |
+| Returned precision (top five) | 54.3% | 53.8% |
+| Items shown on briefs nothing fits ↓ | 1.9 | 2.7 |
+| Top-1 writing / content / office | 40% / 70.8% / 50% | 70% / 75% / 87.5% |
+
+| 203 everyday briefs (universal suite) | Before | After |
+| :--- | :--- | :--- |
+| Top-1 | 31.6% | 46.1% |
+| Recall@5 | 47.2% | 68.4% |
+| False NO_MATCH ↓ | 41.5% | 23.8% |
+| Confident wrong ↓ | 11.8% | 8.9% |
+| READY precision | 46.7% | 53.8% |
+| Correct abstain | 100% | 100% |
+| Empty card ↓ | 23.2% | 0% (6.9% if a card with only a follow-up question counts as empty) |
+
+**Losses.** On the core suite, 31 briefs gained a correct first result and 9 lost one: 7 in engineering (2 tune, 5 test), 1 in ML and 1 in constraints. Newly ingested community skills now outrank the expected one there, for example `agent-browser` for a Safari-only blank page and `git-commit` for finishing a feature branch. On the universal suite, 37 gained and 9 lost: business 3, office 2, 3D and games 2, research 1, marketing 1. More items now appear on no-fit briefs (1.9 to 2.7), because closest matches are listed and labeled "not verified for this task" instead of hidden, and returned precision dipped by 0.5 points.
+
+**Probe briefs** from the plan:
+
+- Now answered with the right skills:
+  - The cover letter and the legal contract summary return candidates labeled not verified (`cover-letter-generator`; the `claude-for-legal` review skills).
+  - The Blender brief returns `blender-core`.
+  - Meal prep is no longer READY as a software spec.
+- Still wrong:
+  - "create a pitch deck for my startup seed round" is still READY with `ui-ux/theme-factory`, although the retriever ranks `k2f-pitch-deck` and `pitch-deck` first.
+  - "help me study for biology exam with flashcards" does not surface the tutoring skills.
+  - "reduce token usage of claude code" does not surface `caveman`, `headroom` or `token-budget-advisor`, which are in the catalog.
+
+**Other suites.**
+
+- The adversarial bench is unchanged at 1 of 32 confidently wrong.
+- The release fixtures pass 21 of 21.
+- On `npm run bench`, usable kits went from 63 to 64 and correct confidence from 87 to 88, and nothing got worse.
+
+**Catalog spot check.** A seeded random sample of 50 deliverable skills added in this work was checked by hand:
+
+- License, content and routing: all 50 have a permissive license with evidence, a readable `SKILL.md` with name and description, and are found first by their own description.
+- Deprecated stubs: 5 are `kostja94/marketing-skills` stubs whose description begins "Deprecated compatibility entry" and that point to another product. 66 such stubs exist; see [SOURCES](SOURCES.md).
+- Domain tags: 34 are clearly right, 8 are borderline and 8 are wrong. The wrong ones include `margin-operations` tagged frontend, AWS `rds-db2` tagged security, combat design tagged UI and SEO skills tagged scraping. The tags come from title and description rules, so they affect browsing more than routing.
+
 ## Frozen routing benchmark
 
 120 fictional briefs across coding, UI, graphic design, video, motion, writing, data and DevOps: 14 review prompts, 66 development prompts and 40 separately authored held-out prompts. Fixture digests are pinned in [`bench/freeze.json`](../bench/freeze.json), and individual held-out results are never printed. Method and metric definitions: [`bench/README.md`](../bench/README.md).

@@ -145,12 +145,13 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
 
 | Measure | Result |
 | :--- | :--- |
-| READY answers that are right, 516 stratified briefs | **82.6%** (was 64.5% before hybrid retrieval) |
-| Confidently wrong, 516 stratified briefs | **8.1%** (was 17.1%) |
+| READY answers that are right, 516 stratified briefs | **84.6%** (83.4% before the December 2026 catalog work; 64.5% before hybrid retrieval) |
+| Confidently wrong, 516 stratified briefs | **7.4%** (7.8% before the December 2026 catalog work; 17.1% before hybrid retrieval) |
 | Release fixtures: dropped requirements or hard-constraint violations | **0 of 21** (paraphrases, English/Hinglish pairs, vague and unsupported briefs) |
-| Items shown on briefs nothing fits | **1.7** on average (was 2.7 before candidate gating) |
-| “Nothing fits” when a fitting skill existed | **6.1%** (was 28.9% before hybrid retrieval; 5.3% before candidate gating) |
-| Retrieval only: an acceptable skill among the first five | **87.3%** (was 54.8% before hybrid retrieval; 88.2% before candidate gating). Finding a candidate is not the same as a complete, correct kit. |
+| Items shown on briefs nothing fits | **2.7** on average (1.9 before the December 2026 work, which lists closest matches labeled “not verified” instead of hiding them) |
+| “Nothing fits” when a fitting skill existed | **4.9%** (8.1% before the December 2026 catalog work; 28.9% before hybrid retrieval) |
+| Retrieval only: an acceptable skill among the first five | **89.4%** (85.4% before the December 2026 catalog work; 54.8% before hybrid retrieval). Finding a candidate is not the same as a complete, correct kit. |
+| Everyday briefs (203, universal suite): right first result / card with nothing to act on | **46.1% / 0%** (31.6% / 23.2% before the December 2026 work) |
 | Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing; small sample) |
 | Sealed held-out set, confidently wrong | **0 / 40** on the 2026-11-25 snapshot, **3 / 40** on a later run. The fixture is private and has not been re-run since hybrid retrieval. |
 
