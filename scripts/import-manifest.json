@@ -60,28 +60,12 @@
       "dest": "orchestrator/grilling"
     },
     {
-      "source": "hyperframes",
-      "dest": "media/hyperframes"
-    },
-    {
-      "source": "hyperframes-cli",
-      "dest": "media/hyperframes-cli"
-    },
-    {
-      "source": "hyperframes-registry",
-      "dest": "media/hyperframes-registry"
-    },
-    {
       "source": "linkedin-profile-optimizer",
       "dest": "social-media/linkedin-profile-optimizer"
     },
     {
       "source": "loop",
       "dest": "agent-tooling/loop"
-    },
-    {
-      "source": "media-use",
-      "dest": "media/media-use"
     },
     {
       "source": "migrate-to-skills",
@@ -1167,6 +1151,30 @@
         }
       ],
       "commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "skills": [
+        {
+          "path": "skills/hyperframes",
+          "dest": "media/hyperframes"
+        },
+        {
+          "path": "skills/hyperframes-cli",
+          "dest": "media/hyperframes-cli"
+        },
+        {
+          "path": "skills/hyperframes-registry",
+          "dest": "media/hyperframes-registry"
+        },
+        {
+          "path": "skills/media-use",
+          "dest": "media/media-use"
+        }
+      ],
+      "commit": "688229314fb219c4317351c25483ecc3c56a519b",
       "retrievedAt": "2026-12-09"
     }
   ]

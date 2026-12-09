@@ -485,6 +485,53 @@ if (generatedCheck.error || generatedCheck.status !== 0) {
     (generatedCheck.stdout + generatedCheck.stderr).trim()}`);
 }
 
+// --- Intake ledgers --------------------------------------------------------
+// catalog/intake/*.json records each supplied source and what was done with it. Every reference
+// must resolve, vendored skills must carry the recorded pin, and no input or repository may be
+// taken in twice.
+const intakeDir = path.join(repoRoot, 'catalog', 'intake');
+if (fs.existsSync(intakeDir) && skillsRegistry && resourcesRegistry) {
+  const skillById = new Map((skillsRegistry.skills || []).map((skill) => [skill.id, skill]));
+  const resourceIds = new Set((resourcesRegistry.resources || []).map(({ id }) => id));
+  const decisions = new Set(['vendored', 'repinned', 'resource', 'duplicate', 'pending', 'rejected']);
+  const normalize = (value) => String(value).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+  const seenInputs = new Map();
+  const seenRepos = new Map();
+  for (const file of fs.readdirSync(intakeDir).filter((name) => name.endsWith('.json')).sort()) {
+    const ledger = readJson(path.join(intakeDir, file));
+    for (const row of (ledger && ledger.rows) || []) {
+      const label = `intake ${file} #${row.n}`;
+      if (!decisions.has(row.decision)) error(`${label}: unknown decision ${row.decision}`);
+      const input = normalize(row.input || '');
+      if (!input) error(`${label}: missing input`);
+      else if (seenInputs.has(input)) error(`${label}: input already taken in at ${seenInputs.get(input)}`);
+      else seenInputs.set(input, label);
+      if (row.repo && ['vendored', 'repinned'].includes(row.decision)) {
+        const repo = row.repo.toLowerCase();
+        if (seenRepos.has(repo)) error(`${label}: repository already taken in at ${seenRepos.get(repo)}`);
+        seenRepos.set(repo, label);
+      }
+      for (const id of row.skills || []) {
+        const skill = skillById.get(id);
+        if (!skill) { error(`${label}: skill ${id} is not in the registry`); continue; }
+        const upstream = skill.upstream || {};
+        if ((upstream.repo || '').toLowerCase() !== (row.repo || '').toLowerCase() || upstream.commit !== row.commit) {
+          error(`${label}: ${id} is not pinned to ${row.repo}@${row.commit}`);
+        }
+      }
+      for (const id of row.resources || []) if (!resourceIds.has(id)) error(`${label}: resource ${id} is not catalogued`);
+      for (const ref of row.of || []) {
+        const [kind, id] = String(ref).split(/:(.*)/s);
+        if (!(kind === 'skill' ? skillById.has(id) : kind === 'resource' ? resourceIds.has(id) : false)) error(`${label}: ${ref} does not resolve`);
+      }
+      if (row.decision === 'duplicate' && !(row.of || []).length) error(`${label}: a duplicate must name what it duplicates`);
+      if (['vendored', 'repinned'].includes(row.decision) && !(row.skills || []).length) error(`${label}: ${row.decision} without skills`);
+      if (row.decision === 'resource' && !(row.resources || []).length) error(`${label}: resource decision without resources`);
+      if (row.decision === 'pending') warn('intake-pending', `${label}: ${row.input} is still pending`);
+    }
+  }
+}
+
 // --- Report ---------------------------------------------------------------
 const skillCount = skillsRegistry ? (skillsRegistry.skills || []).length : 0;
 const resourceCount = resourcesRegistry ? (resourcesRegistry.resources || []).length : 0;
@@ -502,6 +549,7 @@ const WARNING_LABELS = {
   'resource-description-missing': 'resources without descriptions',
   'resource-type-missing': 'resources without a type',
   'resource-license-missing': 'resources without a license',
+  'intake-pending': 'intake rows still pending a decision',
 };
 
 // --- Embedding model and search index ------------------------------------

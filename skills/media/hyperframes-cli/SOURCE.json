@@ -2,10 +2,41 @@
   "id": "media/hyperframes-cli",
   "name": "hyperframes-cli",
   "description": "The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures.",
-  "origin": "local-agent-skills",
-  "license": "unverified-local-copy",
-  "licenseStatus": "unverified",
-  "originalPath": "/Users/abrarakhunji/.agents/skills/hyperframes-cli",
-  "upstream": null,
-  "retrievedAt": "2026-11-17"
+  "origin": "upstream",
+  "license": "Apache-2.0",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-09",
+  "upstream": {
+    "repo": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/hyperframes-cli",
+    "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+    "ref": "688229314fb219c4317351c25483ecc3c56a519b"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "44a48ccfa4cbd4f4234f8306c96268a4be56a0f2376abedbf31d2167b3c21286",
+      "references/beats.md": "09689994eba8c977693fdc54702b07dd492e80aa47075de0a027df901dc51b1d",
+      "references/cloud.md": "8191550a036130249c26b37912dfd321c771c6670223cc7e0fff7aedd67607bf",
+      "references/cloudrun.md": "c0e471e19a373a609ec873acb9c6828941a70d9ec0261806bd28325860164247",
+      "references/compare-and-batch.md": "d17fa5a16707d981fa6473b99a28aa45abf41bca0fd96c5157c632abd0bfc222",
+      "references/conventions.md": "5012403aa194bc350bdfd89d7c9f00e85c0ecc0356a1417ae4146b7bb8bb7b07",
+      "references/doctor-browser.md": "9747dd5a545d2528914c58d55d0c54281ace686fc5c782072334c6ba0ff65c55",
+      "references/feedback.md": "ae188d5c3e90f0e011b1e322bbfbe10575667b2a5073cffdac05026ac59925a7",
+      "references/init-and-scaffold.md": "61fb5b7bb3e138f2ffc21a6bdc9d434cd443097015af863b2fe371c911bfb058",
+      "references/lambda.md": "e1aac72030d15e68f800f55d4dc84aaffac94cece3199aac066aa52dc00793e3",
+      "references/lint-validate-inspect.md": "88d876561d9c61bc3b972a4008cbe7b167aaba02b21a37d4297e92d97832e558",
+      "references/preview-render.md": "3bb92e30d1399e21454a6b1d5aaeeaaa7b5b5261ea22bc660ee12af3d8b3c31f",
+      "references/upgrade-info-misc.md": "2bdeeb3bd3458f9c57de44837d7ec185fc79ce125a6829dccbd117f9e4be032c"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+    }
+  ]
 }

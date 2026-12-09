@@ -2,21 +2,38 @@
 
 Generated from `registry/resources.json` on 2026-11-17. Do not edit by hand: run `npm run build:registry && npm run docs`.
 
-168 developer resources across 11 categories. These are links and references, not vendored code.
+186 developer resources across 12 categories. These are links and references, not vendored code.
 
 | Category | Entries |
 | :--- | ---: |
+| [Agent Efficiency: Tokens, Context & Cost](#agent-efficiency) `agent-efficiency` | 7 |
 | [Agent Workflows & Skill Ecosystems](#agent-workflows) `agent-workflows` | 20 |
 | [Architecture, Code Quality & Dead Code](#architecture-code-quality) `architecture-code-quality` | 19 |
 | [Automation, Scraping & Leads](#automation-scraping) `automation-scraping` | 14 |
 | [Backend, Databases & Data](#backend-data) `backend-data` | 18 |
-| [Design, UI & Motion](#design-ui) `design-ui` | 27 |
+| [Design, UI & Motion](#design-ui) `design-ui` | 36 |
 | [Frontend Platform & Performance](#frontend) `frontend` | 20 |
 | [Learning & Reference](#learning-reference) `learning-reference` | 6 |
-| [Media, Video & Generative Art](#media-video) `media-video` | 10 |
+| [Media, Video & Generative Art](#media-video) `media-video` | 12 |
 | [Mobile Platforms](#mobile) `mobile` | 8 |
 | [Planning, Specs & Documentation](#planning-docs) `planning-docs` | 9 |
 | [Security & Reverse Engineering](#security) `security` | 17 |
+
+<a id="agent-efficiency"></a>
+
+## Agent Efficiency: Tokens, Context & Cost
+
+Source file: `resources/agent-efficiency.json`
+
+| Resource | Type | Pricing | License | Why it matters |
+| :--- | :--- | :--- | :--- | :--- |
+| [RTK](https://github.com/rtk-ai/rtk) | cli-tool | free | Apache-2.0 (rtk-oss edition); default build Apache-2.0 + BUSL-1.1 | CLI proxy that compresses test runs, diffs, logs and build output before a coding agent reads them, across 100+ commands. |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | context-tool | free | Apache-2.0 | Python and TypeScript library that compresses tool outputs, logs, RAG chunks, files and chat history before they reach the model. |
+| [TOON (Token-Oriented Object Notation)](https://github.com/toon-format/toon) | data-format | free | MIT | A compact, human-readable encoding of JSON data designed for LLM prompts, with TypeScript library and CLI. |
+| [MarkItDown](https://github.com/microsoft/markitdown) | conversion-tool | free | MIT | Microsoft Python utility that converts PDF, Word, PowerPoint, Excel, images, audio, HTML and more into Markdown for LLM pipelines. |
+| [ccusage](https://github.com/ccusage/ccusage) | cli-tool | free | MIT | Command-line reports of token usage and cost for Claude Code and other coding agents, from local session logs. |
+| [CodeGraph](https://github.com/colbymchenry/codegraph) | mcp-server | free | MIT | Semantic code-intelligence graph for coding agents (Claude Code, Cursor, Codex, Gemini and others), installed as a CLI and MCP server. |
+| [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | agent-plugin | free | MIT | Microsoft research plugin for Claude Code and Codex that learns repository facts, prunes unused tools and guards against loops to lower agent cost. |
 
 <a id="agent-workflows"></a>
 
@@ -160,6 +177,15 @@ Source file: `resources/design-ui.json`
 | [GetLayers](https://www.getlayers.ai/) | template-library | paid | commercial | Cinematic AI website template library with prompt-based workflows and an MCP/Figma surface. |
 | [Inkscape PDF export guide](https://inkscape-manuals.readthedocs.io/en/latest/export-pdf.html) | documentation | free | Publisher terms (reference link only) | The Inkscape guide explains saving a PDF from an editable SVG and choosing export settings for text and filters. |
 | [Figma component naming and organization](https://help.figma.com/hc/en-us/articles/360038663994-Name-and-organize-components) | documentation | freemium | Publisher terms (reference link only) | Figma documents component naming and organization within the Assets panel. |
+| [Footer](https://www.footer.design/) | inspiration-gallery | free | Showcased designs belong to their owners; linked only | Curated gallery of website footer designs, sortable by type and style. |
+| [Navbar Gallery](https://navbar.gallery/) | inspiration-gallery | free | Showcased designs belong to their owners; linked only | Collection of website navbar designs, filterable by industry, type and style, including mobile navigation. |
+| [Cosmos](https://www.cosmos.so/) | inspiration-board | free | Saved images belong to their owners; linked only | Visual inspiration board for collecting and searching images by subject and color, with web and mobile apps. |
+| [Godly](https://godly.design/) | inspiration-gallery | free | Showcased designs belong to their owners; linked only | Curated gallery of standout web, app, UI and visual design, with sections for heroes, CTAs, footers, logos and OG images. |
+| [Refero](https://refero.design/) | design-reference-library | freemium | commercial; linked only | Large library of real web and iOS product screens, flows and UI patterns with search, plus a Figma plugin and an MCP server. |
+| [UI Peak](https://uipeak.io/) | component-library | freemium | not stated; check before reuse | Shader, spring and physics-driven UI components with code to copy; a Pro tier is in early access. |
+| [Tweakit](https://tweakit.ai/en/) | asset-library | freemium | per Tweakit terms; check before reuse | Customizable animated buttons, progress indicators, galleries and interactive backgrounds downloadable as code, plus free stock images and GIFs. |
+| [DesignBookmark Motion](https://designbookmark.com/motion) | component-library | freemium | per DesignBookmark terms; linked only | Animated UI components, each with a prompt to paste into Claude or Codex to rebuild it in your stack; some components are Pro only. |
+| [Echo UI](https://echo-ui.com/) | design-system | free | MIT | Tactile React component library and design system with an agent plugin for Claude, Codex and ChatGPT, accessible to WCAG 2.2 AA. Source: github.com/NourMtir0722/echo-ui. |
 
 <a id="frontend"></a>
 
@@ -223,6 +249,8 @@ Source file: `resources/media-video.json`
 | [After Effects expression basics](https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html) | documentation | paid | Publisher terms (reference link only) | Adobe explains how to add expressions to animation properties, link values and inspect the result in After Effects. |
 | [Premiere text-based editing](https://helpx.adobe.com/premiere-pro/using/text-based-editing.html) | documentation | paid | Publisher terms (reference link only) | Adobe documents transcript-based rough cuts, source media transcription and edits to a Premiere sequence. |
 | [Remotion caption data and rendering](https://www.remotion.dev/docs/captions/) | documentation | freemium | Publisher terms (reference link only) | Remotion documents timed caption data, subtitle utilities and displaying captions in a composition. |
+| [Prompt Motion](https://prompt-motion.com/) | prompt-archive | freemium | Prompts belong to their creators; linked with attribution | Library of 244 motion-graphics videos made with Claude, each with the prompt or skill behind it and a link to the creator. |
+| [Stickman Video Director](https://github.com/kaomei/stickman-video-director) | skill-library | free | MIT | Agent skill that turns a topic, article or script into a finished stickman animation for explainers and faceless YouTube, Shorts or TikTok channels, in many visual styles. |
 
 <a id="mobile"></a>
 

@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "receivedAt": "2026-12-09",
+  "description": "The 36 sources the maintainer supplied on 9 December 2026, each with its decision and evidence. scripts/validate-registry.js checks every reference against the catalog and rejects duplicate inputs.",
+  "rows": [
+    {
+      "n": 1,
+      "input": "Footer.design",
+      "decision": "resource",
+      "resources": [
+        "footer-design"
+      ],
+      "note": "footer.design redirects to www.footer.design."
+    },
+    {
+      "n": 2,
+      "input": "Navbar.gallery",
+      "decision": "resource",
+      "resources": [
+        "navbar-gallery"
+      ]
+    },
+    {
+      "n": 3,
+      "input": "Cosmos.so",
+      "decision": "resource",
+      "resources": [
+        "cosmos"
+      ]
+    },
+    {
+      "n": 4,
+      "input": "Godly.design",
+      "decision": "resource",
+      "resources": [
+        "godly"
+      ],
+      "note": "godly.design is current; godly.website now redirects to recent.design."
+    },
+    {
+      "n": 5,
+      "input": "Refero.design",
+      "decision": "resource",
+      "resources": [
+        "refero"
+      ],
+      "note": "Offers an MCP server at refero.design/mcp."
+    },
+    {
+      "n": 6,
+      "input": "https://tweakit.ai/en/",
+      "decision": "resource",
+      "resources": [
+        "tweakit"
+      ]
+    },
+    {
+      "n": 7,
+      "input": "github.com/JuliusBrussee/caveman",
+      "decision": "vendored",
+      "repo": "JuliusBrussee/caveman",
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "license": "Apache-2.0",
+      "skills": [
+        "orchestrator/caveman",
+        "orchestrator/ultracave",
+        "orchestrator/megacave",
+        "orchestrator/caveman-compress",
+        "orchestrator/caveman-stats",
+        "engineering-ops/caveman-commit",
+        "engineering-ops/caveman-review",
+        "engineering-ops/caveman-explore",
+        "engineering-ops/investigate-first",
+        "engineering-ops/lean-build",
+        "engineering-ops/migration",
+        "engineering-ops/safe-refactor",
+        "engineering-ops/surgical-patch",
+        "engineering-ops/verify-and-stop"
+      ],
+      "excluded": {
+        "caveman-discover": "needs the paid Caveman Cloud service",
+        "caveman-evidence-review": "needs Caveman Cloud",
+        "caveman-manage": "needs Caveman Cloud",
+        "caveman-optimize": "needs Caveman Cloud",
+        "caveman-setup": "needs Caveman Cloud",
+        "caveman-learn": "acts on a Caveman Cloud learn report",
+        "cavecrew": "its subagents ship outside the skill folder",
+        "caveman-help": "reference card for the plugin commands"
+      },
+      "note": "plugins/caveman/skills holds mirror copies of the same skills."
+    },
+    {
+      "n": 8,
+      "input": "github.com/rtk-ai/rtk",
+      "decision": "resource",
+      "resources": [
+        "rtk"
+      ],
+      "note": "Its .claude/skills are for RTK maintainers. Default build is Apache-2.0 + BUSL-1.1; rtk-oss is Apache-2.0."
+    },
+    {
+      "n": 9,
+      "input": "github.com/DietrichGebert/ponytail",
+      "decision": "vendored",
+      "repo": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "skills": [
+        "engineering-ops/ponytail",
+        "engineering-ops/ponytail-audit",
+        "engineering-ops/ponytail-review",
+        "engineering-ops/ponytail-debt"
+      ],
+      "excluded": {
+        "ponytail-gain": "displays the project benchmark",
+        "ponytail-help": "reference card"
+      },
+      "note": ".openclaw/skills holds mirror copies."
+    },
+    {
+      "n": 10,
+      "input": "github.com/headroomlabs-ai/headroom",
+      "decision": "vendored",
+      "repo": "headroomlabs-ai/headroom",
+      "commit": "6f1cd68a7dc24fc66600a1e6057784edd35b1c70",
+      "license": "Apache-2.0",
+      "skills": [
+        "orchestrator/headroom"
+      ],
+      "resources": [
+        "headroom"
+      ]
+    },
+    {
+      "n": 11,
+      "input": "github.com/colbymchenry/codegraph",
+      "decision": "resource",
+      "resources": [
+        "codegraph"
+      ],
+      "note": "Its .claude/skills are for CodeGraph maintainers."
+    },
+    {
+      "n": 12,
+      "input": "github.com/oraios/serena",
+      "decision": "duplicate",
+      "of": [
+        "resource:serena"
+      ],
+      "note": "Already catalogued in agent-workflows."
+    },
+    {
+      "n": 13,
+      "input": "github.com/microsoft/TokenEconomizer",
+      "decision": "resource",
+      "resources": [
+        "tokeneconomizer"
+      ],
+      "note": "Its five skills only work with the plugin installed."
+    },
+    {
+      "n": 14,
+      "input": "github.com/toon-format/toon",
+      "decision": "resource",
+      "resources": [
+        "toon"
+      ]
+    },
+    {
+      "n": 15,
+      "input": "github.com/microsoft/markitdown",
+      "decision": "resource",
+      "resources": [
+        "markitdown"
+      ]
+    },
+    {
+      "n": 16,
+      "input": "github.com/ccusage/ccusage",
+      "decision": "resource",
+      "resources": [
+        "ccusage"
+      ],
+      "note": "Its .agents/skills are for ccusage maintainers."
+    },
+    {
+      "n": 17,
+      "input": "github.com/kaomei/stickman-video-director",
+      "decision": "resource",
+      "resources": [
+        "stickman-video-director"
+      ],
+      "note": "MIT, but about 580 MB of bundled assets; too large to vendor."
+    },
+    {
+      "n": 18,
+      "input": "github.com/krishnagoswami52/stickman-skill",
+      "decision": "vendored",
+      "repo": "krishnagoswami52/stickman-skill",
+      "commit": "d3f9321971f81c36de1834503eb1e3c1747a61d8",
+      "license": "MIT",
+      "skills": [
+        "media/stickman"
+      ]
+    },
+    {
+      "n": 19,
+      "input": "github.com/mromidev/claude-animated-shorts",
+      "decision": "vendored",
+      "repo": "mromidev/claude-animated-shorts",
+      "commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "license": "MIT",
+      "skills": [
+        "media/cartoon-3d-short"
+      ],
+      "note": "SKILL.md is at the repository root."
+    },
+    {
+      "n": 20,
+      "input": "prompt-motion.com",
+      "decision": "resource",
+      "resources": [
+        "prompt-motion"
+      ]
+    },
+    {
+      "n": 21,
+      "input": "github.com/heygen-com/hyperframes",
+      "decision": "repinned",
+      "repo": "heygen-com/hyperframes",
+      "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+      "license": "Apache-2.0",
+      "skills": [
+        "media/hyperframes",
+        "media/hyperframes-cli",
+        "media/hyperframes-registry",
+        "media/media-use"
+      ],
+      "of": [
+        "resource:hyperframes"
+      ],
+      "note": "The four local copies were byte-identical (219 files, modes included) to this upstream commit and were re-pinned from local-agent-skills to upstream."
+    },
+    {
+      "n": 22,
+      "input": "aiforui.dev/skills/animate",
+      "decision": "duplicate",
+      "of": [
+        "skill:ui-ux/animate"
+      ],
+      "note": "The page installs emilkowalski/skills --skill animate, already vendored."
+    },
+    {
+      "n": 23,
+      "input": "designbookmark.com/motion",
+      "decision": "resource",
+      "resources": [
+        "designbookmark-motion"
+      ]
+    },
+    {
+      "n": 24,
+      "input": "github.com/remotion-dev/skills",
+      "decision": "duplicate",
+      "of": [
+        "resource:remotion-skills"
+      ],
+      "note": "14 federated entries exist; the repository has no license file, so they stay link-only."
+    },
+    {
+      "n": 25,
+      "input": "github.com/EL4CTEO/blender-skills",
+      "decision": "vendored",
+      "repo": "EL4CTEO/blender-skills",
+      "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+      "license": "MIT",
+      "skills": [
+        "3d-games/blender-addon-development",
+        "3d-games/blender-animation",
+        "3d-games/blender-asset-qa",
+        "3d-games/blender-character-rigging",
+        "3d-games/blender-clothing",
+        "3d-games/blender-core",
+        "3d-games/blender-environment-kits",
+        "3d-games/blender-export-pipelines",
+        "3d-games/blender-facial-shapekeys",
+        "3d-games/blender-game-optimization",
+        "3d-games/blender-geometry-nodes",
+        "3d-games/blender-hair-grooming",
+        "3d-games/blender-hardsurface-modeling",
+        "3d-games/blender-lighting-lookdev",
+        "3d-games/blender-pbr-materials",
+        "3d-games/blender-pipeline-automation",
+        "3d-games/blender-rendering",
+        "3d-games/blender-retopology-uv",
+        "3d-games/blender-scene-setup",
+        "3d-games/blender-sculpting",
+        "3d-games/blender-simulation",
+        "3d-games/blender-stylized-npr",
+        "3d-games/blender-texture-baking",
+        "3d-games/blender-texturing",
+        "3d-games/blender-time-of-day",
+        "3d-games/blender-video-editing",
+        "3d-games/blender-weather-fx",
+        "3d-games/blender-workflow-recipes"
+      ]
+    },
+    {
+      "n": 26,
+      "input": "github.com/motiondivision/motion",
+      "decision": "duplicate",
+      "of": [
+        "resource:motion"
+      ],
+      "note": "Source repository added to the existing motion.dev entry."
+    },
+    {
+      "n": 27,
+      "input": "github.com/motion-canvas/motion-canvas",
+      "decision": "duplicate",
+      "of": [
+        "resource:motion-canvas"
+      ],
+      "note": "Source repository added to the existing entry."
+    },
+    {
+      "n": 28,
+      "input": "uipeak.io",
+      "decision": "resource",
+      "resources": [
+        "uipeak"
+      ]
+    },
+    {
+      "n": 29,
+      "input": "https://echo-ui.com/",
+      "decision": "resource",
+      "resources": [
+        "echo-ui"
+      ]
+    },
+    {
+      "n": 30,
+      "input": "https://github.com/finktheartist/cockpit-ui",
+      "decision": "vendored",
+      "repo": "finktheartist/cockpit-ui",
+      "commit": "415c763b80dcd4dabd2ca26abe82df4896d52975",
+      "license": "MIT",
+      "skills": [
+        "ui-ux/cockpit-ui"
+      ],
+      "note": "Gallery cockpit-ui-kit.vercel.app is the same project."
+    },
+    {
+      "n": 31,
+      "input": "https://github.com/finktheartist/pinball-ui",
+      "decision": "vendored",
+      "repo": "finktheartist/pinball-ui",
+      "commit": "d66f222241762b299ec7833d702ee96a8acb59a2",
+      "license": "MIT",
+      "skills": [
+        "ui-ux/pinball-ui"
+      ],
+      "note": "Gallery pinball-ui.vercel.app is the same project."
+    },
+    {
+      "n": 32,
+      "input": "https://github.com/finktheartist/rubber-hose-ui",
+      "decision": "vendored",
+      "repo": "finktheartist/rubber-hose-ui",
+      "commit": "e1f52997ceb4752449deb145b35fa62d5cdd4caa",
+      "license": "MIT",
+      "skills": [
+        "ui-ux/rubber-hose-ui"
+      ],
+      "note": "Gallery rubber-hose-ui.vercel.app is the same project."
+    },
+    {
+      "n": 33,
+      "input": "https://github.com/nutlope/hallmark",
+      "decision": "vendored",
+      "repo": "nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "skills": [
+        "ui-ux/hallmark"
+      ],
+      "note": "usehallmark.com is the same project."
+    },
+    {
+      "n": 34,
+      "input": "https://github.com/lucasmarkes/hairline",
+      "decision": "vendored",
+      "repo": "lucasmarkes/hairline",
+      "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "license": "MIT",
+      "skills": [
+        "ui-ux/hairline-create",
+        "ui-ux/hairline-adopt"
+      ]
+    },
+    {
+      "n": 35,
+      "input": "https://github.com/heydamir/unslop",
+      "decision": "vendored",
+      "repo": "heydamir/unslop",
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "license": "CC-BY-4.0",
+      "skills": [
+        "ui-ux/unslop"
+      ],
+      "note": "A different project, mohamedabdallah-14/unslop, shares the name and stays a separate federated entry."
+    },
+    {
+      "n": 36,
+      "input": "https://github.com/affaan-m/ECC",
+      "decision": "pending",
+      "repo": "affaan-m/ECC",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "license": "MIT",
+      "note": "328 unique skills. Reviewed subset to be vendored; the rest indexed link-only."
+    }
+  ]
+}

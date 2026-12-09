@@ -118,7 +118,7 @@ From a checkout, use knackhound find-motion "<visual brief>" and knackhound get-
 
 ## Compose a motion graphics video
 
-- compose (artifact): https://github.com/heygen-com/hyperframes (free). Build the requested timed composition from the brief, footage and assets. Inspect rendered frames and play the final export to check timing, text and audio.
+- compose (artifact): media/hyperframes · https://github.com/heygen-com/hyperframes (free). Inspect rendered frames and play the final export to check timing, text and audio.
 
 ## Create a generative artwork
 

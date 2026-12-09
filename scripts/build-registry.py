@@ -57,6 +57,7 @@ CATEGORY_TITLES = {
     "automation-scraping": "Automation, Scraping & Leads",
     "media-video": "Media, Video & Generative Art",
     "learning-reference": "Learning & Reference",
+    "agent-efficiency": "Agent Efficiency: Tokens, Context & Cost",
 }
 
 

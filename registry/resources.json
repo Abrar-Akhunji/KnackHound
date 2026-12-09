@@ -1,8 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-11-17",
-  "count": 168,
+  "count": 186,
   "categories": [
+    {
+      "id": "agent-efficiency",
+      "name": "Agent Efficiency: Tokens, Context & Cost",
+      "path": "resources/agent-efficiency.json",
+      "count": 7
+    },
     {
       "id": "agent-workflows",
       "name": "Agent Workflows & Skill Ecosystems",
@@ -31,7 +37,7 @@
       "id": "design-ui",
       "name": "Design, UI & Motion",
       "path": "resources/design-ui.json",
-      "count": 27
+      "count": 36
     },
     {
       "id": "frontend",
@@ -49,7 +55,7 @@
       "id": "media-video",
       "name": "Media, Video & Generative Art",
       "path": "resources/media-video.json",
-      "count": 10
+      "count": 12
     },
     {
       "id": "mobile",
@@ -71,6 +77,156 @@
     }
   ],
   "resources": [
+    {
+      "id": "rtk",
+      "name": "RTK",
+      "url": "https://github.com/rtk-ai/rtk",
+      "type": "cli-tool",
+      "pricing": "free",
+      "license": "Apache-2.0 (rtk-oss edition); default build Apache-2.0 + BUSL-1.1",
+      "description": "CLI proxy that compresses test runs, diffs, logs and build output before a coding agent reads them, across 100+ commands.",
+      "why": "Cuts command-output tokens without changing how the agent works; rtk gain reports what was saved. The oss edition is pure Apache-2.0.",
+      "install": "brew install rtk-ai/tap/rtk-oss",
+      "tags": [
+        "tokens",
+        "context",
+        "cli",
+        "compression",
+        "coding-agents"
+      ],
+      "verification": "README and editions table read at commit 15bbde2.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "type": "context-tool",
+      "pricing": "free",
+      "license": "Apache-2.0",
+      "description": "Python and TypeScript library that compresses tool outputs, logs, RAG chunks, files and chat history before they reach the model.",
+      "why": "Fewer input tokens for agents that read large tool results; the repository reports 21 to 57% savings on its own agent scenarios. Pairs with the vendored orchestrator/headroom skill.",
+      "install": "pip install headroom-ai",
+      "tags": [
+        "tokens",
+        "context",
+        "compression",
+        "rag",
+        "python",
+        "typescript"
+      ],
+      "verification": "README read at commit 6f1cd68; savings figures are the project's own.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "toon",
+      "name": "TOON (Token-Oriented Object Notation)",
+      "url": "https://github.com/toon-format/toon",
+      "type": "data-format",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "A compact, human-readable encoding of JSON data designed for LLM prompts, with TypeScript library and CLI.",
+      "why": "Sends structured data to a model in fewer tokens than JSON, especially uniform arrays of objects.",
+      "install": "npm install @toon-format/toon",
+      "tags": [
+        "tokens",
+        "json",
+        "prompt-format",
+        "llm-input"
+      ],
+      "verification": "README read at commit ea46390.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "url": "https://github.com/microsoft/markitdown",
+      "type": "conversion-tool",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Microsoft Python utility that converts PDF, Word, PowerPoint, Excel, images, audio, HTML and more into Markdown for LLM pipelines.",
+      "why": "Turns office files into clean Markdown an agent can read cheaply. It reads with the privileges of the current process, so sanitize untrusted inputs.",
+      "install": "pip install 'markitdown[pdf, docx, pptx]'",
+      "tags": [
+        "markdown",
+        "pdf",
+        "docx",
+        "pptx",
+        "conversion",
+        "documents",
+        "llm-input"
+      ],
+      "verification": "README read at commit 06dd724.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "ccusage",
+      "name": "ccusage",
+      "url": "https://github.com/ccusage/ccusage",
+      "type": "cli-tool",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Command-line reports of token usage and cost for Claude Code and other coding agents, from local session logs.",
+      "why": "Shows where agent spend goes by day, session and model before you try to reduce it.",
+      "install": "npx ccusage@latest",
+      "tags": [
+        "usage",
+        "cost",
+        "tokens",
+        "claude-code",
+        "reports"
+      ],
+      "verification": "README read at commit 7d76e68.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "codegraph",
+      "name": "CodeGraph",
+      "url": "https://github.com/colbymchenry/codegraph",
+      "type": "mcp-server",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Semantic code-intelligence graph for coding agents (Claude Code, Cursor, Codex, Gemini and others), installed as a CLI and MCP server.",
+      "why": "Gives an agent symbol and relationship lookups instead of repeated file reads, which saves context on large repositories.",
+      "install": "npm install -g @colbymchenry/codegraph",
+      "tags": [
+        "code-intelligence",
+        "mcp",
+        "context",
+        "graph",
+        "coding-agents"
+      ],
+      "verification": "README read at commit 8130bbe.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
+    {
+      "id": "tokeneconomizer",
+      "name": "TokenEconomizer",
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "type": "agent-plugin",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Microsoft research plugin for Claude Code and Codex that learns repository facts, prunes unused tools and guards against loops to lower agent cost.",
+      "why": "Experience-driven cost control without changing the model. Its bundled skills only work with the plugin installed, so it is listed here rather than vendored.",
+      "install": "claude plugin install tokeneconomizer@tokeneconomizer",
+      "tags": [
+        "tokens",
+        "cost",
+        "plugin",
+        "claude-code",
+        "codex",
+        "research"
+      ],
+      "verification": "README and plugin skills read at commit 7993da5.",
+      "verifiedAt": "2026-12-09",
+      "category": "agent-efficiency"
+    },
     {
       "id": "skills-sh",
       "name": "skills.sh",
@@ -1337,6 +1493,7 @@
       "id": "motion",
       "name": "Motion",
       "url": "https://motion.dev/",
+      "repo": "https://github.com/motiondivision/motion",
       "type": "animation-library",
       "pricing": "free",
       "license": "MIT",
@@ -1700,6 +1857,187 @@
         "naming",
         "design-system"
       ],
+      "category": "design-ui"
+    },
+    {
+      "id": "footer-design",
+      "name": "Footer",
+      "url": "https://www.footer.design/",
+      "type": "inspiration-gallery",
+      "pricing": "free",
+      "license": "Showcased designs belong to their owners; linked only",
+      "description": "Curated gallery of website footer designs, sortable by type and style.",
+      "why": "Reference real footers before designing one, instead of the default four-column layout.",
+      "tags": [
+        "inspiration",
+        "footer",
+        "web-design",
+        "gallery"
+      ],
+      "verification": "Home page fetched; footer.design redirects to www.footer.design.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "navbar-gallery",
+      "name": "Navbar Gallery",
+      "url": "https://navbar.gallery/",
+      "type": "inspiration-gallery",
+      "pricing": "free",
+      "license": "Showcased designs belong to their owners; linked only",
+      "description": "Collection of website navbar designs, filterable by industry, type and style, including mobile navigation.",
+      "why": "Concrete navigation patterns to compare before building a header.",
+      "tags": [
+        "inspiration",
+        "navbar",
+        "navigation",
+        "web-design",
+        "gallery"
+      ],
+      "verification": "Home page fetched.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "cosmos",
+      "name": "Cosmos",
+      "url": "https://www.cosmos.so/",
+      "type": "inspiration-board",
+      "pricing": "free",
+      "license": "Saved images belong to their owners; linked only",
+      "description": "Visual inspiration board for collecting and searching images by subject and color, with web and mobile apps.",
+      "why": "Build a moodboard for a brand or art direction before design work starts.",
+      "tags": [
+        "inspiration",
+        "moodboard",
+        "images",
+        "art-direction"
+      ],
+      "verification": "Home page fetched; \"Join Cosmos for free\".",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "godly",
+      "name": "Godly",
+      "url": "https://godly.design/",
+      "type": "inspiration-gallery",
+      "pricing": "free",
+      "license": "Showcased designs belong to their owners; linked only",
+      "description": "Curated gallery of standout web, app, UI and visual design, with sections for heroes, CTAs, footers, logos and OG images.",
+      "why": "High-bar references for ambitious landing pages. godly.website now redirects elsewhere; this is the current address.",
+      "tags": [
+        "inspiration",
+        "web-design",
+        "landing-page",
+        "gallery"
+      ],
+      "verification": "Home page fetched at godly.design.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "refero",
+      "name": "Refero",
+      "url": "https://refero.design/",
+      "type": "design-reference-library",
+      "pricing": "freemium",
+      "license": "commercial; linked only",
+      "description": "Large library of real web and iOS product screens, flows and UI patterns with search, plus a Figma plugin and an MCP server.",
+      "why": "Agents can pull real product references through the Refero MCP (refero.design/mcp). The free plan covers a limited library; paid plans are quarterly, annual or lifetime.",
+      "tags": [
+        "inspiration",
+        "ui-patterns",
+        "flows",
+        "mcp",
+        "figma",
+        "ios",
+        "web"
+      ],
+      "verification": "Home and pricing pages rendered in a browser.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "uipeak",
+      "name": "UI Peak",
+      "url": "https://uipeak.io/",
+      "type": "component-library",
+      "pricing": "freemium",
+      "license": "not stated; check before reuse",
+      "description": "Shader, spring and physics-driven UI components with code to copy; a Pro tier is in early access.",
+      "why": "Ready motion-heavy components when an interface needs tactile, animated detail.",
+      "tags": [
+        "components",
+        "animation",
+        "shaders",
+        "physics",
+        "motion"
+      ],
+      "verification": "Home page fetched; no pricing page published yet.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "tweakit",
+      "name": "Tweakit",
+      "url": "https://tweakit.ai/en/",
+      "type": "asset-library",
+      "pricing": "freemium",
+      "license": "per Tweakit terms; check before reuse",
+      "description": "Customizable animated buttons, progress indicators, galleries and interactive backgrounds downloadable as code, plus free stock images and GIFs.",
+      "why": "Fast animated assets for a site. Free plan is 10 credits a day; Creator is $15 a month.",
+      "tags": [
+        "assets",
+        "animation",
+        "components",
+        "images",
+        "backgrounds"
+      ],
+      "verification": "Home and pricing pages fetched.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "designbookmark-motion",
+      "name": "DesignBookmark Motion",
+      "url": "https://designbookmark.com/motion",
+      "type": "component-library",
+      "pricing": "freemium",
+      "license": "per DesignBookmark terms; linked only",
+      "description": "Animated UI components, each with a prompt to paste into Claude or Codex to rebuild it in your stack; some components are Pro only.",
+      "why": "Agent-ready motion components with copyable prompts. Prompts are linked, not copied into KnackHound.",
+      "tags": [
+        "animation",
+        "components",
+        "prompts",
+        "motion",
+        "claude",
+        "codex"
+      ],
+      "verification": "Page rendered in a browser.",
+      "verifiedAt": "2026-12-09",
+      "category": "design-ui"
+    },
+    {
+      "id": "echo-ui",
+      "name": "Echo UI",
+      "url": "https://echo-ui.com/",
+      "type": "design-system",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Tactile React component library and design system with an agent plugin for Claude, Codex and ChatGPT, accessible to WCAG 2.2 AA. Source: github.com/NourMtir0722/echo-ui.",
+      "why": "Keeps an agent on-brand with components that press, click and move, installed with a CLI.",
+      "install": "npx echo-ui-cli init",
+      "tags": [
+        "react",
+        "design-system",
+        "components",
+        "agent-plugin",
+        "accessibility"
+      ],
+      "verification": "Home page and repository README read; MIT license confirmed.",
+      "verifiedAt": "2026-12-09",
       "category": "design-ui"
     },
     {
@@ -2128,6 +2466,7 @@
       "id": "motion-canvas",
       "name": "Motion Canvas",
       "url": "https://motioncanvas.io/",
+      "repo": "https://github.com/motion-canvas/motion-canvas",
       "type": "animation-tool",
       "pricing": "free",
       "license": "MIT",
@@ -2288,6 +2627,47 @@
         "video",
         "subtitles"
       ],
+      "category": "media-video"
+    },
+    {
+      "id": "prompt-motion",
+      "name": "Prompt Motion",
+      "url": "https://prompt-motion.com/",
+      "type": "prompt-archive",
+      "pricing": "freemium",
+      "license": "Prompts belong to their creators; linked with attribution",
+      "description": "Library of 244 motion-graphics videos made with Claude, each with the prompt or skill behind it and a link to the creator.",
+      "why": "Proven prompts and skills for motion videos. The site says prompts may be copied and changed; KnackHound links rather than copies them. A Pro tier is on a waitlist.",
+      "tags": [
+        "motion",
+        "video",
+        "prompts",
+        "claude",
+        "motion-graphics"
+      ],
+      "verification": "Home page rendered in a browser; FAQ text read.",
+      "verifiedAt": "2026-12-09",
+      "category": "media-video"
+    },
+    {
+      "id": "stickman-video-director",
+      "name": "Stickman Video Director",
+      "url": "https://github.com/kaomei/stickman-video-director",
+      "type": "skill-library",
+      "pricing": "free",
+      "license": "MIT",
+      "description": "Agent skill that turns a topic, article or script into a finished stickman animation for explainers and faceless YouTube, Shorts or TikTok channels, in many visual styles.",
+      "why": "A full stickman video pipeline. At about 580 MB of bundled assets it is too large to vendor, so it is linked; media/stickman is the vendored alternative.",
+      "tags": [
+        "stickman",
+        "video",
+        "animation",
+        "youtube",
+        "shorts",
+        "skill"
+      ],
+      "verification": "Repository cloned at commit f7604b4; MIT license read.",
+      "verifiedAt": "2026-12-09",
       "category": "media-video"
     },
     {

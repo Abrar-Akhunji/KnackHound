@@ -82,7 +82,7 @@ Errors include full registry/source drift, missing directories or entry points, 
 
 Warnings: unverified or missing license, skill without frontmatter, duplicate upstream name handled by `displayName`, missing resource metadata.
 
-Warnings are disclosed, not suppressed. The <!--count:unverified-->53<!--/count--> unverified licenses are catalogued in `THIRD_PARTY_NOTICES.md`.
+Warnings are disclosed, not suppressed. The <!--count:unverified-->49<!--/count--> unverified licenses are catalogued in `THIRD_PARTY_NOTICES.md`.
 
 ## 7. Multi-agent entry points
 

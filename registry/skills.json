@@ -4339,16 +4339,22 @@
       "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
       "descriptionSource": "frontmatter",
       "frontmatter": true,
-      "license": "unverified",
-      "licenseDetail": "local copy without a declared license",
-      "origin": "local-agent-skills",
-      "upstream": null,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/hyperframes",
+        "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+        "ref": "688229314fb219c4317351c25483ecc3c56a519b"
+      },
       "featured": true,
       "capabilities": [
         "references",
         "scripts"
       ],
-      "files": 78,
+      "files": 79,
       "displayName": "hyperframes"
     },
     {
@@ -4359,16 +4365,22 @@
       "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.",
       "descriptionSource": "frontmatter",
       "frontmatter": true,
-      "license": "unverified",
-      "licenseDetail": "local copy without a declared license",
-      "origin": "local-agent-skills",
-      "upstream": null,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/media-use",
+        "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+        "ref": "688229314fb219c4317351c25483ecc3c56a519b"
+      },
       "featured": true,
       "capabilities": [
         "references",
         "scripts"
       ],
-      "files": 117,
+      "files": 118,
       "displayName": "media-use"
     },
     {
@@ -4444,15 +4456,21 @@
       "description": "The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures.",
       "descriptionSource": "frontmatter",
       "frontmatter": true,
-      "license": "unverified",
-      "licenseDetail": "local copy without a declared license",
-      "origin": "local-agent-skills",
-      "upstream": null,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/hyperframes-cli",
+        "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+        "ref": "688229314fb219c4317351c25483ecc3c56a519b"
+      },
       "featured": false,
       "capabilities": [
         "references"
       ],
-      "files": 14,
+      "files": 15,
       "displayName": "hyperframes-cli"
     },
     {
@@ -4463,15 +4481,21 @@
       "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
       "descriptionSource": "frontmatter",
       "frontmatter": true,
-      "license": "unverified",
-      "licenseDetail": "local copy without a declared license",
-      "origin": "local-agent-skills",
-      "upstream": null,
+      "license": "Apache-2.0",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/hyperframes-registry",
+        "commit": "688229314fb219c4317351c25483ecc3c56a519b",
+        "ref": "688229314fb219c4317351c25483ecc3c56a519b"
+      },
       "featured": false,
       "capabilities": [
         "references"
       ],
-      "files": 14,
+      "files": 15,
       "displayName": "hyperframes-registry"
     },
     {

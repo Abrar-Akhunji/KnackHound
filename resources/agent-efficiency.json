@@ -1,0 +1,145 @@
+[
+  {
+    "id": "rtk",
+    "name": "RTK",
+    "url": "https://github.com/rtk-ai/rtk",
+    "type": "cli-tool",
+    "pricing": "free",
+    "license": "Apache-2.0 (rtk-oss edition); default build Apache-2.0 + BUSL-1.1",
+    "description": "CLI proxy that compresses test runs, diffs, logs and build output before a coding agent reads them, across 100+ commands.",
+    "why": "Cuts command-output tokens without changing how the agent works; rtk gain reports what was saved. The oss edition is pure Apache-2.0.",
+    "install": "brew install rtk-ai/tap/rtk-oss",
+    "tags": [
+      "tokens",
+      "context",
+      "cli",
+      "compression",
+      "coding-agents"
+    ],
+    "verification": "README and editions table read at commit 15bbde2.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "headroom",
+    "name": "Headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "type": "context-tool",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "description": "Python and TypeScript library that compresses tool outputs, logs, RAG chunks, files and chat history before they reach the model.",
+    "why": "Fewer input tokens for agents that read large tool results; the repository reports 21 to 57% savings on its own agent scenarios. Pairs with the vendored orchestrator/headroom skill.",
+    "install": "pip install headroom-ai",
+    "tags": [
+      "tokens",
+      "context",
+      "compression",
+      "rag",
+      "python",
+      "typescript"
+    ],
+    "verification": "README read at commit 6f1cd68; savings figures are the project's own.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "toon",
+    "name": "TOON (Token-Oriented Object Notation)",
+    "url": "https://github.com/toon-format/toon",
+    "type": "data-format",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "A compact, human-readable encoding of JSON data designed for LLM prompts, with TypeScript library and CLI.",
+    "why": "Sends structured data to a model in fewer tokens than JSON, especially uniform arrays of objects.",
+    "install": "npm install @toon-format/toon",
+    "tags": [
+      "tokens",
+      "json",
+      "prompt-format",
+      "llm-input"
+    ],
+    "verification": "README read at commit ea46390.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "markitdown",
+    "name": "MarkItDown",
+    "url": "https://github.com/microsoft/markitdown",
+    "type": "conversion-tool",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "Microsoft Python utility that converts PDF, Word, PowerPoint, Excel, images, audio, HTML and more into Markdown for LLM pipelines.",
+    "why": "Turns office files into clean Markdown an agent can read cheaply. It reads with the privileges of the current process, so sanitize untrusted inputs.",
+    "install": "pip install 'markitdown[pdf, docx, pptx]'",
+    "tags": [
+      "markdown",
+      "pdf",
+      "docx",
+      "pptx",
+      "conversion",
+      "documents",
+      "llm-input"
+    ],
+    "verification": "README read at commit 06dd724.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "ccusage",
+    "name": "ccusage",
+    "url": "https://github.com/ccusage/ccusage",
+    "type": "cli-tool",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "Command-line reports of token usage and cost for Claude Code and other coding agents, from local session logs.",
+    "why": "Shows where agent spend goes by day, session and model before you try to reduce it.",
+    "install": "npx ccusage@latest",
+    "tags": [
+      "usage",
+      "cost",
+      "tokens",
+      "claude-code",
+      "reports"
+    ],
+    "verification": "README read at commit 7d76e68.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "codegraph",
+    "name": "CodeGraph",
+    "url": "https://github.com/colbymchenry/codegraph",
+    "type": "mcp-server",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "Semantic code-intelligence graph for coding agents (Claude Code, Cursor, Codex, Gemini and others), installed as a CLI and MCP server.",
+    "why": "Gives an agent symbol and relationship lookups instead of repeated file reads, which saves context on large repositories.",
+    "install": "npm install -g @colbymchenry/codegraph",
+    "tags": [
+      "code-intelligence",
+      "mcp",
+      "context",
+      "graph",
+      "coding-agents"
+    ],
+    "verification": "README read at commit 8130bbe.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "tokeneconomizer",
+    "name": "TokenEconomizer",
+    "url": "https://github.com/microsoft/TokenEconomizer",
+    "type": "agent-plugin",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "Microsoft research plugin for Claude Code and Codex that learns repository facts, prunes unused tools and guards against loops to lower agent cost.",
+    "why": "Experience-driven cost control without changing the model. Its bundled skills only work with the plugin installed, so it is listed here rather than vendored.",
+    "install": "claude plugin install tokeneconomizer@tokeneconomizer",
+    "tags": [
+      "tokens",
+      "cost",
+      "plugin",
+      "claude-code",
+      "codex",
+      "research"
+    ],
+    "verification": "README and plugin skills read at commit 7993da5.",
+    "verifiedAt": "2026-12-09"
+  }
+]

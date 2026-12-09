@@ -3,6 +3,7 @@
     "id": "motion-canvas",
     "name": "Motion Canvas",
     "url": "https://motioncanvas.io/",
+    "repo": "https://github.com/motion-canvas/motion-canvas",
     "type": "animation-tool",
     "pricing": "free",
     "license": "MIT",
@@ -129,5 +130,31 @@
       "video",
       "subtitles"
     ]
+  },
+  {
+    "id": "prompt-motion",
+    "name": "Prompt Motion",
+    "url": "https://prompt-motion.com/",
+    "type": "prompt-archive",
+    "pricing": "freemium",
+    "license": "Prompts belong to their creators; linked with attribution",
+    "description": "Library of 244 motion-graphics videos made with Claude, each with the prompt or skill behind it and a link to the creator.",
+    "why": "Proven prompts and skills for motion videos. The site says prompts may be copied and changed; KnackHound links rather than copies them. A Pro tier is on a waitlist.",
+    "tags": ["motion", "video", "prompts", "claude", "motion-graphics"],
+    "verification": "Home page rendered in a browser; FAQ text read.",
+    "verifiedAt": "2026-12-09"
+  },
+  {
+    "id": "stickman-video-director",
+    "name": "Stickman Video Director",
+    "url": "https://github.com/kaomei/stickman-video-director",
+    "type": "skill-library",
+    "pricing": "free",
+    "license": "MIT",
+    "description": "Agent skill that turns a topic, article or script into a finished stickman animation for explainers and faceless YouTube, Shorts or TikTok channels, in many visual styles.",
+    "why": "A full stickman video pipeline. At about 580 MB of bundled assets it is too large to vendor, so it is linked; media/stickman is the vendored alternative.",
+    "tags": ["stickman", "video", "animation", "youtube", "shorts", "skill"],
+    "verification": "Repository cloned at commit f7604b4; MIT license read.",
+    "verifiedAt": "2026-12-09"
   }
 ]

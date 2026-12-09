@@ -52,6 +52,7 @@ Notes:
 | `resources/automation-scraping.json` | `automation-scraping` | Browser automation, scraping, lead generation |
 | `resources/media-video.json` | `media-video` | Video tooling, motion, generative media |
 | `resources/learning-reference.json` | `learning-reference` | Curated learning paths and reference material |
+| `resources/agent-efficiency.json` | `agent-efficiency` | Token, context and cost tools for coding agents |
 
 To add a category, create the JSON file and add its ID and title to the `CATEGORY_TITLES` map in `scripts/build-registry.py` if a nicer title than the filename is needed.
 

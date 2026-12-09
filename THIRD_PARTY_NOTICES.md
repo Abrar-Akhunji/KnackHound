@@ -7,7 +7,7 @@ Each upstream skill keeps its exact source files and executable bits. Its `SOURC
 
 The repository-level MIT license in `LICENSE` covers the original work in this repository (curation, registry, CLI, documentation). It does not relicense vendored third-party content.
 
-## Vendored upstream projects (31)
+## Vendored upstream projects (32)
 
 ### [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
 
@@ -80,6 +80,12 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - License: CC-BY-4.0
 - Vendored commit: `8091f22aaf303843caf45528541f746b4767e3de`
 - Skills: `ui-ux/unslop`
+
+### [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+
+- License: Apache-2.0
+- Vendored commit: `688229314fb219c4317351c25483ecc3c56a519b`
+- Skills: `media/hyperframes`, `media/media-use`, `media/hyperframes-cli`, `media/hyperframes-registry`
 
 ### [ibelick/ui-skills](https://github.com/ibelick/ui-skills)
 
@@ -229,10 +235,6 @@ These entries are legacy local copies, local installations, or attributed page e
 | `frontend/threejs-fundamentals` | unverified | local-agent-skills | local copy without a declared license |
 | `frontend/threejs-interaction` | unverified | local-agent-skills | local copy without a declared license |
 | `media/canvas` | unverified | local-agent-skills | local copy without a declared license |
-| `media/hyperframes` | unverified | local-agent-skills | local copy without a declared license |
-| `media/hyperframes-cli` | unverified | local-agent-skills | local copy without a declared license |
-| `media/hyperframes-registry` | unverified | local-agent-skills | local copy without a declared license |
-| `media/media-use` | unverified | local-agent-skills | local copy without a declared license |
 | `media/motion-reel` | unverified | local-agent-skills | local copy without a declared license |
 | `media/visualize` | unverified | local-agent-skills | local copy without a declared license |
 | `mobile/flutter-architecture` | unverified | local-original | user-authored or locally installed, no declared license |
