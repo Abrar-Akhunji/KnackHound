@@ -187,12 +187,14 @@ What exists: `report_outcome` (opt-in, consent required, scrubbed brief), `scrip
 
 ## 5. Open decisions
 
-See section 6 of the chat message that accompanies this plan. They are tracked here once answered:
+Answered by the maintainer on 9 December 2026:
 
 | # | Decision | Answer |
 | :--- | :--- | :--- |
-| 1 | Use the skills.sh sitemap for discovery | pending |
-| 2 | How to admit skills whose only license is at repo root | pending |
-| 3 | What find_kit says when nothing verified fits | pending |
-| 4 | Feedback sink and gap counters | pending |
-| 5 | ECC: all 328 skills, or a reviewed subset | pending |
+| 1 | Use the skills.sh sitemap for discovery | **Yes, sitemap only.** No `/api/` or `/search`. Content from GitHub, own license gate. |
+| 2 | How to admit skills whose only license is at repo root | **Curated vendoring** for the supplied list: hand review, pinned in `import-manifest.json`, scripts and notices copied byte-for-byte. Bulk ingestion keeps the strict skill-directory policy. |
+| 3 | What find_kit says when nothing verified fits | **Best effort, labeled.** Never an empty card. Closest matches marked as not verified for the task, plus one clarifying question where useful. |
+| 4 | Feedback sink and gap counters | **Vercel Blob plus anonymous counters** on the knackhound.vercel.app project. Daily counts of no_match and partial by domain, with no brief text and no IP. Privacy docs are updated first. |
+| 5 | ECC: all 328 skills, or a reviewed subset | **Reviewed subset.** Vendor only ECC skills that fill a real gap and are not copies (about 60 to 120). Index the rest as link-only federated entries. |
+| 6 | New domains | **The nine in Phase 2**, unchanged. |
+| 7 | Scope of work | **All phases, 0 to 6, in order.** Stop only for a new decision, a failed check, or an environment change. |
