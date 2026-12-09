@@ -137,6 +137,10 @@ These come from `AGENTS.md` and `docs/SOURCES.md`, and the plan does not bend th
 3. Map federated entries to the new domains in `lib/atlas-taxonomy.js`, using description and tag rules plus nearest-domain embedding, and check the mapping on a sample by hand.
 4. Add `intent.domain` and new `actions` values (`career`, `legal-review`, `study`, `finance`, `office-doc`, `research`, `3d`, `marketing`) to the intent contract, so a host agent can say what kind of task it is.
 
+   *Done as `intent.domain` only.* `actions` is an enum of curated workflow IDs in `workflows/routes.json`, and each value needs a workflow behind it. The new task kinds are domains, so the host agent names the domain (`careers-writing`, `legal-compliance` and so on) and Phase 4 routes on it.
+
+**Phase 2 status (2026-12-09).** Six of the new domains have curated skills: careers-writing, business-finance, legal-compliance, research-science, office-productivity and marketing-sales. education-learning and health-lifestyle are valid task domains in the intent contract, but the registry gets them only when Phase 3 brings skills. The rules in `lib/atlas-taxonomy.js` read only an entry's title and description, never its body, and an existing domain keeps any tie. 279 federated entries moved, and only their `domain` field changed. A hand check of 50 random moves found 45 correct, 3 wrong (passing mentions of "legal" or GDPR) and 2 borderline. No resource category was added, because no life or work resources exist yet.
+
 ### Phase 3: broader ingestion, with checks
 
 1. **Git adapter.** Add a source adapter that reads public repositories with `git clone --filter=blob:none --no-checkout` at a pinned commit. This works where the GitHub REST API is rate-limited or scoped, and gives the same tree and bytes.
