@@ -327,7 +327,7 @@
     },
     {
       "area": "frontend", "topic": "react-perf", "expect": "match",
-      "accept": ["vercel-react-best-practices", "debug-optimize-lcp", "performance-optimization", "composition-patterns", "vercel-composition-patterns"],
+      "accept": ["vercel-react-best-practices", "debug-optimize-lcp", "performance-optimization", "composition-patterns", "vercel-composition-patterns", "web-quality-skills/core-web-vitals"],
       "briefs": [
         "My React app re-renders too much, make it faster",
         "Improve the Largest Contentful Paint on our Next.js homepage",
@@ -383,7 +383,7 @@
     },
     {
       "area": "frontend", "topic": "ui-design", "expect": "match",
-      "accept": ["ui-ux/", "frontend/(frontend-design|frontend-ui-engineering|web-artifacts-builder)", "refactoring-ui"],
+      "accept": ["ui-ux/", "frontend/(frontend-design|frontend-ui-engineering|web-artifacts-builder)", "refactoring-ui", "owl-listener/designer-skills/(visual-hierarchy|critique-visual-hierarchy)"],
       "briefs": [
         "Redesign my portfolio website so it looks more professional",
         "Improve the visual hierarchy of our pricing page",
@@ -675,7 +675,7 @@
     },
     {
       "area": "content", "topic": "linkedin", "expect": "match",
-      "accept": ["writing-linkedin-posts", "publora/skills/linkedin-post", "linkedin-growth-manager", "sergebulaev/linkedin-skills/", "caption-writer", "carousel-writer"],
+      "accept": ["writing-linkedin-posts", "publora/skills/linkedin-post", "linkedin-growth-manager", "sergebulaev/linkedin-skills/", "caption-writer", "carousel-writer", "kostja94/marketing-skills/linkedin-posts", "aboudjem/humanizer-skill/humanizer"],
       "forbid": ["linkedin-prospecting"],
       "briefs": [
         "Write a LinkedIn post about my startup",
@@ -700,7 +700,7 @@
     },
     {
       "area": "content", "topic": "blog-newsletter", "expect": "match",
-      "accept": ["timonwa/writing-skills/(?!(api-reference|codebase-research|content-audit|doc-review|docs-|demo-project|internal-docs|readmes|localization|release-notes)$)", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter", "careers-writing/article-writing"],
+      "accept": ["timonwa/writing-skills/(?!(api-reference|codebase-research|content-audit|doc-review|docs-|demo-project|internal-docs|readmes|localization|release-notes)$)", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter", "careers-writing/article-writing", "claude-skills/content-humanizer", "aboudjem/humanizer-skill/humanizer", "wshobson/agents/avoid-ai-writing", "mohamedabdallah-14/unslop/unslop"],
       "briefs": [
         "Write a blog post explaining our new feature",
         "Edit my article for clarity and flow",

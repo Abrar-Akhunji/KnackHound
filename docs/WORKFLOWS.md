@@ -29,7 +29,7 @@ curl --get http://127.0.0.1:3737/api/kit --data-urlencode 'id=frontend/frontend-
 
 For a native install, download `/api/kit?id=<exact-id>&format=archive` and place the archive’s single folder in the agent’s skill directory. This preserves the selected skill’s assets and notices.
 
-Use JSON POST to `/api/kit` for long briefs or structured intent. Supply the task, plus either a workflow or intent. A `needs_clarification` response carries one question. Reuse the original brief and the answer, or select one of its workflow IDs. A `catalog_matches` response contains possible keyword matches. A `no_match` response means there was insufficient catalog evidence. Resource-only kits are valid. Add `free-resources-only` to intent constraints when only free references are acceptable.
+Use JSON POST to `/api/kit` for long briefs or structured intent. Supply the task, plus either a workflow or intent. A `needs_clarification` response carries one question. Reuse the original brief and the answer, or select one of its workflow IDs. A `catalog_matches` response contains possible keyword matches. A `no_match` response means there was insufficient catalog evidence. It lists the closest matches marked as not verified, or, when nothing in the catalog relates to the brief, a `followUp` question with no skills listed. Unlike `question`, a follow-up does not block; answer it to search again, or continue without a skill. Resource-only kits are valid. Add `free-resources-only` to intent constraints when only free references are acceptable.
 
 ## Local stdio setup
 

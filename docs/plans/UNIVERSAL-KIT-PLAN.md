@@ -175,6 +175,30 @@ The current engine is already hybrid (BM25 plus semantic embeddings, `lib/hybrid
 6. **Ranking signal from feedback.** `usage-signals.json` already feeds `lib/skill-rank.js` at 8%. Keep it capped, and add per-domain pick rate once there are enough reports.
 7. **Acceptance:** empty card rate at 0%. Top-1 for writing, office and content at least 70%. Confident-wrong no higher than baseline. Correct abstain on out-of-scope briefs no lower than baseline. Scorecard `--check` passes. Card size stays under the 2 KiB budget.
 
+**Phase 4 status (2026-12-09).** Done in `lib/task-kit.js` and `lib/hybrid-search.js`. Measured against the commit before Phase 4, with the same labels:
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Core Top-1 / Recall@5 | 69.6% / 86.6% | 73% / 89.4% |
+| Core confident wrong (baseline 8.1%) | 8.3% | 7.4% |
+| Core correct abstain (baseline 90%) | 91.1% | 91.1% |
+| Core returned precision (top five) | 53.9% | 53.8% |
+| Top-1 writing / content / office | 40% / 70.8% / 50% | 70% / 75% / 87.5% |
+| Universal Top-1 / Recall@5 | 37.8% / 58% | 46.1% / 68.4% |
+| Universal confident wrong | 11.3% | 8.9% |
+| Universal empty card | 16.7% | 0% (6.9% under the earlier definition) |
+
+- Domain-first: the planning workflow is withheld when the brief contains no software-work words, so "plan my meal prep" is no longer READY as a software spec. "Plan our next two week sprint" stays READY.
+- Out-of-scope briefs keep their candidates, but nothing is READY.
+- A skill whose name appears in the brief as a phrase leads the candidates.
+- When no workflow fits, a named file format (PowerPoint, Excel, Word, PDF) puts its format skill first. A taught subject ("teach adults Excel basics") does not count.
+- Fallback ladder: closest matches marked "not verified for this task", then general-purpose format skills (docx, pdf, xlsx, pptx, Google Workspace) marked `fit: general-purpose`. If nothing in the catalog relates to the brief, the card has one `followUp` question and names no skill, following decision 3 as refined on 2026-12-09.
+- Query-only synonyms: resume and CV, PowerPoint and pptx and deck, Excel and xlsx and spreadsheet, contract and agreement, flashcard and spaced repetition. They are applied at half weight in BM25.
+- Diversity: candidates whose SimHash fingerprints differ by 6 bits or fewer are collapsed. A two-per-repository cap was tried and dropped, because it cost 2.5 points of returned precision.
+- Not done: the per-domain pick rate (item 6) waits for enough reports from Phase 5.
+- The scorecard `--check`, the adversarial bench (unchanged) and `npm run bench` pass. On `npm run bench`, every correctness metric equals the pre-Phase 4 run. That is why the fallback prompt is a non-blocking `followUp` and not a clarification `question`.
+- The largest card stays within the 2,048-byte budget.
+
 ### Phase 5: feedback and analytics funnel
 
 What exists: `report_outcome` (opt-in, consent required, scrubbed brief), `scripts/feedback-report.js`, `catalog/usage-signals.json` and a scorecard inbox. Nothing is recorded until an operator configures a sink, and the public endpoint has none.

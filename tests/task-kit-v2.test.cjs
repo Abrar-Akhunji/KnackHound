@@ -108,7 +108,12 @@ test('clarification is reserved for a brief with materially different plausible 
   assert.match(formatKit(ambiguous), /editing existing footage/);
   const unmatched = findKit({ task: 'Summarize the differences between two trademark filings' }, localOnly);
   assert.equal(unmatched.status, 'no_match');
+  // No workflow choices: the card asks one open question instead of offering unrelated skills.
+  assert.equal(unmatched.choices, undefined);
+  assert.equal(unmatched.candidates, undefined);
   assert.equal(unmatched.question, undefined);
+  assert.match(unmatched.followUp, /\?$/);
+  assert.match(unmatched.next, /No catalog skill covers this task yet/);
 });
 
 test('typical manifests are compact and route-selected skills are licensed', () => {

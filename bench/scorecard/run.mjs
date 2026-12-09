@@ -86,8 +86,8 @@ function scoreBrief(group, text) {
     top1: ids.length > 0 && accepts(ids[0]),
     hit5: ids.slice(0, 5).some(accepts),
     empty: ids.length === 0,
-    // Nothing at all to act on: no skill, candidate, alternative or resource.
-    emptyCard: ids.length === 0 && resourceIds.length === 0,
+    // Nothing at all to act on: no skill, candidate, alternative, resource, question or follow-up question.
+    emptyCard: ids.length === 0 && resourceIds.length === 0 && !card.question && !card.followUp,
     resourceHit: resourceIds.some(acceptsResource),
     forbidden,
     bytes: Buffer.byteLength(JSON.stringify(card)),
