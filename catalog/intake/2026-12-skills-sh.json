@@ -1,0 +1,40 @@
+{
+  "batch": "2026-12-skills-sh",
+  "source": "skills.sh published skill sitemaps (sitemap-skills-1.xml, sitemap-skills-2.xml), saved 2026-12-09 while robots.txt allowed them",
+  "sitemapRetrievedAt": "2026-12-09T07:55:00Z",
+  "policy": "Discovery only. Content, license and checksums come from GitHub at one pinned commit per repository. Each skill passes the license allowlist, static scan, validity and quality gates. Existing snapshot entries are not re-inspected.",
+  "repos": [
+    "anthropics/knowledge-work-plugins",
+    "anthropics/claude-for-legal",
+    "k-dense-ai/scientific-agent-skills",
+    "kostja94/marketing-skills",
+    "refoundai/lenny-skills",
+    "joellewis/finance_skills",
+    "alirezarezvani/claude-skills",
+    "wshobson/agents",
+    "github/awesome-copilot",
+    "dotnet/skills",
+    "trailofbits/skills",
+    "aws/agent-toolkit-for-aws",
+    "owl-listener/designer-skills",
+    "mengto/skills",
+    "googleworkspace/cli",
+    "bevibing/tutor-skills",
+    "janestreet/agent_skills",
+    "jamesrochabrun/skills",
+    "suzheng/k2f",
+    "affaan-m/ecc"
+  ],
+  "linkOnly": ["affaan-m/ecc"],
+  "gaps": {
+    "legal-compliance": ["anthropics/claude-for-legal"],
+    "research-science": ["k-dense-ai/scientific-agent-skills"],
+    "marketing-sales": ["kostja94/marketing-skills"],
+    "business-finance": ["refoundai/lenny-skills", "joellewis/finance_skills", "anthropics/knowledge-work-plugins"],
+    "office-productivity": ["googleworkspace/cli", "anthropics/knowledge-work-plugins"],
+    "education-learning": ["bevibing/tutor-skills", "janestreet/agent_skills", "jamesrochabrun/skills", "suzheng/k2f"],
+    "engineering": ["wshobson/agents", "github/awesome-copilot", "dotnet/skills", "aws/agent-toolkit-for-aws", "alirezarezvani/claude-skills"],
+    "security": ["trailofbits/skills"],
+    "design": ["owl-listener/designer-skills", "mengto/skills"]
+  }
+}
