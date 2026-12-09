@@ -9,7 +9,7 @@ node bench/adversarial/run.mjs --detail      # 32 open-world briefs
 
 ## Stratified scorecard
 
-[`bench/scorecard`](../bench/scorecard/README.md) holds 516 briefs across 18 areas, 60 of which no catalog skill fits. Gold labels are regular expressions over skill IDs, written from the catalog before the hybrid retriever was tuned; splits come from a hash of each brief. CI runs `node bench/scorecard/run.mjs --check` on every pull request and fails if any metric drops more than one point below [`baseline.json`](../bench/scorecard/baseline.json).
+[`bench/scorecard`](../bench/scorecard/README.md) holds 516 briefs across 19 areas, 45 of which no catalog skill fits. Gold labels are regular expressions over skill IDs, written from the catalog before the hybrid retriever was tuned; splits come from a hash of each brief. CI runs `node bench/scorecard/run.mjs --check` on every pull request and fails if any metric drops more than one point below [`baseline.json`](../bench/scorecard/baseline.json).
 
 | All 516 briefs | Before hybrid retrieval | After |
 | :--- | ---: | ---: |

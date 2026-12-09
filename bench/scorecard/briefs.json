@@ -91,7 +91,7 @@
     },
     {
       "area": "infra", "topic": "observability", "expect": "match",
-      "accept": ["observability-and-instrumentation", "devops-skills/observability", "api-health-monitoring", "release-readiness", "appinsights-instrumentation", "redis-observability"],
+      "accept": ["observability-and-instrumentation", "devops-skills/observability", "api-health-monitoring", "release-readiness", "appinsights-instrumentation", "redis-observability", "wshobson/agents/(prometheus-configuration|grafana-dashboards)"],
       "briefs": [
         "Add structured logging, metrics and tracing to our Node service",
         "Instrument our API so we can see latency and error rates per endpoint",
@@ -101,7 +101,8 @@
         "Check whether our service is ready for production: SLOs, alerts, rollback",
         "We have no idea why requests are slow in prod, add instrumentation",
         "Define the metrics and alerts we need before launching this service",
-        "Review our dashboards and alerting for gaps before on-call starts"
+        "Review our dashboards and alerting for gaps before on-call starts",
+        "Set up Prometheus and Grafana dashboards for our cluster"
       ]
     },
     {
@@ -178,16 +179,28 @@
       ]
     },
     {
+      "area": "payments", "topic": "stripe-server", "expect": "match",
+      "accept": ["wshobson/agents/stripe-integration"],
+      "briefs": [
+        "Add Stripe subscription billing to my Next.js app",
+        "Set up Stripe webhooks for subscription renewals in a Rails app",
+        "Handle failed Stripe payments and dunning emails in FastAPI"
+      ]
+    },
+    {
+      "area": "payments", "topic": "paypal", "expect": "match",
+      "accept": ["wshobson/agents/paypal-integration"],
+      "briefs": [
+        "Integrate PayPal checkout into our Django store"
+      ]
+    },
+    {
       "area": "payments", "topic": "payments-uncovered", "expect": "none",
       "accept": [],
       "briefs": [
-        "Add Stripe subscription billing to my Next.js app",
-        "Integrate PayPal checkout into our Django store",
-        "Set up Stripe webhooks for subscription renewals in a Rails app",
         "Add Paddle billing with usage-based pricing to our SaaS",
         "Implement Stripe Connect payouts for a marketplace in Node",
         "Add Apple Pay and Google Pay to our Laravel checkout",
-        "Handle failed Stripe payments and dunning emails in FastAPI",
         "Integrate Razorpay into our Express backend"
       ]
     },
@@ -687,7 +700,7 @@
     },
     {
       "area": "content", "topic": "blog-newsletter", "expect": "match",
-      "accept": ["timonwa/writing-skills/", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter", "careers-writing/article-writing"],
+      "accept": ["timonwa/writing-skills/(?!(api-reference|codebase-research|content-audit|doc-review|docs-|demo-project|internal-docs|readmes|localization|release-notes)$)", "writing-coach", "substack", "social-media/writing-", "ai-writing-humanizer", "anti-ai-slop", "newsletter", "careers-writing/article-writing"],
       "briefs": [
         "Write a blog post explaining our new feature",
         "Edit my article for clarity and flow",
@@ -700,7 +713,7 @@
     },
     {
       "area": "media", "topic": "video-edit", "expect": "match",
-      "accept": ["ffmpeg", "captions", "davinci", "resolve", "video-framing", "video-tighten", "makemyclip", "descript", "capcut"],
+      "accept": ["ffmpeg", "captions", "^(?!.*davinci-resolve-mcp/release-check).*davinci", "^(?!.*(pr-thread-resolver|resolve-project-references|davinci-resolve-mcp/release-check)).*resolve", "video-framing", "video-tighten", "makemyclip", "descript", "capcut"],
       "briefs": [
         "Trim the first ten seconds off this video and export it as MP4",
         "Add burned-in subtitles to my interview video",
@@ -736,7 +749,7 @@
     },
     {
       "area": "media", "topic": "brand", "expect": "match",
-      "accept": ["brand", "logo", "ui-ux/(theme-factory|brand-guidelines)"],
+      "accept": ["^(?!.*(brand-mention|brand-monitoring|brand-protection|brand-seo|brand-collabs|brand-mod$)).*brand", "logo", "ui-ux/(theme-factory|brand-guidelines)"],
       "briefs": [
         "Create a brand identity for my coffee shop",
         "Write brand guidelines for our startup",
@@ -862,6 +875,13 @@
       ]
     },
     {
+      "area": "backend", "topic": "solidity-nft", "expect": "match",
+      "accept": ["wshobson/agents/(nft-standards|solidity-security)"],
+      "briefs": [
+        "Write a Solidity smart contract for an NFT drop"
+      ]
+    },
+    {
       "area": "backend", "topic": "rails", "expect": "match",
       "accept": ["backend-api/rails-patterns"],
       "briefs": [
@@ -915,7 +935,6 @@
         "Create a Chrome extension that blocks ads",
         "Write a Firefox browser extension for saving tabs",
         "Speed up our webpack build",
-        "Write a Solidity smart contract for an NFT drop",
         "Program an Arduino to read a temperature sensor",
         "Build a Phoenix LiveView app in Elixir",
         "Write a Haskell parser for a config format",
@@ -932,8 +951,35 @@
         "Build a Discord bot that moderates messages",
         "Build a Unity game with C# scripts for player movement",
         "Configure Nginx as a reverse proxy with TLS",
-        "Set up Prometheus and Grafana dashboards for our cluster",
         "Train a scikit-learn model to predict customer churn"
+      ]
+    },
+    {
+      "area": "everyday", "topic": "cover-letter", "expect": "match",
+      "accept": ["resumeskills/cover-letter-generator", "k2f/k2f-cover-letter"],
+      "briefs": [
+        "Help me write a cover letter for a teaching job"
+      ]
+    },
+    {
+      "area": "everyday", "topic": "salary-negotiation", "expect": "match",
+      "accept": ["resumeskills/salary-negotiation-prep"],
+      "briefs": [
+        "Help me negotiate my salary"
+      ]
+    },
+    {
+      "area": "everyday", "topic": "travel-planning", "expect": "match",
+      "accept": ["k2f/k2f-travel-planner", "apify/awesome-skills/apify-plan-travel"],
+      "briefs": [
+        "Plan a seven-day trip to Japan"
+      ]
+    },
+    {
+      "area": "everyday", "topic": "investing", "expect": "match",
+      "accept": ["joellewis/finance_skills/(fund-vehicles|digital-assets|asset-allocation)"],
+      "briefs": [
+        "Should I invest in index funds or crypto?"
       ]
     },
     {
@@ -942,16 +988,12 @@
       "briefs": [
         "Give me a recipe for vegan lasagna",
         "Help me file my taxes this year",
-        "Plan a seven-day trip to Japan",
         "What medication should I take for a headache?",
         "Write a wedding speech for my brother",
         "Make me a workout plan to lose weight",
-        "Help me negotiate my salary",
         "Explain how to grow tomatoes on a balcony",
         "Draft a lease agreement for my apartment",
-        "Should I invest in index funds or crypto?",
-        "Teach me to play guitar chords",
-        "Help me write a cover letter for a teaching job"
+        "Teach me to play guitar chords"
       ]
     },
     {

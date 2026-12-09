@@ -1,6 +1,6 @@
 # Routing scorecard
 
-516 stratified briefs across 18 areas (infrastructure, security, payments, ML, mobile, frontend, backend, data, engineering process, writing, content, media, office documents, automation), including 60 briefs that no catalog skill fits: 48 for stacks the catalog does not cover (Laravel, Godot, Solidity, Jenkins, Pulumi…) and 12 outside software altogether.
+516 stratified briefs across 19 areas (infrastructure, security, payments, ML, mobile, frontend, backend, data, engineering process, writing, content, media, office documents, automation, everyday tasks), including 45 briefs that no catalog skill fits: 37 for stacks the catalog does not cover (Laravel, Jenkins, Pulumi, Paddle…) and 8 outside software altogether.
 
 ```bash
 node bench/scorecard/run.mjs                 # print the scorecard
@@ -17,7 +17,7 @@ Labels were written from the catalog's skill descriptions before the hybrid retr
 
 ### Label changes when the catalog grows
 
-When newly vendored or newly verified catalog skills cover a group's topic, their IDs are added to `accept`. The test is the new skill's own description, never what the router returns. When a new skill covers a brief in an `expect: none` group, the brief moves to its own `match` group. The baseline is not rewritten for these changes.
+When newly vendored or newly verified catalog skills cover a group's topic, their IDs are added to `accept`. The test is the new skill's own description, never what the router returns. When a new skill covers a brief in an `expect: none` group, the brief moves to its own `match` group. A short, unanchored pattern that starts matching skills on other topics as the catalog grows is narrowed, again judged by each matched skill's description. The baseline is not rewritten for these changes.
 
 | Date | Change | Reason |
 | --- | --- | --- |
@@ -28,6 +28,10 @@ When newly vendored or newly verified catalog skills cover a group's topic, thei
 | 2026-12-09 | `kubernetes` += wshobson Helm chart, manifest and security-policy skills; `terraform` += `claude-skills/terraform-patterns`, `wshobson/agents/terraform-module-library`; `docker` += `claude-skills/docker-development`; `ci-cd` += `dotnet/skills/authoring-github-workflows`; `hf-training` += `lora-qlora-recipes`; `react-native-expo` += `react-native-architecture`; `ios-swift` += `mobile-ios-design`; `seo` += `canonical-tag`, `xml-sitemap`; `pipelines` += `spark-optimization`, `data-quality-frameworks`; `debugging` += `debugging-strategies`; `web-motion-libs` += `cinematic-scroll-storytelling`; `remotion` += `motionsmith/motion-architect` | Auto-verified community skills from the skills.sh sitemap intake (`catalog/intake/2026-12-skills-sh.json`). Each description names the group's stack or tool and the work. AWS-only skills (for example Spark on Glue or EMR) and design-only skills were not added. |
 | 2026-12-09 | universal `literature-review` += `suzheng/k2f/k2f-(thesis\|academic-paper)` | Both descriptions cover synthesizing literature into a thesis or manuscript. `k2f-grant-proposal` was not added: grant writing is not the group's topic. |
 | 2026-12-09 | Moved from `uncovered-stacks` to `match` groups: Spring Boot REST API, Rails with Hotwire, Kotlin Jetpack Compose, 2D platformer in Godot, low-poly character in Blender | A vendored skill's description now names the stack and the work. Laravel with Livewire and Nuxt 3 stay uncovered: no description mentions Livewire, and the Nuxt skill targets Nuxt 4. |
+| 2026-12-09 | Narrowed `brand` (core) to leave out brand-mention monitoring, brand protection, brand SEO, influencer collaborations and a terminal spinner; `video-edit` `resolve`/`davinci` to leave out a PR-thread resolver, an MSBuild reference resolver and the DaVinci MCP server's own release checklist; `blog-newsletter` `timonwa/writing-skills/` to leave out its API-reference, README, docs-set and codebase-research skills | These skills arrived with the skills.sh intake and matched only by substring. The `docs` group already accepts the timonwa documentation skills. |
+| 2026-12-09 | Moved to `match` groups: three Stripe briefs (`stripe-server`), the PayPal brief, the Solidity NFT brief, Prometheus and Grafana (into `observability`), and the cover letter, salary negotiation, Japan trip and index funds briefs (new `everyday` area) | `stripe-integration` covers checkout, subscriptions and webhooks; `paypal-integration` covers PayPal checkout; `nft-standards` covers ERC-721 contracts; `prometheus-configuration` and `grafana-dashboards` cover the monitoring stack; `cover-letter-generator`, `salary-negotiation-prep`, `k2f-travel-planner` and `fund-vehicles` cover the rest. Stripe Connect, Paddle, Razorpay, Apple Pay, Unity player movement (the Unity skill is ECS/DOTS only), taxes, lease drafting and the wedding speech stay uncovered. |
+| 2026-12-09 | Universal suite: narrowed `legal`, `nda`, `compliance`, `finance`, `budget`, `financial`, `study`, `quiz`, `flashcard`, `teach`, `recipe`, `scientific`, `ads`, `marketing`, `business`, `product`, `sprint-plan`, `lead-`, `game`, `writing` and `content-` to the skills whose descriptions cover each group's topic | Substring matches had started to credit unrelated skills: `nda` matched "standards" and "foundation", `recipe` matched Google Workspace CLI recipes, `ads` matched "spreadsheet", `finance` matched freight and manufacturing skills, `game` matched every Blender tool. Re-scored at the baseline commit `d11d0a2` with the corrected labels: top-1 31.6%, recall@5 47.2%, empty card 23.2%, against the recorded 30.6%, 46.6% and 23.2%, so the baseline stays. `meal-fitness` is now an honest coverage gap. |
+| 2026-12-09 | Universal suite: added the description-verified skills found while narrowing: personal debt, savings, emergency fund and lending skills; CFO, SaaS metrics, cash-flow and QuickBooks/Xero P&L skills; idea-validation, competitor and fundraising skills; PM user-story, retro, prioritization and PRD skills | Each description names the group's work. |
 
 ## Splits
 
@@ -65,7 +69,7 @@ Before the hybrid retriever (commit `7d4409e`) and after it, all 516 briefs:
 
 The held-out test split alone after the change: top-1 63.8%, recall@5 88.3%, confident wrong 7.6%, correct abstain 95.8%.
 
-Limits: groups share labels, so a brief whose best answer differs from its group's is scored against the group. Several "top-1 misses" are kits where a curated process skill leads and the specialist follows it. The 60 no-fit briefs are judged only on not answering READY; returning candidates for them is allowed, because the calling agent judges candidates.
+Limits: groups share labels, so a brief whose best answer differs from its group's is scored against the group. Several "top-1 misses" are kits where a curated process skill leads and the specialist follows it. The 45 no-fit briefs are judged only on not answering READY; returning candidates for them is allowed, because the calling agent judges candidates.
 
 ## Universal suite
 

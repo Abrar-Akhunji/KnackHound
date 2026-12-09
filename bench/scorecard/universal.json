@@ -49,10 +49,11 @@
       "topic": "contract-review",
       "expect": "match",
       "accept": [
-        "legal",
+        "claude-for-legal/(review|nda-review|saas-msa-review|vendor-agreement-review|dpa-review|ip-clause-review|amendment-history|stakeholder-summary|hiring-review)$",
         "contract-review",
-        "nda",
-        "clause"
+        "(^|/|-)nda(-|$)",
+        "clause",
+        "legal-compliance/master-agreement-generator"
       ],
       "briefs": [
         "summarize a 40 page legal contract and flag risky clauses",
@@ -70,10 +71,10 @@
       "topic": "privacy-compliance",
       "expect": "match",
       "accept": [
-        "legal",
-        "privacy",
+        "claude-for-legal/(pia-generation|dsar-response|dpa-review)$",
+        "^(?!.*page-generator).*privacy",
         "gdpr",
-        "compliance",
+        "/(hipaa-compliance|healthcare-phi-compliance|outbound-compliance|data-security-compliance-and-regulated-data|pci-compliance)$",
         "outbound-compliance"
       ],
       "briefs": [
@@ -92,8 +93,8 @@
       "topic": "personal-finance",
       "expect": "match",
       "accept": [
-        "finance",
-        "budget",
+        "joellewis/finance_skills/(debt-management|savings-goals|emergency-fund|lending|time-value-of-money)$",
+        "^(?!.*(token-budget|budget-pacing|budget-vs-actual)).*budget",
         "xlsx",
         "spreadsheet"
       ],
@@ -112,11 +113,13 @@
       "topic": "business-finance",
       "expect": "match",
       "accept": [
-        "finance",
+        "/(finance-analytics|finance-skills|cfo-advisor|saas-metrics-coach|cash-flow-snapshot|charlie)$",
+        "(quickbooks|xero)-(profit-and-loss-review|balance-sheet-and-working-capital|multi-entity-consolidation)",
+        "business-finance/investor-materials",
         "budget-vs-actual",
         "invoic",
         "report-generation",
-        "financial"
+        "/(startup-financial-modeling|startup-metrics-framework)$"
       ],
       "briefs": [
         "Analyze our P&L and tell me where margins are slipping",
@@ -134,9 +137,9 @@
       "expect": "match",
       "accept": [
         "tutor",
-        "quiz",
-        "study",
-        "flashcard",
+        "^(?!.*change-quiz).*quiz",
+        "claude-for-legal/study-plan$",
+        "^(?!.*claude-for-legal).*flashcard",
         "lesson",
         "claude-watch"
       ],
@@ -157,9 +160,9 @@
       "expect": "match",
       "accept": [
         "lesson",
-        "teach",
+        "^(?!.*leetcode).*teach",
         "curriculum",
-        "quiz",
+        "^(?!.*change-quiz).*quiz",
         "tutor"
       ],
       "briefs": [
@@ -176,12 +179,7 @@
       "topic": "meal-fitness",
       "expect": "match",
       "accept": [
-        "meal",
-        "nutrition",
-        "recipe",
-        "fitness",
-        "workout",
-        "diet"
+        "(^|/|-)(meal|nutrition|fitness|workout|diet|cooking|culinary|grocery)(-|$)"
       ],
       "briefs": [
         "plan a weekly meal prep budget for a family of four",
@@ -205,7 +203,9 @@
         "paper-deep-reading",
         "connorgriffin/skills/research",
         "content-research",
-        "scientific",
+        "research-science/scientific-(thinking-literature-review|thinking-scholar-evaluation|db-openalex-database|db-pubmed-database)$",
+        "scientific-agent-skills/(scientific-writing|scientific-visualization|scholar-evaluation|peer-review|bgpt-paper-search|paperzilla|market-research-reports)$",
+        "prismatica/scientific-figure-making",
         "deep-research",
         "review-writing",
         "suzheng/k2f/k2f-(thesis|academic-paper)"
@@ -288,12 +288,12 @@
       "accept": [
         "copywriting",
         "brand-copywriter",
-        "ads",
+        "/(ads|paid-ads(-strategy|-review)?|(google|meta|linkedin|tiktok|youtube|reddit|display|native|app|ctv)-ads|writing-ad-copy|generating-image-ads|apple-search-ads)$",
         "ad-creative",
         "landing-page",
         "email-marketing",
         "cold-email",
-        "marketing"
+        "/(marketing-(ideas|plan|campaign|psychology|ops|skills)|copy-editing|cro|page-cro|cro-optimization|conversion-optimization|launch|launch-strategy|product-marketing-ops)$"
       ],
       "briefs": [
         "Write landing page copy for my yoga studio",
@@ -340,7 +340,12 @@
         "pitch-deck",
         "marketing-plan",
         "market-research",
-        "business"
+        "/(business-model|business-proposal)$",
+        "business-finance/(market-research|investor-materials|competitive-platform-analysis|competitive-report-structure)$",
+        "claude-skills-founder/(validate-idea|competitor-matrix)$",
+        "lenny-skills/(evaluating-startup-ideas|idea-validation|fundraising)$",
+        "pm-skills/(competitor-analysis|beachhead-segment|market-segments)$",
+        "claude-skills/cfo-advisor$"
       ],
       "briefs": [
         "Write a business plan for a food truck",
@@ -363,8 +368,13 @@
         "pre-mortem",
         "customer-research",
         "user-interviews",
-        "sprint-plan",
-        "product"
+        "pm-skills/sprint-plan",
+        "/(product-brief|product-skills|agile-product-owner)$",
+        "business-finance/product-lens",
+        "pm-skills/(user-stories|job-stories|wwas|retro|prioritization-frameworks)$",
+        "lenny-skills/(writing-prds|analyzing-user-feedback|customer-interviews)$",
+        "(^|/)prd$",
+        "code-to-prd"
       ],
       "briefs": [
         "Write a PRD for a dark mode feature",
@@ -384,7 +394,7 @@
         "cold-email",
         "prospecting",
         "outreach",
-        "lead-"
+        "lead-(?!magnet)"
       ],
       "briefs": [
         "Write a cold email to a marketing director at a SaaS company",
@@ -421,7 +431,7 @@
       "expect": "match",
       "accept": [
         "threejs-game",
-        "game"
+        "^(?!3d-games/blender-).*game"
       ],
       "briefs": [
         "Build a browser game with three.js",
@@ -559,10 +569,13 @@
       "topic": "everyday-writing",
       "expect": "match",
       "accept": [
-        "writing",
+        "social-media/writing-(shape|beats|fragments)$",
+        "careers-writing/article-writing",
+        "/(writing-coach|ai-writing-humanizer|avoid-ai-writing|writing-persuasive-emails|writing-video-scripts)$",
+        "timonwa/writing-skills/(article-standards|editing-standards|newsletter-standards|review)$",
         "copywriting",
         "anthropic-docs",
-        "content-"
+        "/(content-production|content-humanizer)$"
       ],
       "briefs": [
         "write a youtube script and thumbnail ideas",
