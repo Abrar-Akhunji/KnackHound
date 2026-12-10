@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test:mcp": "node --test tests/mcp-server.test.cjs",
     "test:catalog": "node --test tests/catalog-integrity.test.cjs",
-    "feedback:export": "node scripts/export-feedback.mjs"
+    "feedback:export": "node scripts/export-feedback.mjs",
+    "build:hostinger": "npm ci --prefix .. --include=dev --no-audit --no-fund && npm ci --prefix motion-playbook-source --include=dev --no-audit --no-fund && npm run build"
   },
   "dependencies": {
     "@astryxdesign/cli": "^0.7.12",
