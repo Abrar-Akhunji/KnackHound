@@ -65,7 +65,9 @@ test('agent discovery serves distinct HTML and Markdown with a public MCP card',
 
   const card = await fetch(origin + '/.well-known/mcp/server-card.json');
   assert.equal(card.status, 200);
-  assert.equal((await card.json()).remotes[0].url, origin + '/api/mcp');
+  const server = await card.json();
+  assert.equal(server.transport.endpoint, origin + '/api/mcp');
+  assert.deepEqual(server.capabilities, { tools: {}, prompts: {} });
 });
 
 test('motion pages expose prompts, real attribution and an isolated live demo', async () => {
