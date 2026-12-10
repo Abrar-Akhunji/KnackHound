@@ -14,10 +14,16 @@ const nextConfig: NextConfig = {
     "/skills/[domain]/[slug]": ["../skills/**/*"],
   },
   async headers() {
-    return ["index.html", "preview.html"].map((file) => ({
-      source: `/motion-playbook/${file}`,
-      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-    }));
+    return [
+      {
+        source: "/",
+        headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' }],
+      },
+      ...["index.html", "preview.html"].map((file) => ({
+        source: `/motion-playbook/${file}`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+    ];
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],

@@ -1,4 +1,4 @@
 export const siteName = "KnackHound";
 export const tagline = "The right skill for every agent task";
 export const repositoryUrl = "https://github.com/abrar225/KnackHound";
-export const publicSiteOrigin = "https://knackhound.vercel.app";
+export const publicSiteOrigin = "https://knackhound.online";
