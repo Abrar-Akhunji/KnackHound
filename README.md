@@ -151,7 +151,7 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
 | Items shown on briefs nothing fits | **2.7** on average (1.9 before the December 2026 work, which lists closest matches labeled “not verified” instead of hiding them) |
 | “Nothing fits” when a fitting skill existed | **4.9%** (8.1% before the December 2026 catalog work; 28.9% before hybrid retrieval) |
 | Retrieval only: an acceptable skill among the first five | **89.4%** (85.4% before the December 2026 catalog work; 54.8% before hybrid retrieval). Finding a candidate is not the same as a complete, correct kit. |
-| Everyday briefs (203, universal suite): right first result / card with nothing to act on | **46.1% / 0%** (31.6% / 23.2% before the December 2026 work) |
+| Everyday briefs (203, universal suite): right first result / card with nothing to act on | **47.2% / 0%** (31.6% / 23.2% before the December 2026 work) |
 | Open-world briefs answered `READY` with the wrong skill | **1 / 32** (was 6 / 32 before evidence-gated routing; small sample) |
 | Sealed held-out set, confidently wrong | **0 / 40** on the 2026-11-25 snapshot, **3 / 40** on a later run. The fixture is private and has not been re-run since hybrid retrieval. |
 

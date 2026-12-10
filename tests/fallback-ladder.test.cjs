@@ -93,3 +93,18 @@ test('near-duplicate copies of one skill are shown once among candidates', () =>
     }
   }
 });
+
+test('a pitch deck brief gets the pitch deck specialist, not only a generic design skill', () => {
+  const kit = findKit({ task: 'create a pitch deck for my startup seed round' });
+  const ids = kit.stages.flatMap(({ skills }) => skills);
+  assert.ok(ids.includes('federated/suzheng/k2f/k2f-pitch-deck'), JSON.stringify(ids));
+});
+
+test('a brief about spending fewer tokens reaches the token-saving skills; other briefs never see orchestration skills', () => {
+  const ids = (task) => (findKit({ task }).candidates || []).map(({ id }) => id);
+  const tokenBrief = ids('reduce token usage of claude code');
+  assert.ok(tokenBrief.includes('orchestrator/headroom') && tokenBrief.includes('orchestrator/token-budget-advisor'), tokenBrief.join());
+  for (const task of ['write a function that counts tokens in a string', 'Plan a month of TikTok content for a fitness coach']) {
+    assert.ok(!ids(task).some((id) => id.startsWith('orchestrator/')), task);
+  }
+});
