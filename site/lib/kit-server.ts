@@ -1,6 +1,7 @@
 import path from "node:path";
 import { put } from "@vercel/blob";
 import { after } from "next/server";
+import { feedbackDatabase } from "./feedback-db";
 
 // Shared with the public repository's standalone server and CLI.
 const { handleRequest } = require("../../lib/kit-http") as {
@@ -10,10 +11,13 @@ const { handleRequest } = require("../../lib/kit-http") as {
 // The website's feedback store: a private Vercel Blob store (docs/FEEDBACK.md). Nothing is written
 // unless the operator sets KNACKHOUND_FEEDBACK_BLOB=1; gap counts also need KNACKHOUND_GAP_COUNTERS=1.
 // `after` runs a gap count once the response is sent, so it never delays a card.
-const { useBlobStore } = require("../../lib/feedback") as {
+const { useBlobStore, useDatabase } = require("../../lib/feedback") as {
   useBlobStore(store: { put: typeof put; defer(task: () => Promise<unknown>): void }): void;
+  useDatabase(store: typeof feedbackDatabase & { defer(task: () => Promise<unknown>): void }): void;
 };
 useBlobStore({ put, defer: (task) => after(task) });
+// The Hostinger deployment's MySQL store; used only when the operator sets KNACKHOUND_FEEDBACK_DB=1.
+useDatabase({ ...feedbackDatabase, defer: (task) => after(task) });
 
 export function serveKit(request: Request) {
   // Next can normalize the request URL to localhost even for a loopback IP.

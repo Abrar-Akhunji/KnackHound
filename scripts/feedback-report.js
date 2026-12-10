@@ -38,7 +38,9 @@ const outFile = (...parts) => {
   return file;
 };
 const localIds = new Set(skills.map(({ id }) => id));
-const known = (id) => localIds.has(id) || Boolean(getFederatedSkill(id));
+const { getMotion } = require('../lib/motion-catalog');
+const { getResource } = require('../lib/kit-delivery');
+const known = (id) => localIds.has(id) || Boolean(getFederatedSkill(id)) || Boolean(getResource(id)) || Boolean(getMotion(id));
 
 const usage = new Map();
 const inbox = [];
@@ -67,7 +69,8 @@ for (const line of fs.readFileSync(input, 'utf8').split('\n')) {
       continue;
     }
     const key = [raw.status, domain, raw.action].join('\t');
-    gaps.set(key, (gaps.get(key) || 0) + 1);
+    const n = Number.isInteger(raw.count) && raw.count > 0 && raw.count <= 1e6 ? raw.count : 1;
+    gaps.set(key, (gaps.get(key) || 0) + n);
     continue;
   }
   if (raw && raw.type === 'suggestion') {

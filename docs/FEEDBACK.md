@@ -47,7 +47,7 @@ The website's "Suggest a skill or resource" form sends a kind (`skill` or `resou
 
 ## Hosting
 
-Vercel hosts the public website and endpoint. KnackHound stores no IP addresses, but Vercel processes request metadata (including IP addresses) to serve and protect the site, under its own privacy policy. KnackHound does not add request logging of its own.
+Vercel hosts the public website and endpoint at knackhound.vercel.app, and Hostinger hosts knackhound.online with its MySQL database. KnackHound stores no IP addresses, but Vercel processes request metadata (including IP addresses) to serve and protect the site, under its own privacy policy. KnackHound does not add request logging of its own.
 
 ## Operator setup
 
@@ -56,16 +56,32 @@ Vercel hosts the public website and endpoint. KnackHound stores no IP addresses,
 | `KNACKHOUND_OUTCOME_FILE` | Append records as JSON lines to this file (mode 0600, symlinks refused). For local and self-hosted servers. |
 | `KNACKHOUND_OUTCOME_URL` | POST each record as JSON to this HTTPS collector, for serverless hosts where files do not persist. HTTP is accepted only for loopback addresses. Redirects are refused and the request times out after 3 seconds. |
 | `KNACKHOUND_OUTCOME_TOKEN` | Optional bearer token sent to the collector. |
+| `KNACKHOUND_FEEDBACK_DB=1` | On the website only: store outcome reports, suggestions and gap counts in a MySQL database (the Hostinger deployment). The tables `kh_reports`, `kh_suggestions` and `kh_gaps` are created on first use. Reports keep only the fields in the table above; gap counts are one row per day, status, domain and action with a number. |
+| `KNACKHOUND_DB_NAME`, `KNACKHOUND_DB_USER`, `KNACKHOUND_DB_PASSWORD` | The database login. Set them as environment variables in the host's control panel, never in code or a committed file. |
+| `KNACKHOUND_DB_HOST`, `KNACKHOUND_DB_PORT` | Optional. Default `127.0.0.1` and `3306`, which is right for a database on the same Hostinger server. |
+| `KNACKHOUND_STATS_KEY` | Turns on the private statistics page (`/stats`) and `/api/stats`. At least 24 random characters. Without it both are off and return 404. |
 | `KNACKHOUND_FEEDBACK_BLOB=1` | On the website only: store outcome reports and suggestions in a **private** Vercel Blob store (`BLOB_READ_WRITE_TOKEN`, or the project's OIDC credentials). Each record is its own blob under `outcomes/<day>/` or `suggestions/<day>/` with a random suffix. |
-| `KNACKHOUND_GAP_COUNTERS=1` | On the website only, with the Blob store: record the gap counters above, each count as a one-byte blob under `gaps/<day>/<status>/<domain>/<action>/`. |
-| `KNACKHOUND_FEEDBACK_RETENTION_DAYS` | Optional. Blob records expire after this many days (1–730). Unset, they are kept until the operator deletes them. |
+| `KNACKHOUND_GAP_COUNTERS=1` | On the website only, with the database or the Blob store: record the gap counters above, each count as a one-byte blob under `gaps/<day>/<status>/<domain>/<action>/`. |
+| `KNACKHOUND_FEEDBACK_RETENTION_DAYS` | Optional. Blob records expire, and database rows older than this are deleted when the server starts, after this many days (1–730). Unset, they are kept until the operator deletes them. |
 
 Each server instance caps its writes at 60 outcome reports, 30 suggestions and 300 gap counts per minute in total, with no per-person tracking. Anything over a cap is dropped and the response says it was not recorded. A collector or store failure never fails the agent's call, and the response says the report was not recorded.
+
+## The private statistics page
+
+With `KNACKHOUND_STATS_KEY` set and the database on, the maintainer can read the results at `/stats` or `/api/stats`. The page asks for the key, keeps it in memory only (it is not saved in the browser) and sends it as an `Authorization: Bearer` header. It shows reports by source (agent or website), ratings and the share rated useful (marked low-sample under 20 reports), how often the first card item was picked, misses by domain and action, skills offered at least five times and never picked, the suggestion queue and rule-based notes on what to do next. Consented task text appears only for reports whose sender agreed.
+
+The key is compared in constant time, a wrong key is answered `401`, and after 10 wrong tries in a minute the endpoint answers `429` to everyone for the rest of that minute. Every response is `no-store` and `noindex`, and the page is not in the sitemap.
+
+```bash
+curl -H "Authorization: Bearer $KNACKHOUND_STATS_KEY" "https://knackhound.online/api/stats?days=30"
+curl -H "Authorization: Bearer $KNACKHOUND_STATS_KEY" "https://knackhound.online/api/stats?format=jsonl&days=90" > feedback.jsonl
+```
 
 ## From reports to better routing
 
 ```bash
-npm --prefix site run feedback:export -- feedback.jsonl   # Blob store → JSON lines (needs BLOB_READ_WRITE_TOKEN)
+npm --prefix site run feedback:export -- feedback.jsonl   # Vercel Blob store → JSON lines (needs BLOB_READ_WRITE_TOKEN)
+# or, from the MySQL deployment: the curl ...?format=jsonl command above
 node scripts/feedback-report.js feedback.jsonl
 ```
 
