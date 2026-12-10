@@ -43,6 +43,7 @@ const known = (id) => localIds.has(id) || Boolean(getFederatedSkill(id));
 const usage = new Map();
 const inbox = [];
 const ranks = {};
+const bySource = {};
 const gaps = new Map();
 const suggestions = [];
 let accepted = 0;
@@ -80,13 +81,15 @@ for (const line of fs.readFileSync(input, 'utf8').split('\n')) {
   let record;
   try {
     // Re-run the same validation the server applies, then keep the original day.
-    record = { ...buildRecord({ ...raw, consent: true, shareBrief: Boolean(raw.brief) }, known), date: raw.date };
+    record = { ...buildRecord({ ...raw, consent: true, shareBrief: Boolean(raw.brief) }, known,
+      ['agent', 'site'].includes(raw.source) ? raw.source : undefined), date: raw.date };
     if (raw.brief) record.brief = scrub(raw.brief);
   } catch {
     dropped += 1;
     continue;
   }
   accepted += 1;
+  bySource[record.source || 'unknown'] = (bySource[record.source || 'unknown'] || 0) + 1;
   if (record.rank !== undefined) ranks[record.rank ?? 'not offered'] = (ranks[record.rank ?? 'not offered'] || 0) + 1;
   const bump = (id, field) => {
     if (!usage.has(id)) usage.set(id, { offered: 0, picked: 0, read: 0, useful: 0, mixed: 0, unhelpful: 0 });
@@ -125,7 +128,7 @@ for (const { domain, count } of misses) byDomain[domain] = (byDomain[domain] || 
 const neverPicked = [...usage].filter(([, counts]) => counts.offered >= 5 && counts.picked === 0)
   .map(([id, counts]) => ({ id, offered: counts.offered })).sort((a, b) => b.offered - a.offered || a.id.localeCompare(b.id));
 const report = {
-  generatedFrom: path.basename(input), reports: accepted, dropped,
+  generatedFrom: path.basename(input), reports: accepted, dropped, reportsBySource: bySource,
   missesByDomain: Object.fromEntries(Object.entries(byDomain).sort(([, a], [, b]) => b - a)),
   misses, pickedRank: ranks, neverPicked, suggestions,
 };
@@ -142,7 +145,7 @@ fs.writeFileSync(outFile('catalog', 'gap-queries.json'), JSON.stringify({
 const table = (rows, head) => rows.length ? [head.join(' | '), head.map(() => '---').join(' | '), ...rows.map((row) => row.join(' | '))]
   .map((row) => '| ' + row + ' |').join('\n') : 'None.';
 console.log(['# KnackHound gap report', '',
-  accepted + ' outcome reports, ' + suggestions.length + ' suggestions, ' + misses.reduce((sum, { count }) => sum + count, 0) +
+  accepted + ' outcome reports (' + (Object.entries(bySource).map(([name, count]) => count + ' ' + name).join(', ') || 'none') + '), ' + suggestions.length + ' suggestions, ' + misses.reduce((sum, { count }) => sum + count, 0) +
     ' gap counts, ' + dropped + ' records dropped.', '',
   '## Misses by domain and action', '', table(misses.slice(0, 25).map(({ status, domain, action, count }) => [domain, action, status, count]),
     ['Domain', 'Action', 'Status', 'Count']), '',

@@ -113,9 +113,11 @@ test('the HTTP routes count gaps and accept site feedback and suggestions', asyn
   await flush(deferred);
   assert.ok(puts.some(({ pathname }) => pathname.startsWith('gaps/')), JSON.stringify(puts));
 
-  const rated = await (await post('/api/feedback', { type: 'outcome', consent: true, result: 'unhelpful', status: card.status,
+  const rated = await (await post('/api/feedback', { type: 'outcome', result: 'unhelpful', status: card.status,
     offered: [], ids: [] })).json();
   assert.equal(rated.recorded, true);
+  assert.equal(JSON.parse(puts.find(({ pathname }) => pathname.startsWith('outcomes/')).body).source, 'site');
+  assert.equal((await post('/api/feedback', { type: 'outcome', result: 'mixed', brief: 'my task' })).status, 400);
   const suggested = await (await post('/api/feedback', { type: 'suggestion', kind: 'skill',
     url: 'https://github.com/example/skills/tree/main/tax-forms?ref=x#top', note: 'Tax forms, ping me at a@b.co' })).json();
   assert.equal(suggested.recorded, true);

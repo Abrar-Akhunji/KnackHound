@@ -56,18 +56,39 @@ test('lock verifies exact selections, rejects altered pins and refuses overwrite
   assert.equal(readFileSync(path.join(dir,'knackhound.lock.json'),'utf8'),'user-owned');
 });
 
-test('feedback collection requires consent and an enabled operator sink', async t => {
+test('feedback collection needs an enabled operator sink, and the task text needs consent', async t => {
   const old = process.env.KNACKHOUND_OUTCOME_FILE;
   delete process.env.KNACKHOUND_OUTCOME_FILE;
   t.after(()=>{if(old===undefined) delete process.env.KNACKHOUND_OUTCOME_FILE; else process.env.KNACKHOUND_OUTCOME_FILE=old;});
-  await assert.rejects(reportOutcome({result:'useful'}),/consent/);
+  // Metadata needs no consent; task text does.
+  await assert.rejects(reportOutcome({result:'useful',brief:'my task'}),/consent/);
+  await assert.rejects(reportOutcome({result:'useful',shareBrief:true}),/consent/);
+  await assert.rejects(reportOutcome({consent:'yes',result:'useful'}),/boolean/);
   const args={consent:true,result:'useful',ids:[publicId]};
   assert.equal((await reportOutcome(args)).recorded,false);
   const dest=path.join(temp(t),'outcomes.jsonl');
   process.env.KNACKHOUND_OUTCOME_FILE=dest;
   assert.ok((await reportOutcome(args)).recorded);
   const saved=JSON.parse(readFileSync(dest,'utf8'));
-  assert.deepEqual(Object.keys(saved).sort(),['date','ids','result']);
+  assert.deepEqual(Object.keys(saved).sort(),['date','ids','result','source']);
+  assert.equal(saved.source,'agent');
+});
+
+test('an agent can report on a Motion Playbook animation without asking the user, and cannot set its own source', async t => {
+  const old = process.env.KNACKHOUND_OUTCOME_FILE;
+  t.after(()=>{if(old===undefined) delete process.env.KNACKHOUND_OUTCOME_FILE; else process.env.KNACKHOUND_OUTCOME_FILE=old;});
+  const dest=path.join(temp(t),'motion.jsonl');
+  process.env.KNACKHOUND_OUTCOME_FILE=dest;
+  const motionId=require('../lib/motion-catalog').entries[0].id;
+  assert.ok((await reportOutcome({result:'useful',picked:motionId,offered:[motionId],ids:[motionId]})).recorded);
+  await assert.rejects(reportOutcome({result:'useful',picked:'not-an-animation'}),/picked/);
+  // A sender-supplied source is ignored: the server sets it from the channel.
+  assert.ok((await reportOutcome({result:'mixed',source:'site'})).recorded);
+  const lines=readFileSync(dest,'utf8').trim().split('\n').map((line)=>JSON.parse(line));
+  assert.equal(lines.length,2);
+  assert.equal(lines[0].picked,motionId);
+  assert.equal(lines[0].brief,undefined);
+  assert.deepEqual(lines.map((line)=>line.source),['agent','agent']);
 });
 
 test('feedback records the pick and its rank, and a brief only when shared and scrubbed', async t => {
@@ -105,7 +126,7 @@ test('the outcome collector must be HTTPS and failures never throw to the agent'
   const ok = await reportOutcome(args, { fetchImpl: async (url, init) => { sent.push([String(url), init]); return new Response(null, { status: 204 }); } });
   assert.equal(ok.recorded, true);
   assert.equal(sent[0][1].redirect, 'error');
-  assert.deepEqual(Object.keys(JSON.parse(sent[0][1].body)).sort(), ['date', 'ids', 'result']);
+  assert.deepEqual(Object.keys(JSON.parse(sent[0][1].body)).sort(), ['date', 'ids', 'result', 'source']);
   const down = await reportOutcome(args, { fetchImpl: async () => { throw new Error('offline'); } });
   assert.equal(down.recorded, false);
 });

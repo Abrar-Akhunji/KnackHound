@@ -45,9 +45,9 @@ export function KitFeedback({ status, offered }: { status: string; offered: stri
   async function rate(result: string) {
     setBusy(true);
     setRated(await send({
-      type: "outcome", consent: true, result, ids: [], offered: [...new Set(offered)].slice(0, 12),
+      type: "outcome", result, ids: [], offered: [...new Set(offered)].slice(0, 12),
       ...(statuses.includes(status) ? { status } : {}),
-      ...(shareNote && note.trim() ? { brief: note.trim(), shareBrief: true } : {}),
+      ...(shareNote && note.trim() ? { consent: true, brief: note.trim(), shareBrief: true } : {}),
     }));
     setBusy(false);
   }

@@ -6,20 +6,23 @@ KnackHound improves from evidence of what agents actually used. `report_outcome`
 
 Nothing is recorded unless **both** of these are true:
 
-1. The agent calls `report_outcome` with `consent: true`. The tool description tells agents to ask the user first.
+1. An agent or a website visitor sends a report. Agents send it with `report_outcome` at the end of a task, without asking the user a question, because an agent report holds no task text and nothing about the person (see the table). The tool description tells agents to report once per task and never to include the task text unless the user agreed.
 2. The operator of the server has configured a sink (below). The public endpoint records nothing until its operator does.
+
+The one thing that needs the user's consent is the task text. A report that contains `brief` or `shareBrief: true` is rejected unless it also has `consent: true`, and the agent may set that only after the user agreed. The website sets it only when the visitor ticks the box.
 
 A record contains only:
 
 | Field | Content |
 | :--- | :--- |
 | `result` | `useful`, `mixed` or `unhelpful` |
-| `ids` | Catalog IDs the agent used (validated against the catalog) |
+| `ids` | Catalog IDs the agent used: skills, resources or Motion Playbook animations (validated against the catalog) |
 | `picked`, `offered`, `rank` | The skill used, the IDs the card offered in order, and the picked skill's position |
 | `status` | The card status: `ready`, `partial` or `no_match` |
 | `read` | Whether the agent read the picked skill |
+| `source` | `agent` when the report came through the MCP tool, `site` when it came from the website form. The server sets it; the sender cannot. |
 | `date` | The day, never the time |
-| `brief` | **Only if `shareBrief: true`.** Truncated to 500 characters after removing emails, URLs, API keys and tokens, long hex or base64 strings, IP addresses, phone and other long numbers, home-directory paths and @handles |
+| `brief` | **Only if `shareBrief: true` and `consent: true`.** Truncated to 500 characters after removing emails, URLs, API keys and tokens, long hex or base64 strings, IP addresses, phone and other long numbers, home-directory paths and @handles |
 
 No IP address, user agent, account, session or request ID is stored, and find_kit calls are never correlated with reports. Unknown IDs, malformed fields and path-like values are rejected.
 

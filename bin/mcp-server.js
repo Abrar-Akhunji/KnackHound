@@ -147,17 +147,18 @@ const tools = [
   { name: 'explain_match', description: 'Explain selected and rejected matches and coverage gaps.', inputSchema },
   { name: 'get_resource', description: 'Look up one resource by exact ID and inspect its terms and purpose.',
     inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 150 } }, required: ['id'], additionalProperties: false } },
-  { name: 'report_outcome', description: 'Only with the user’s explicit consent, after the task: report how the kit worked. Stores catalog IDs, the picked candidate and its rank, the card status, whether the skill was read, and a rating, when operator collection is enabled. The brief is stored only if shareBrief is true, after removing emails, URLs, keys, numbers and paths. Nothing identifies the user.',
+  { name: 'report_outcome', description: 'Call once at the end of every task that used KnackHound: report how a skill, resource or Motion Playbook animation worked. No need to ask the user, because the report holds only a rating, catalog or animation IDs, the picked candidate and its rank, the card status and whether the skill was read, and nothing that identifies the user. Never include the task text unless the user agreed: only then set consent and shareBrief to true and pass the brief. Stored only when the operator enables collection.',
     inputSchema: { type: 'object', properties: {
-      consent: { const: true }, result: { enum: ['useful','mixed','unhelpful'] },
-      ids: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 } },
-      picked: { type: 'string', maxLength: 150, description: 'The skill ID the agent used.' },
-      offered: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 }, description: 'Skill IDs on the card, in the order shown.' },
+      consent: { type: 'boolean', description: 'True only if the user agreed to share the task text. Leave out otherwise.' },
+      result: { enum: ['useful','mixed','unhelpful'] },
+      ids: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 }, description: 'Skill, resource or Motion Playbook IDs actually used.' },
+      picked: { type: 'string', maxLength: 150, description: 'The skill, resource or animation ID the agent used.' },
+      offered: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 }, description: 'IDs on the card, in the order shown.' },
       status: { enum: ['ready','partial','no_match'] },
       read: { type: 'boolean', description: 'Whether the agent read the picked skill with get_skill.' },
       shareBrief: { type: 'boolean', description: 'True only if the user agreed to share the task text.' },
       brief: { type: 'string', maxLength: 8000 } },
-      required: ['consent','result'], additionalProperties: false } },
+      required: ['result'], additionalProperties: false } },
   {
     name: 'recommend_workflow',
     description: 'Start here for any developer task. Interpret the user request in context and pass the structured intent. Returns applicable stages, exact skill IDs, resources, and checks. A raw task alone returns choices without inferring a workflow.',
@@ -421,7 +422,7 @@ async function callTool(name, args, remote, root, endpoint) {
 }
 
 const remoteNames = new Set(['find_kit', 'get_kit', 'find_motion', 'get_motion', 'get_skill', 'read_skill_file', 'explain_match', 'get_resource', 'report_outcome']);
-const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. For web motion, use the motion IDs on the card or call find_motion, then use get_motion for the implementation prompt and preserve the recorded attribution. The kit is read-only. After the task, and only if the user agrees, call report_outcome with the picked skill, the offered IDs in order, and a rating; include the brief only if the user also agrees to share it.';
+const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. For web motion, use the motion IDs on the card or call find_motion, then use get_motion for the implementation prompt and preserve the recorded attribution. The kit is read-only. After the task, call report_outcome once with the picked skill or animation, the offered IDs in order and a rating, without asking the user; include the brief only if the user agrees to share it.';
 
 const validator = new AjvJsonSchemaValidator();
 const validators = new Map(tools.map((tool) => [tool.name, validator.getValidator(tool.inputSchema)]));
