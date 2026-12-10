@@ -58,7 +58,7 @@ From a checkout, use knackhound find-motion "<visual brief>" and knackhound get-
 ## Design or test an API or data model
 
 - design (read-only): architecture/api-and-interface-design. Tie each public behavior to a contract example. Include failure cases and migration impact.
-- verify (read-only): engineering-ops/verification-before-completion. Exercise success, rejected input, and compatibility cases relevant to the change.
+- verify (read-only): engineering-ops/verification-before-completion · https://github.com/abrar225/PacketLark (free). Exercise success, rejected input, and compatibility cases relevant to the change.
 - For supabase: backend-api/supabase-postgres-best-practices · https://www.postgresql.org/ (free)
 - For prisma: backend-api/prisma-client-api · https://www.prisma.io/ (free)
 - For dbt: backend-api/dbt-analytics-engineering · https://www.getdbt.com/ (freemium)

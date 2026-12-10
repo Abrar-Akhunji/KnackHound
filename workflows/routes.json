@@ -172,7 +172,10 @@
         {
           "id": "verify",
           "skill": "engineering-ops/verification-before-completion",
-          "outcome": "Use the project's contract, integration, and migration checks to verify the requested change.",
+          "resources": [
+            "packetlark"
+          ],
+          "outcome": "Use the project's contract, integration, and migration checks. For an authorized staging HTTP check, use hosted PacketLark when its MCP tools are available.",
           "check": "Exercise success, rejected input, and compatibility cases relevant to the change.",
           "effect": "read-only"
         }
