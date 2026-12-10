@@ -57,11 +57,11 @@ The supplied sources were added, along with 1,325 verified community skills from
 
 | 203 everyday briefs (universal suite) | Before | After |
 | :--- | :--- | :--- |
-| Top-1 | 31.6% | 46.1% |
-| Recall@5 | 47.2% | 68.4% |
-| False NO_MATCH ↓ | 41.5% | 23.8% |
-| Confident wrong ↓ | 11.8% | 8.9% |
-| READY precision | 46.7% | 53.8% |
+| Top-1 | 31.6% | 47.2% |
+| Recall@5 | 47.2% | 70.5% |
+| False NO_MATCH ↓ | 41.5% | 22.8% |
+| Confident wrong ↓ | 11.8% | 7.9% |
+| READY precision | 46.7% | 59% |
 | Correct abstain | 100% | 100% |
 | Empty card ↓ | 23.2% | 0% (6.9% if a card with only a follow-up question counts as empty) |
 
@@ -73,10 +73,11 @@ The supplied sources were added, along with 1,325 verified community skills from
   - The cover letter and the legal contract summary return candidates labeled not verified (`cover-letter-generator`; the `claude-for-legal` review skills).
   - The Blender brief returns `blender-core`.
   - Meal prep is no longer READY as a software spec.
+- Fixed afterwards (2026-12-10):
+  - "create a pitch deck for my startup seed round" now includes `k2f-pitch-deck` in the kit. The specialist check looked only at the brief's two rarest words ("seed", "round"); it now looks at three, which includes "pitch". Everyday-brief READY precision rose from 53.8% to 59%, confident wrong fell from 8.9% to 7.9%, and no core brief changed.
+  - "reduce token usage of claude code" now lists `headroom`, `prompt-caching-strategy` and `token-budget-advisor`, as candidates labeled not verified. Orchestration skills stay hidden from every other brief; only a brief that is itself about token cost sees these five (`caveman`, `caveman-compress`, `headroom`, `token-budget-advisor`, `prompt-caching-strategy`), with at most three leading the list. `caveman` itself did not rank high enough to appear for this brief.
 - Still wrong:
-  - "create a pitch deck for my startup seed round" is still READY with `ui-ux/theme-factory`, although the retriever ranks `k2f-pitch-deck` and `pitch-deck` first.
-  - "help me study for biology exam with flashcards" does not surface the tutoring skills.
-  - "reduce token usage of claude code" does not surface `caveman`, `headroom` or `token-budget-advisor`, which are in the catalog.
+  - "help me study for biology exam with flashcards" does not surface a flashcard skill because the catalog has none outside law: the only flashcard skill (`claude-for-legal/flashcards`) is correctly scoped to legal study. The tutoring skills (`tutor`, `socratic-tutor`) rank below the cut. This is a coverage gap.
 
 **Other suites.**
 
@@ -87,8 +88,8 @@ The supplied sources were added, along with 1,325 verified community skills from
 **Catalog spot check.** A seeded random sample of 50 deliverable skills added in this work was checked by hand:
 
 - License, content and routing: all 50 have a permissive license with evidence, a readable `SKILL.md` with name and description, and are found first by their own description.
-- Deprecated stubs: 5 are `kostja94/marketing-skills` stubs whose description begins "Deprecated compatibility entry" and that point to another product. 66 such stubs exist; see [SOURCES](SOURCES.md).
-- Domain tags: 34 are clearly right, 8 are borderline and 8 are wrong. The wrong ones include `margin-operations` tagged frontend, AWS `rds-db2` tagged security, combat design tagged UI and SEO skills tagged scraping. The tags come from title and description rules, so they affect browsing more than routing.
+- Deprecated stubs: 5 are `kostja94/marketing-skills` stubs whose description begins "Deprecated compatibility entry" and that point to another product. 66 such stubs existed. They are now hidden from routing; see [SOURCES](SOURCES.md).
+- Domain tags: 34 are clearly right, 8 are borderline and 8 are wrong. The wrong ones include `margin-operations` tagged frontend, AWS `rds-db2` tagged security, combat design tagged UI and SEO skills tagged scraping. The tags come from title and description rules, so they affect browsing more than routing. Eight clear errors were then corrected by hand in `catalog/federated/domain-overrides.json` (the original eight were not recorded by ID, so they were re-picked from the same sample): `margin-operations`, `exchange-connectivity` and `client-review-prep` to business-finance, `rds-db2` to backend-api, `design-action-combat` and `relight-painted-surfaces` to 3d-games, and `heading-structure` and `mobile-friendly` to marketing-sales. The borderline ones were left. The other game skills from the same publisher are still spread across frontend, UI and engineering tags.
 
 ## Frozen routing benchmark
 

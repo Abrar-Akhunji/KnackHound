@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "note": "Hand-reviewed domain tags that replace the automatic ones. Each was checked against the skill's own description. The vendored skill files are not changed. The refresh applies these after it tags a skill.",
+  "overrides": {
+    "federated/joellewis/finance_skills/margin-operations": { "domain": "business-finance", "was": "frontend", "why": "Margin lending and margin calls for brokerage accounts." },
+    "federated/joellewis/finance_skills/exchange-connectivity": { "domain": "business-finance", "was": "architecture", "why": "Trading venue connectivity and market data for a financial firm." },
+    "federated/joellewis/finance_skills/client-review-prep": { "domain": "business-finance", "was": "office-productivity", "why": "Preparing advisors for client portfolio reviews." },
+    "federated/aws/agent-toolkit-for-aws/rds-db2": { "domain": "backend-api", "was": "security-bug-bounty", "why": "Provisioning and operating an Amazon RDS for Db2 database; sibling database skills are backend-api." },
+    "federated/mengto/skills/design-action-combat": { "domain": "3d-games", "was": "ui-ux", "why": "Action combat design for web games." },
+    "federated/mengto/skills/relight-painted-surfaces": { "domain": "3d-games", "was": "engineering-ops", "why": "Pointer-driven lighting for 2D paintings, sprites and holographic cards: real-time graphics." },
+    "federated/kostja94/marketing-skills/heading-structure": { "domain": "marketing-sales", "was": "scraping-leads", "why": "H1-H6 and SEO content structure." },
+    "federated/kostja94/marketing-skills/mobile-friendly": { "domain": "marketing-sales", "was": "scraping-leads", "why": "Mobile-first indexing and mobile usability for SEO." }
+  }
+}
