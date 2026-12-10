@@ -1,3 +1,4 @@
+import "@astryxdesign/core/astryx.css";
 import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { Stack } from "@astryxdesign/core/Stack";

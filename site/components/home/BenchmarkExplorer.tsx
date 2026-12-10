@@ -1,5 +1,6 @@
 "use client";
 
+import "@astryxdesign/core/astryx.css";
 import { useState } from "react";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { BenchmarkFrontier, type FrontierCohort } from "./BenchmarkFrontier";
@@ -9,14 +10,14 @@ import { PeerDiscovery, type ComparisonRow } from "./BenchmarkComparison";
 type View = "budget" | "routing" | "peers";
 export type RoutingMetric = { label: string; note: string; recorded: BenchmarkResult; baseline: BenchmarkResult };
 
-type Props = {
+export type BenchmarkExplorerProps = {
   frontier: Record<"public" | "original", FrontierCohort>;
   peers: ComparisonRow[];
   snapshotLabel: string;
   routing: Record<"all" | "heldOut", RoutingMetric[]>;
 };
 
-function RoutingQuality({ routing }: { routing: Props["routing"] }) {
+function RoutingQuality({ routing }: { routing: BenchmarkExplorerProps["routing"] }) {
   const [cohort, setCohort] = useState<"all" | "heldOut">("all");
   return (
     <section className="kh-frontier-view" aria-labelledby="kh-routing-title">
@@ -44,7 +45,7 @@ function RoutingQuality({ routing }: { routing: Props["routing"] }) {
   );
 }
 
-export function BenchmarkExplorer({ frontier, peers, routing, snapshotLabel }: Props) {
+export function BenchmarkExplorer({ frontier, peers, routing, snapshotLabel }: BenchmarkExplorerProps) {
   const [view, setView] = useState<View>("budget");
   return (
     <section className="kh-bench-panel kh-bench-explorer" aria-label="Benchmark explorer">

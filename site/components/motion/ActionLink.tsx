@@ -5,14 +5,17 @@ export function ActionLink({
   href,
   children,
   className = "",
+  prefetch,
 }: {
   href: string;
   children: string;
   className?: string;
+  prefetch?: boolean;
 }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className={`kinetic-action ${className}`}
       data-magnetic
       data-cursor="Open"

@@ -37,7 +37,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <span>Let’s hunt.</span>
               </h2>
               <div className="kh-footer-actions">
-                <Link className="kh-footer-btn is-solid" href="/mcp" data-cursor="Connect">
+                <Link className="kh-footer-btn is-solid" href="/mcp" prefetch={false} data-cursor="Connect">
                   Connect agent
                 </Link>
                 <PlaybookLink className="kh-footer-btn is-outline" data-cursor="Daylight">
@@ -65,7 +65,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <li><Link href="/resources">Resources ({stats.resources})</Link></li>
                 <li><Link href="/graph">Skill map</Link></li>
                 <li><PlaybookLink>Motion Playbook</PlaybookLink></li>
-                <li><Link href="/mcp">Connect with MCP</Link></li>
+                <li><Link href="/mcp" prefetch={false}>Connect with MCP</Link></li>
               </ul>
             </nav>
 
@@ -94,13 +94,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     Licenses &amp; notices <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 </li>
-                <li><Link href="/mcp">CLI exporter</Link></li>
+                <li><Link href="/mcp" prefetch={false}>CLI exporter</Link></li>
                 <li>
                   <a href={repositoryUrl} target="_blank" rel="noreferrer">
                     GitHub repository <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 </li>
-                <li><span>Maintained by Abrar Akhunji</span></li>
+                <li><Link href="/about" prefetch={false}>About</Link></li>
+                <li><Link href="/contact" prefetch={false}>Contact</Link></li>
+                <li><Link href="/terms" prefetch={false}>Terms and licenses</Link></li>
               </ul>
             </nav>
           </div>
@@ -116,7 +118,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <a href={repositoryUrl} target="_blank" rel="noreferrer" aria-label="GitHub repository">
                   <Github size={15} />
                 </a>
-                <Link href="/mcp" aria-label="MCP integration">
+                <Link href="/mcp" prefetch={false} aria-label="MCP integration">
                   <Cpu size={15} />
                 </Link>
                 <a href="/llms.txt" aria-label="Agent guide llms.txt">

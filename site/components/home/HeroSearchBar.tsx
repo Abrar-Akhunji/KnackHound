@@ -109,6 +109,10 @@ export function HeroSearchBar({ defaultPlaceholder }: { defaultPlaceholder: stri
     <form
       ref={formRef}
       className={`kh-find kh-find-autonomous ${focused ? "is-focused" : ""} ${isGhostActive ? "is-autonomous" : ""}`}
+      {...{
+        toolname: "open_task_finder",
+        tooldescription: "Open the KnackHound task finder with a brief to browse matching skill kits.",
+      }}
       action="/mcp"
       method="get"
       role="search"
@@ -135,6 +139,7 @@ export function HeroSearchBar({ defaultPlaceholder }: { defaultPlaceholder: stri
             ref={inputRef}
             id="kh-task"
             name="task"
+            {...{ toolparamdescription: "A brief describing the task and its constraints." }}
             value={taskInput}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}

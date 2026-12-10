@@ -1,6 +1,7 @@
 import type { Domain, Resource, Skill } from "@/lib/registry";
 import { repositoryUrl } from "@/lib/brand";
 import type { FrozenBench, Scorecard } from "@/lib/proof";
+import { KitWebMcp } from "./home/KitWebMcp";
 import { Reveal } from "./home/Reveal";
 import { HeroSection } from "./home/HeroSection";
 import { HuntSection } from "./home/HuntSection";
@@ -42,6 +43,7 @@ export function Landing({
   return (
     <div className="kh-home">
       <Reveal />
+      <KitWebMcp />
 
       <HeroSection
         stats={stats}

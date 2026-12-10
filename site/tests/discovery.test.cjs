@@ -45,6 +45,29 @@ test('production discovery routes agree on canonical URLs and the complete publi
   assert.match(home, /<link rel="describedby" href="\/llms\.txt" type="text\/plain"/);
 });
 
+test('agent discovery serves distinct HTML and Markdown with a public MCP card', async () => {
+  const markdown = await fetch(origin, { headers: { accept: 'text/markdown' } });
+  assert.equal(markdown.status, 200);
+  assert.match(markdown.headers.get('content-type') ?? '', /^text\/markdown/);
+  assert.match(await markdown.text(), /^# KnackHound/);
+
+  const html = await fetch(origin, { headers: { accept: 'text/html, text/markdown;q=0' } });
+  assert.match(html.headers.get('content-type') ?? '', /^text\/html/);
+  assert.match(html.headers.get('link') ?? '', /llms\.txt/);
+  const body = await html.text();
+  for (const page of ['/about', '/contact', '/terms']) {
+    assert.ok(body.includes(`href="${page}"`), page);
+    assert.match(await text(page), /<h1/);
+  }
+  assert.match(body, /"@type":"Organization"/);
+  assert.match(await text('/robots.txt'), /Content-Signal: search=yes/);
+  assert.match(await text('/sitemap.xml'), /<lastmod>/);
+
+  const card = await fetch(origin + '/.well-known/mcp/server-card.json');
+  assert.equal(card.status, 200);
+  assert.equal((await card.json()).remotes[0].url, origin + '/api/mcp');
+});
+
 test('motion pages expose prompts, real attribution and an isolated live demo', async () => {
   const html = await text('/playbook/dc-dither-image');
   assert.match(html, /Leo \/ OpenCore/);
