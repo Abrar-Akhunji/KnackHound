@@ -26,8 +26,8 @@ export function HeroSection({ stats, atlas, motionCount, mcpUrl, guideUrl }: Pro
             The right skills for <br className="kh-hero-title-break" />every agent task.
           </h1>
           <p className="kh-lede kh-hero-lede">
-            Describe the job. KnackHound finds verified instructions, references, and checks
-            your agent can use, and flags the gaps when a task needs more evidence.
+            KnackHound is an open-source skill router for AI agents. Describe the job to find
+            verified instructions, resources, and checks, or connect your agent over MCP.
           </p>
         </header>
 

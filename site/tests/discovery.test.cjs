@@ -39,6 +39,11 @@ test('production discovery routes agree on canonical URLs and the complete publi
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   assert.match(guide, /find_motion.*get_motion/);
   assert.ok(guide.includes(origin + '/playbook'));
+  assert.ok(guide.includes(origin + '/api/mcp'));
+  assert.ok(guide.includes(origin + '/mcp'));
+  assert.match(home, /"@type":"SoftwareApplication"/);
+  const response = await fetch(origin);
+  assert.match(response.headers.get('link') ?? '', /<\/llms\.txt>; rel="describedby"/);
 });
 
 test('motion pages expose prompts, real attribution and an isolated live demo', async () => {

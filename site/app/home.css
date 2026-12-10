@@ -282,54 +282,7 @@ html[data-daylight="true"] .motion-header .nav-active { background: #ece6da; bor
 .weather-veil[data-state="covering"] .weather-caption { animation: kh-caption .55s var(--kh-ease) .16s forwards; }
 @keyframes kh-caption { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 
-/* ---------- Initial Preloader & Shared Boot/Transition Telemetry HUD ---------- */
-.kh-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482900;
-  display: none;
-  place-items: center;
-  padding: 1.25rem;
-  background: radial-gradient(120% 95% at 50% 10%, #1c1610 0%, #0d0c0a 58%, #080706 100%);
-  color: var(--kh-paper);
-  overflow: hidden;
-  transition: opacity .44s var(--kh-ease), transform .44s var(--kh-ease), filter .44s var(--kh-ease);
-}
-html[data-preload="active"] .kh-preloader,
-html[data-preload="lifting"] .kh-preloader {
-  display: grid;
-}
-html[data-preload="active"] body {
-  overflow: hidden;
-}
-.kh-preloader.is-lifting {
-  opacity: 0;
-  transform: scale(1.025);
-  filter: blur(8px);
-  pointer-events: none;
-}
-.kh-preloader-aura {
-  position: absolute;
-  inset: -25%;
-  background:
-    radial-gradient(560px circle at 50% 34%, rgb(255 91 31 / .15), transparent 64%),
-    radial-gradient(420px circle at 50% 72%, rgb(255 197 107 / .09), transparent 70%);
-  pointer-events: none;
-}
-.kh-preloader-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgb(243 238 228 / .07) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 35%, transparent 100%);
-  pointer-events: none;
-}
-.kh-preloader-stage {
-  position: relative;
-  width: min(520px, 100%);
-  z-index: 2;
-}
-
+/* ---------- Playbook transition HUD ---------- */
 .kh-hud {
   position: relative;
   display: grid;
