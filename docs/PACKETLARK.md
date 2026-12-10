@@ -18,6 +18,7 @@ Set these variables on the Hostinger KnackHound deployment:
 
 | Variable | Value |
 | --- | --- |
+| `KNACKHOUND_HOSTINGER_RUNTIME` | Set to `1` for the managed Hostinger build and runtime, which can normalize archive file modes. |
 | `PACKETLARK_MCP_ENABLED` | Leave unset until the integration has passed the stage checks. Set to `1` to enable. |
 | `PACKETLARK_MCP_RESOURCE` | Exact HTTPS MCP URL for the environment |
 | `PACKETLARK_AUTH0_ISSUER` | Auth0 HTTPS issuer origin |
