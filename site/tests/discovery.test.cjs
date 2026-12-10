@@ -42,8 +42,7 @@ test('production discovery routes agree on canonical URLs and the complete publi
   assert.ok(guide.includes(origin + '/api/mcp'));
   assert.ok(guide.includes(origin + '/mcp'));
   assert.match(home, /"@type":"SoftwareApplication"/);
-  const response = await fetch(origin);
-  assert.match(response.headers.get('link') ?? '', /<\/llms\.txt>; rel="describedby"/);
+  assert.match(home, /<link rel="describedby" href="\/llms\.txt" type="text\/plain"/);
 });
 
 test('motion pages expose prompts, real attribution and an isolated live demo', async () => {
@@ -55,7 +54,7 @@ test('motion pages expose prompts, real attribution and an isolated live demo', 
   for (const file of ['index.html', 'preview.html']) {
     const preview = await fetch(origin + '/motion-playbook/' + file);
     assert.equal(preview.status, 200);
-    assert.equal(preview.headers.get('x-robots-tag'), 'noindex');
+    assert.match(await preview.text(), /<meta name="robots" content="noindex"/);
   }
   const response = await fetch(origin + '/api/kit?motion=dc-dither-image&format=markdown');
   assert.equal(response.status, 200);

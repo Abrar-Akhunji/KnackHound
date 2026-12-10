@@ -78,6 +78,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={link.href === "/skills" || link.href === "/resources" ? false : undefined}
               aria-current={active ? "page" : undefined}
               onClick={() => setOpen(false)}
               className="kinetic-nav-link"

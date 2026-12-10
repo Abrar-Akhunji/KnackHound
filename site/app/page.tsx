@@ -63,6 +63,7 @@ export default function Page() {
 
   return (
     <>
+      <link rel="describedby" href="/llms.txt" type="text/plain" />
       <JsonLd data={{
         "@type": "WebSite",
         name: siteName,

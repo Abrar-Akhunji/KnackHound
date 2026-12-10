@@ -46,9 +46,9 @@ export function HeroSection({ stats, atlas, motionCount, mcpUrl, guideUrl }: Pro
         <HeroProviderArc mcpUrl={mcpUrl} guideUrl={guideUrl} />
 
         <ul className="kh-hero-catalog" aria-label="KnackHound catalog">
-          <li><Link href="/skills"><strong>{stats.skills}</strong> curated skills</Link></li>
+          <li><Link href="/skills" prefetch={false}><strong>{stats.skills}</strong> curated skills</Link></li>
           <li><strong>{num.format(atlas.routable)}</strong> verified community skills</li>
-          <li><Link href="/resources"><strong>{stats.resources}</strong> resources</Link></li>
+          <li><Link href="/resources" prefetch={false}><strong>{stats.resources}</strong> resources</Link></li>
           <li><PlaybookLink><strong>{motionCount}</strong> motion examples</PlaybookLink></li>
         </ul>
       </div>
