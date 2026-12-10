@@ -235,10 +235,9 @@ What exists: `report_outcome` (opt-in, consent required, scrubbed brief), `scrip
 - Before-and-after numbers against `d11d0a2`, with the same labels, are in [BENCHMARKS](../BENCHMARKS.md#universal-catalog-and-routing-2026-12-09), losses and remaining probe misses included.
 - The 50-skill spot check is recorded there and in [SOURCES](../SOURCES.md).
 - Open for the maintainer:
-  - The 66 deprecated `kostja94/marketing-skills` stubs.
-  - Domain-tag errors (8 of 50 in the sample).
+  - Decided on 2026-12-10: the 66 deprecated `kostja94/marketing-skills` stubs are hidden from routing, and 8 wrong domain tags are corrected by hand (`catalog/federated/domain-overrides.json`).
   - Whether to commit a new scorecard baseline, which the website's proof figures read.
-  - Creating the private Blob store and setting the feedback variables on the Vercel project.
+  - Creating the private Blob store and setting the feedback variables on the Vercel project. (The Hostinger site uses MySQL instead; see `docs/FEEDBACK.md`.)
 
 ## 4. Environment needs
 

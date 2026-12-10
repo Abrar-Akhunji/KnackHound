@@ -87,8 +87,8 @@ The supplied sources were added, along with 1,325 verified community skills from
 **Catalog spot check.** A seeded random sample of 50 deliverable skills added in this work was checked by hand:
 
 - License, content and routing: all 50 have a permissive license with evidence, a readable `SKILL.md` with name and description, and are found first by their own description.
-- Deprecated stubs: 5 are `kostja94/marketing-skills` stubs whose description begins "Deprecated compatibility entry" and that point to another product. 66 such stubs exist; see [SOURCES](SOURCES.md).
-- Domain tags: 34 are clearly right, 8 are borderline and 8 are wrong. The wrong ones include `margin-operations` tagged frontend, AWS `rds-db2` tagged security, combat design tagged UI and SEO skills tagged scraping. The tags come from title and description rules, so they affect browsing more than routing.
+- Deprecated stubs: 5 are `kostja94/marketing-skills` stubs whose description begins "Deprecated compatibility entry" and that point to another product. 66 such stubs existed. They are now hidden from routing; see [SOURCES](SOURCES.md).
+- Domain tags: 34 are clearly right, 8 are borderline and 8 are wrong. The wrong ones include `margin-operations` tagged frontend, AWS `rds-db2` tagged security, combat design tagged UI and SEO skills tagged scraping. The tags come from title and description rules, so they affect browsing more than routing. Eight clear errors were then corrected by hand in `catalog/federated/domain-overrides.json` (the original eight were not recorded by ID, so they were re-picked from the same sample): `margin-operations`, `exchange-connectivity` and `client-review-prep` to business-finance, `rds-db2` to backend-api, `design-action-combat` and `relight-painted-surfaces` to 3d-games, and `heading-structure` and `mobile-friendly` to marketing-sales. The borderline ones were left. The other game skills from the same publisher are still spread across frontend, UI and engineering tags.
 
 ## Frozen routing benchmark
 
