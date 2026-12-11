@@ -40,6 +40,7 @@ const delivery = require('../lib/kit-delivery');
 const { findMotion, getMotion } = require('../lib/motion-catalog');
 const { mayDeliver } = require('../lib/catalog-policy');
 const { curatedInventory } = require('../lib/curated-assets');
+const packetlark = require('../lib/packetlark');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -427,10 +428,13 @@ const remoteInstructions = 'Call find_kit with the current brief. Supply structu
 const validator = new AjvJsonSchemaValidator();
 const validators = new Map(tools.map((tool) => [tool.name, validator.getValidator(tool.inputSchema)]));
 
-function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
+const packetlarkValidators = new Map(packetlark.toolDefinitions.map(({name, inputSchema}) => [name, validator.getValidator(inputSchema)]));
+
+function createServer({ remote = false, root = REPO_ROOT, endpoint, packetlarkConfig, packetlarkAuth } = {}) {
   const activeTools = remote ? tools.filter((tool) => remoteNames.has(tool.name)).map((tool) =>
     tool.name === 'get_skill' ? { ...tool, description: 'Read one exact skill ID, its provenance and a preview of supporting file names.' } : tool) : tools;
-  const guidance = remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.';
+  const guidance = (remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.') +
+    (packetlarkConfig ? ' For functional API verification, use PacketLark with the user-approved staging environment. List environments, run saved or one-off checks, and report only observed results.' : '');
   const server = new Server(
     { name: 'knackhound', version: require('../package.json').version },
     {
@@ -441,7 +445,7 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
 
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: activeTools.map((tool) => ({ ...tool, annotations: { ...annotations, openWorldHint: ['find_kit','get_skill','read_skill_file'].includes(tool.name), ...(tool.name === 'report_outcome' ? { readOnlyHint: false, idempotentHint: false } : {}) } })),
+    tools: activeTools.map((tool) => ({ ...tool, annotations: { ...annotations, openWorldHint: ['find_kit','get_skill','read_skill_file'].includes(tool.name), ...(tool.name === 'report_outcome' ? { readOnlyHint: false, idempotentHint: false } : {}) } })).concat(packetlarkConfig ? packetlark.toolDefinitions : []),
   }));
 
   const prompt = {
@@ -460,9 +464,14 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
     return { messages };
   });
 
-  server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
     const { name, arguments: args } = request.params;
     try {
+      if (packetlarkConfig && packetlarkValidators.has(name)) {
+        const result = packetlarkValidators.get(name)(args || {});
+        if (!result.valid) return errorResult('Invalid PacketLark arguments: ' + result.errorMessage);
+        return await packetlark.invoke(packetlarkConfig, packetlarkAuth, name, result.data, extra.signal);
+      }
       const validate = (!remote || remoteNames.has(name)) && validators.get(name);
       if (!validate) return errorResult(`Unknown tool "${name}".`);
       const result = validate(args || {});

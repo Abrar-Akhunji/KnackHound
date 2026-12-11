@@ -70,3 +70,26 @@ test('reviewed local archives omit original workstation paths and keep fallback 
   assert.match(fs.readFileSync(path.join(skill, 'KNACKHOUND-LICENSE.txt'), 'utf8'), /MIT license declared/);
   assert.equal(fs.existsSync(path.join(skill, 'private.md')), false);
 });
+
+test('managed Hostinger reads normalize packaged modes after verifying content', t => {
+  const id = 'ui-ux/hi-fi-design';
+  const { dir, root } = fixture(t, id);
+  const previous = process.env.KNACKHOUND_HOSTINGER_RUNTIME;
+  const vercel = process.env.VERCEL;
+  t.after(() => {
+    if (previous === undefined) delete process.env.KNACKHOUND_HOSTINGER_RUNTIME;
+    else process.env.KNACKHOUND_HOSTINGER_RUNTIME = previous;
+    if (vercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = vercel;
+  });
+  delete process.env.VERCEL;
+  delete process.env.KNACKHOUND_HOSTINGER_RUNTIME;
+  const file = path.join(dir, 'SKILL.md');
+  const { curatedInventory } = require('../lib/curated-assets');
+  fs.chmodSync(file, 0o644);
+  assert.throws(() => curatedInventory(root, id).read('SKILL.md'), /recorded executable mode/);
+  process.env.KNACKHOUND_HOSTINGER_RUNTIME = '1';
+  assert.equal(curatedInventory(root, id).read('SKILL.md').mode, 0o755);
+  fs.appendFileSync(file, '\nchanged\n');
+  assert.throws(() => curatedInventory(root, id).read('SKILL.md'), /recorded checksum/);
+});

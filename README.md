@@ -124,6 +124,10 @@ node bin/knackhound.js agent-rule
 
 Full setup, local stdio and HTTP options: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) · [docs/DELIVERY.md](docs/DELIVERY.md)
 
+## API verification
+
+The hosted PacketLark beta lets agents run staging API checks through the KnackHound MCP connection. See [PacketLark beta setup](docs/PACKETLARK.md).
+
 ## Motion Playbook
 
 A separate library inside KnackHound: **<!--count:motion-->237<!--/count--> award-level web animations and components** (221 runnable demos and 16 concepts), each with a live preview, a default prompt for your coding agent and its source credit.
