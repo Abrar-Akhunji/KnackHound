@@ -1,0 +1,10 @@
+[
+  {
+    "id": "meal-planning-domain",
+    "family": "everyday",
+    "lang": "en",
+    "brief": "Plan my meal prep for the coming week.",
+    "outcome": ["no_verified_fit", "partial_fit", "needs_info"],
+    "forbid": ["planning/write-spec"]
+  }
+]

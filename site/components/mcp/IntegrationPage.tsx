@@ -72,12 +72,17 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
   const [err, setErr] = useState("");
   const [handoff, setHandoff] = useState("");
   const [selectedWorkflow, setSelectedWorkflow] = useState<string>();
+  const taskId = useRef("");
+  function activityHeaders() {
+    return { "content-type": "application/json", "x-knackhound-site": "1",
+      "x-knackhound-task": taskId.current, "idempotency-key": crypto.randomUUID() };
+  }
   const pending = useRef<AbortController | null>(null);
 
   async function selectCard(kitId: string, brief: string, workflow?: string, signal?: AbortSignal) {
     const res = await fetch("/api/kit?format=detail", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: activityHeaders(),
       body: JSON.stringify({ kitId, request: { task: brief, ...(workflow ? { workflow } : {}) } }),
       signal,
     });
@@ -89,6 +94,7 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
+    if (!workflow || !taskId.current) taskId.current = crypto.randomUUID();
     setPhase("finding");
     setErr("");
     setKit(undefined);
@@ -100,7 +106,7 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
       const request = { task: brief, ...(workflow ? { workflow } : {}) };
       const cardRes = await fetch("/api/kit?format=card", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: activityHeaders(),
         body: JSON.stringify(request),
         signal: controller.signal,
       });
@@ -168,7 +174,7 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
     setPhase("handoff");
     setErr("");
     try {
-      const response = await fetch("/api/kit?format=handoff", { method: "POST", headers: { "content-type": "application/json" },
+      const response = await fetch("/api/kit?format=handoff", { method: "POST", headers: activityHeaders(),
         body: JSON.stringify({ task, workflow: selectedWorkflow }), signal: controller.signal });
       if (!response.ok) throw new Error(await response.text());
       const result = await response.text();
@@ -223,6 +229,7 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
                 }}>{example.label} <ArrowRight size={12} aria-hidden="true" /></button>
               ))}
             </section>
+            <small>Hosted calls record task-scoped routing and retrieval statistics. <a href="https://github.com/abrar225/KnackHound/blob/main/docs/FEEDBACK.md">Feedback details</a></small>
           </form>
           <p role="status" className={busy ? "kh-mcp-progress" : "sr-only"}>
             {busy ? phaseLabel(phase) : kit ? kit.question ? "A clarification is needed." : resultTitle : ""}
@@ -295,7 +302,7 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
               </section>}
               {kit?.followUp && <p>{kit.followUp}</p>}
               {kit?.next && <p>{kit.next}</p>}
-              {kit && phase === "done" && !kit.question && <KitFeedback key={(kit.kitId || "") + "\n" + task} status={kit.status}
+              {kit && phase === "done" && !kit.question && <KitFeedback taskId={taskId.current} key={(kit.kitId || "") + "\n" + task} status={kit.status}
                 offered={[...(kit.skills ?? []).map(({ id }) => id), ...(kit.candidates ?? []).map(({ id }) => id)]} />}
               {kit && phase === "done" && <SuggestionForm />}
             </Stack>

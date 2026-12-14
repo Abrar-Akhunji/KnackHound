@@ -1,8 +1,13 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 const nextConfig: NextConfig = {
+  env: { KNACKHOUND_RELEASE: createHash("sha256")
+    .update(readFileSync("../lib/task-kit.js")).update(readFileSync("../catalog/search-index/index.json"))
+    .update(readFileSync("../lib/intent-contract.js")).digest("hex").slice(0, 10) },
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["@modelcontextprotocol/sdk", "mysql2"],

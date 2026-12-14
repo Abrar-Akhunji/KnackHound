@@ -88,4 +88,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { checkFixtures, returned };
+module.exports = { checkFixture, checkFixtures, returned };

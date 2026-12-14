@@ -167,7 +167,7 @@ Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [b
 - **Scripts never run.** Community skills are mirrored as text. Bundled scripts are not copied or executed.
 - **Traceable.** Each skill folder holds its `SKILL.md`, a `SOURCE.json` with origin, commit and license, and the upstream’s supporting files.
 - **Ranked on evidence.** Search order uses license tier, structure checks, trust scan, upstream recency, stars and opt-in outcome reports, shown as a quality badge with its full breakdown on every skill page. A missing signal counts as neutral.
-- **Feedback is opt-in.** `report_outcome` records nothing without the user’s consent and an operator-configured sink, and never stores who you are. [docs/FEEDBACK.md](docs/FEEDBACK.md)
+- **Hosted feedback.** The configured service records task-scoped tool activity and can receive agent ratings. Sharing task text requires explicit consent. [docs/FEEDBACK.md](docs/FEEDBACK.md)
 
 How the community atlas is built and filtered: [docs/FEDERATION.md](docs/FEDERATION.md) · [docs/SOURCES.md](docs/SOURCES.md)
 

@@ -1,3 +1,4 @@
+import "./stats.css";
 import type { Metadata } from "next";
 import { StatsView } from "@/components/stats/StatsView";
 
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <section className="page-wrap" aria-labelledby="stats-title">
+    <section className="page-wrap kh-stats" aria-labelledby="stats-title">
+      <p className="stats-kicker">KnackHound / Private analytics</p>
       <h1 id="stats-title" className="text-2xl font-semibold">Feedback statistics</h1>
       <StatsView />
     </section>
