@@ -1,0 +1,61 @@
+.page-wrap.kh-stats {
+  --line: #383630;
+  --muted: #bbb7ad;
+  --accent: #ff824c;
+  color: #faf6ec;
+  width: min(1160px, 92vw);
+  margin-inline: auto;
+  padding-block: 54px 90px;
+  font-variant-numeric: tabular-nums;
+}
+.kh-stats h1 { font-size: clamp(32px,5vw,54px); letter-spacing: -.045em; line-height: 1.1; }
+.kh-stats .stats-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font: 12px monospace; margin-bottom: 12px; }
+.kh-stats form, .stat-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.kh-stats form { border-bottom: 1px solid var(--line); padding: 10px 0 24px; }
+.kh-stats form label:first-child { flex: 1 1 260px; min-width: 0; }
+.kh-stats input:not([type=checkbox]), .kh-stats select, .kh-stats button {
+  border: 1px solid #514e46; background: #131311; border-radius: 9px; padding: 10px 14px;
+  font: inherit; font-size: 14px; color: inherit; min-height: 44px; max-width: 100%;
+}
+.kh-stats button { cursor: pointer; color: #17100a; font-weight: 650; background: var(--accent); border-color: transparent; }
+.kh-stats button:disabled { opacity: .6; cursor: default; }
+.kh-stats button:hover:enabled { background: #ffac7f; }
+.kh-stats :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.kh-stats input { accent-color: var(--accent); }
+.kh-stats section { background: #171714; border: 1px solid var(--line); padding: clamp(16px,2vw,26px); border-radius: 16px; min-width: 0; }
+.kh-stats :is(h2,h3) { font-weight: 600; line-height: 1.25; }
+.kh-stats h2 { font-size: 20px; margin-bottom: 14px; letter-spacing: -.025em; }
+.kh-stats h3 { margin: 20px 0 6px; font-size: 15px; }
+.kh-stats :is(p,li,small,dt,time,th) { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.kh-stats li { list-style: disc; margin: 10px 0 0 20px; }
+.kh-stats li::marker, .kh-stats strong, .kh-stats [role=alert] { color: var(--accent); }
+.stat-activity, .report-grid, .stat-metrics { display: grid; gap: 16px; min-width: 0; }
+.stat-activity { grid-template-columns: minmax(0,1fr); }
+.report-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.stat-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.stat-metrics strong { display: block; font-size: clamp(28px,4vw,46px); line-height: 1.5; letter-spacing: -.045em; color: #fff7ed; }
+.stat-metrics section:nth-child(2) strong { color: #b6db99; }
+.stat-metrics section:nth-child(3) strong { color: var(--accent); }
+.stat-controls h2 { margin: 0 auto 0 0; }
+.stat-controls { margin-bottom: 14px; font-size: 14px; }
+.stat-scroll { overflow: auto; max-height: 330px; }
+.kh-stats table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.kh-stats :is(td,th) { text-align: left; padding: 10px 14px 10px 0 !important; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.stat-scroll :is(td,th) { white-space: nowrap; }
+.stat-scroll th { position: sticky; top: 0; background: #171714; }
+.stat-bar { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 14px; overflow-wrap: anywhere; margin-top: 12px; }
+.stat-bar i { grid-column: 1/-1; border-radius: 4px; height: 3px; background: var(--accent); }
+.stat-feed summary { display: grid; grid-template-columns: .8fr 1fr 1fr 1.4fr 1.3fr; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.stat-feed details { overflow-wrap: anywhere; font-size: 14px; }
+.stat-feed summary:hover, .stat-feed details[open] summary { color: var(--accent); }
+.stat-feed time::before { content: "+ "; color: var(--accent); }
+.stat-feed details[open] time::before { content: "− "; }
+.stat-detail { background: #10100e; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.stat-detail dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 14px; margin-top: 12px; }
+@media (max-width: 880px) {
+  .stat-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .report-grid { grid-template-columns: minmax(0,1fr); }
+  .stat-feed summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stat-feed strong { grid-column: 1/-1; }
+  .stat-activity, .report-grid, .stat-metrics { gap: 10px; }
+}

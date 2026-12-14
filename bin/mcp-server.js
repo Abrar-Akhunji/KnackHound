@@ -151,6 +151,8 @@ const tools = [
   { name: 'report_outcome', description: 'Call once at the end of every task that used KnackHound: report how a skill, resource or Motion Playbook animation worked. No need to ask the user, because the report holds only a rating, catalog or animation IDs, the picked candidate and its rank, the card status and whether the skill was read, and nothing that identifies the user. Never include the task text unless the user agreed: only then set consent and shareBrief to true and pass the brief. Stored only when the operator enables collection.',
     inputSchema: { type: 'object', properties: {
       consent: { type: 'boolean', description: 'True only if the user agreed to share the task text. Leave out otherwise.' },
+      issues: { type: 'array', maxItems: 8, items: { enum: require('../lib/activity').issues } },
+      completed: { type: 'boolean' }, relevant: { type: 'boolean' }, alternativeRequired: { type: 'boolean' },
       result: { enum: ['useful','mixed','unhelpful'] },
       ids: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 }, description: 'Skill, resource or Motion Playbook IDs actually used.' },
       picked: { type: 'string', maxLength: 150, description: 'The skill, resource or animation ID the agent used.' },
@@ -278,6 +280,7 @@ async function callTool(name, args, remote, root, endpoint) {
     case 'find_kit': {
       const card = await discoverKitCards(args);
       // One anonymous gap count for a no_match or partial card, only where the operator enabled it.
+      activity.observe(card);
       require('../lib/feedback').countGap(args, card.status);
       return require('../lib/kit-cards').discoveryResult(card);
     }
@@ -422,6 +425,7 @@ async function callTool(name, args, remote, root, endpoint) {
   }
 }
 
+const activity = require('../lib/activity');
 const remoteNames = new Set(['find_kit', 'get_kit', 'find_motion', 'get_motion', 'get_skill', 'read_skill_file', 'explain_match', 'get_resource', 'report_outcome']);
 const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. For web motion, use the motion IDs on the card or call find_motion, then use get_motion for the implementation prompt and preserve the recorded attribution. The kit is read-only. After the task, call report_outcome once with the picked skill or animation, the offered IDs in order and a rating, without asking the user; include the brief only if the user agrees to share it.';
 
@@ -433,7 +437,9 @@ const packetlarkValidators = new Map(packetlark.toolDefinitions.map(({name, inpu
 function createServer({ remote = false, root = REPO_ROOT, endpoint, packetlarkConfig, packetlarkAuth } = {}) {
   const activeTools = remote ? tools.filter((tool) => remoteNames.has(tool.name)).map((tool) =>
     tool.name === 'get_skill' ? { ...tool, description: 'Read one exact skill ID, its provenance and a preview of supporting file names.' } : tool) : tools;
-  const guidance = (remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.') +
+  const recording = remote && Boolean(require('../lib/feedback').eventStore());
+  const tracking = recording ? ' Hosted calls record task-scoped tool and routing metadata. Generate a random UUIDv4 taskId for each new task and reuse it on all calls. Give each call a fresh UUIDv4 eventId and reuse that eventId on retries only. Supply the client enum if known. Include issues and completion when known, even when no kit fits.' : '';
+  const guidance = tracking + (remote ? remoteInstructions : instructions + ' For web motion, call find_motion and use get_motion to fetch prompts and attribution.') +
     (packetlarkConfig ? ' For functional API verification, use PacketLark with the user-approved staging environment. List environments, run saved or one-off checks, and report only observed results.' : '');
   const server = new Server(
     { name: 'knackhound', version: require('../package.json').version },
@@ -445,7 +451,12 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint, packetlarkCo
 
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: activeTools.map((tool) => ({ ...tool, annotations: { ...annotations, openWorldHint: ['find_kit','get_skill','read_skill_file'].includes(tool.name), ...(tool.name === 'report_outcome' ? { readOnlyHint: false, idempotentHint: false } : {}) } })).concat(packetlarkConfig ? packetlark.toolDefinitions : []),
+    tools: activeTools.map((tool) => ({ ...tool,
+      ...(recording ? { inputSchema: { ...tool.inputSchema, properties: {
+        ...tool.inputSchema.properties, taskId: { type: 'string', description: 'Random UUIDv4 shared by calls for one task.' },
+        eventId: { type: 'string', description: 'Random UUIDv4 unique to this call, reused on retry.' },
+        client: { enum: ['claude-code','claude','chatgpt','codex','cursor','gemini','windsurf','copilot','cline','unknown'] },
+      } } } : {}), annotations: { ...annotations, openWorldHint: ['find_kit','get_skill','read_skill_file'].includes(tool.name), ...(tool.name === 'report_outcome' ? { readOnlyHint: false, idempotentHint: false } : {}) } })).concat(packetlarkConfig ? packetlark.toolDefinitions : []),
   }));
 
   const prompt = {
@@ -465,22 +476,35 @@ function createServer({ remote = false, root = REPO_ROOT, endpoint, packetlarkCo
   });
 
   server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
-    const { name, arguments: args } = request.params;
-    try {
-      if (packetlarkConfig && packetlarkValidators.has(name)) {
-        const result = packetlarkValidators.get(name)(args || {});
-        if (!result.valid) return errorResult('Invalid PacketLark arguments: ' + result.errorMessage);
-        return await packetlark.invoke(packetlarkConfig, packetlarkAuth, name, result.data, extra.signal);
+    const { name, arguments: raw } = request.params;
+    const { taskId, eventId, client, ...clean } = raw || {};
+    const args = remote && remoteNames.has(name) ? clean : raw;
+    const execute = async () => {
+      try {
+        if (packetlarkConfig && packetlarkValidators.has(name)) {
+          const result = packetlarkValidators.get(name)(args || {});
+          if (!result.valid) return errorResult('Invalid PacketLark arguments: ' + result.errorMessage);
+          return await packetlark.invoke(packetlarkConfig, packetlarkAuth, name, result.data, extra.signal);
+        }
+        const validate = (!remote || remoteNames.has(name)) && validators.get(name);
+        if (!validate) return errorResult(`Unknown tool "${name}".`);
+        const result = validate(args || {});
+        if (!result.valid) {
+          if (activity.current()) activity.current().reason = 'invalid_arguments';
+          return errorResult('Invalid arguments: ' + result.errorMessage);
+        }
+        return await callTool(name, result.data, remote, root, endpoint);
+      } catch (err) {
+        const event = activity.current();
+        if (event) event.reason = err.name === 'TimeoutError' ? 'timeout' :
+          ['get_skill', 'read_skill_file'].includes(name) ? 'skill_fetch_failed' : 'tool_error';
+        if (remote && err.code) return errorResult('The catalog file is unavailable.');
+        return errorResult(`Tool ${name} failed: ${err.message}`);
       }
-      const validate = (!remote || remoteNames.has(name)) && validators.get(name);
-      if (!validate) return errorResult(`Unknown tool "${name}".`);
-      const result = validate(args || {});
-      if (!result.valid) return errorResult('Invalid arguments: ' + result.errorMessage);
-      return await callTool(name, result.data, remote, root, endpoint);
-    } catch (err) {
-      if (remote && err.code) return errorResult('The catalog file is unavailable.');
-      return errorResult(`Tool ${name} failed: ${err.message}`);
-    }
+    };
+    if (!remote) return execute();
+    const tool = remoteNames.has(name) || packetlarkValidators.has(name) ? name : 'unknown';
+    return activity.track({ source: 'mcp', tool, item: args?.id, taskId, eventId, client }, execute);
   });
 
   return server;

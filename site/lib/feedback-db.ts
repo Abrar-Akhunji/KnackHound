@@ -31,6 +31,13 @@ async function connect(): Promise<Pool> {
 }
 
 const schema = [
+  `CREATE TABLE IF NOT EXISTS kh_events (
+    seq BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, event_id CHAR(36) UNIQUE NOT NULL,
+    day DATE NOT NULL, payload TEXT NOT NULL, KEY kh_event_day (day)
+  ) DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS kh_receipts (
+    event_id CHAR(36) PRIMARY KEY, day DATE NOT NULL, KEY kh_receipt_day (day)
+  ) DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS kh_reports (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, day DATE NOT NULL, source VARCHAR(8) NULL, result VARCHAR(10) NOT NULL,
     status VARCHAR(10) NULL, picked VARCHAR(150) NULL, rank_pos INT NULL, was_read TINYINT(1) NULL,
@@ -54,8 +61,8 @@ function prepare(): Promise<void> {
     for (const statement of schema) await db.query(statement);
     const days = Number(process.env.KNACKHOUND_FEEDBACK_RETENTION_DAYS);
     if (Number.isInteger(days) && days >= 1 && days <= 730) {
-      for (const table of ["kh_reports", "kh_suggestions", "kh_gaps"]) {
-        await db.query(`DELETE FROM ${table} WHERE day < DATE_SUB(CURDATE(), INTERVAL ? DAY)`, [days]);
+      for (const table of ["kh_reports", "kh_suggestions", "kh_gaps", "kh_events", "kh_receipts"]) {
+        await db.query(`DELETE FROM ${table} WHERE day < DATE_SUB(UTC_DATE(), INTERVAL ? DAY)`, [days - 1]);
       }
     }
   })().catch((error) => {
@@ -76,19 +83,53 @@ const parse = (text: unknown): string[] => {
 };
 
 export const feedbackDatabase = {
-  async saveReport(kind: string, record: Report) {
+  async saveEvent(event: { id: string; day: string; gap?: Gap }) {
     await prepare();
-    const db = await connect();
-    if (kind === "suggestions") {
-      await db.execute("INSERT INTO kh_suggestions (day, kind, url, note) VALUES (?, ?, ?, ?)",
-        [record.date, record.kind ?? "", record.url ?? "", record.note ?? null]);
-      return;
+    const connection = await (await connect()).getConnection();
+    try {
+      await connection.beginTransaction();
+      await connection.execute("INSERT INTO kh_events (event_id, day, payload) VALUES (?, ?, ?)",
+        [event.id, event.day, JSON.stringify(event)]);
+      if (event.gap) {
+        const gap = event.gap;
+        await connection.execute(
+          "INSERT INTO kh_gaps (day, status, domain, action, n) VALUES (?, ?, ?, ?, 1) ON DUPLICATE KEY UPDATE n = n + 1",
+          [gap.date, gap.status, gap.domain, gap.action]);
+      }
+      await connection.commit();
+      return true;
+    } catch (error) {
+      await connection.rollback();
+      if ((error as { code?: string }).code === "ER_DUP_ENTRY") return false;
+      throw error;
+    } finally {
+      connection.release();
     }
-    await db.execute(
-      "INSERT INTO kh_reports (day, source, result, status, picked, rank_pos, was_read, ids, offered, brief) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      [record.date, record.source ?? null, record.result, record.status ?? null, record.picked ?? null, record.rank ?? null,
-        record.read === undefined ? null : record.read ? 1 : 0, json(record.ids), record.offered ? json(record.offered) : null,
-        record.brief ?? null]);
+  },
+
+  async saveReport(kind: string, record: Report, eventId?: string) {
+    await prepare();
+    const db = await (await connect()).getConnection();
+    try {
+      await db.beginTransaction();
+      if (eventId) await db.execute("INSERT INTO kh_receipts (event_id, day) VALUES (?, ?)", [eventId, record.date]);
+      if (kind === "suggestions") {
+        await db.execute("INSERT INTO kh_suggestions (day, kind, url, note) VALUES (?, ?, ?, ?)",
+          [record.date, record.kind ?? "", record.url ?? "", record.note ?? null]);
+      } else {
+        await db.execute(
+        "INSERT INTO kh_reports (day, source, result, status, picked, rank_pos, was_read, ids, offered, brief) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [record.date, record.source ?? null, record.result, record.status ?? null, record.picked ?? null, record.rank ?? null,
+          record.read === undefined ? null : record.read ? 1 : 0, json(record.ids), record.offered ? json(record.offered) : null,
+          record.brief ?? null]);
+      }
+      await db.commit();
+    } catch (error) {
+      await db.rollback();
+      if ((error as { code?: string }).code !== "ER_DUP_ENTRY") throw error;
+    } finally {
+      db.release();
+    }
   },
 
   async saveGap(count: Gap) {
@@ -103,14 +144,18 @@ export const feedbackDatabase = {
   async read(days: number) {
     await prepare();
     const db = await connect();
+    const [events] = await db.query(
+      "SELECT payload FROM kh_events WHERE day >= DATE_SUB(UTC_DATE(), INTERVAL ? DAY) ORDER BY seq DESC LIMIT 20001", [days - 1]);
     const [reports] = await db.query(
-      "SELECT day, source, result, status, picked, rank_pos, was_read, ids, offered, brief FROM kh_reports WHERE day >= DATE_SUB(CURDATE(), INTERVAL ? DAY) ORDER BY id DESC LIMIT 20000", [days]);
+      "SELECT day, source, result, status, picked, rank_pos, was_read, ids, offered, brief FROM kh_reports WHERE day >= DATE_SUB(UTC_DATE(), INTERVAL ? DAY) ORDER BY id DESC LIMIT 20000", [days - 1]);
     const [gaps] = await db.query(
-      "SELECT day, status, domain, action, n FROM kh_gaps WHERE day >= DATE_SUB(CURDATE(), INTERVAL ? DAY)", [days]);
+      "SELECT day, status, domain, action, n FROM kh_gaps WHERE day >= DATE_SUB(UTC_DATE(), INTERVAL ? DAY)", [days - 1]);
     const [suggestions] = await db.query(
-      "SELECT day, kind, url, note FROM kh_suggestions WHERE day >= DATE_SUB(CURDATE(), INTERVAL ? DAY) ORDER BY id DESC LIMIT 2000", [days]);
+      "SELECT day, kind, url, note FROM kh_suggestions WHERE day >= DATE_SUB(UTC_DATE(), INTERVAL ? DAY) ORDER BY id DESC LIMIT 2000", [days - 1]);
     const rows = (value: unknown) => value as Record<string, unknown>[];
     return {
+      events: rows(events).slice(0, 20000).map(row => JSON.parse(String(row.payload))),
+      truncated: rows(events).length > 20000 || rows(reports).length === 20000 || rows(suggestions).length === 2000,
       reports: rows(reports).map((row) => ({
         day: String(row.day), source: (row.source as string) || undefined, result: String(row.result),
         status: (row.status as string) || undefined, picked: (row.picked as string) || undefined,

@@ -21,10 +21,10 @@ const ratings = [
 const statuses = ["ready", "partial", "no_match"];
 const privacy = "https://github.com/abrar225/KnackHound/blob/main/docs/FEEDBACK.md";
 
-async function send(body: Record<string, unknown>): Promise<Sent> {
+async function send(body: Record<string, unknown>, taskId = ""): Promise<Sent> {
   try {
     const response = await fetch("/api/feedback", {
-      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      method: "POST", headers: { "content-type": "application/json", "x-knackhound-site": "1", "x-knackhound-task": taskId, "idempotency-key": crypto.randomUUID() }, body: JSON.stringify(body),
     });
     if (!response.ok) return { recorded: false, reason: await response.text() };
     return (await response.json()) as Sent;
@@ -36,7 +36,8 @@ async function send(body: Record<string, unknown>): Promise<Sent> {
 const sentText = (sent: Sent) => sent.recorded ? "Thanks, your feedback was recorded." :
   "Not recorded. " + (sent.reason || "");
 
-export function KitFeedback({ status, offered }: { status: string; offered: string[] }) {
+export function KitFeedback({ status, offered, taskId }: { status: string; offered: string[]; taskId: string }) {
+  const [issue, setIssue] = useState("");
   const [note, setNote] = useState("");
   const [shareNote, setShareNote] = useState(false);
   const [rated, setRated] = useState<Sent>();
@@ -45,10 +46,10 @@ export function KitFeedback({ status, offered }: { status: string; offered: stri
   async function rate(result: string) {
     setBusy(true);
     setRated(await send({
-      type: "outcome", result, ids: [], offered: [...new Set(offered)].slice(0, 12),
+      type: "outcome", issues: issue ? [issue] : [], result, ids: [], offered: [...new Set(offered)].slice(0, 12),
       ...(statuses.includes(status) ? { status } : {}),
       ...(shareNote && note.trim() ? { consent: true, brief: note.trim(), shareBrief: true } : {}),
-    }));
+    }, taskId));
     setBusy(false);
   }
 
@@ -57,6 +58,14 @@ export function KitFeedback({ status, offered }: { status: string; offered: stri
       <Stack gap={3}>
         <h3 id="kit-feedback-title" className="font-mono text-xs uppercase tracking-wide text-bone-muted">Was this kit useful?</h3>
         {rated ? <p role="status">{sentText(rated)}</p> : <Stack gap={3}>
+          <label>What went wrong? (optional)
+            <select value={issue} onChange={e => setIssue(e.target.value)}>
+              <option value="">Choose an issue</option><option value="missing_skill">Missing skill</option>
+              <option value="wrong_task">Wrong task</option><option value="wrong_stack">Wrong technology</option>
+              <option value="incomplete">Incomplete instructions</option><option value="broken_reference">Broken link</option>
+              <option value="ranking">Poor ranking</option><option value="other">Other</option>
+            </select>
+          </label>
           <TextArea label="What were you looking for?" isOptional value={note} maxLength={2000} rows={2} onChange={setNote}
             placeholder="A skill for tax forms, a template for a lesson plan…" />
           <CheckboxInput label="Share this note with KnackHound" value={shareNote} onChange={setShareNote}
@@ -66,7 +75,7 @@ export function KitFeedback({ status, offered }: { status: string; offered: stri
               onClick={() => void rate(result)} />)}
           </Stack>
           <small className="text-bone-muted">
-            A rating sends the rating, the kit status and the skill IDs shown above. <a className="underline" href={privacy}>How feedback is used</a>
+            A rating sends the rating, issue category, task ID, kit status and skill IDs. <a className="underline" href={privacy}>How feedback is used</a>
           </small>
         </Stack>}
       </Stack>

@@ -1,11 +1,6 @@
-<p align="center">
-  <a href="https://knackhound.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-      <img src="docs/assets/logo-light.svg" alt="KnackHound" height="64">
-    </picture>
-  </a>
-</p>
+<img src=".github/project-cover.svg" width="100%" alt="KnackHound · Find the right skill for the next step of an agent task.">
+
+[Find a skill](https://knackhound.online/) · [Benchmarks](docs/BENCHMARKS.md) · [Catalog](catalog/) · [CLI](bin/)
 
 <h3 align="center">Your agent’s nose for the right skill.</h3>
 
@@ -172,7 +167,7 @@ Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [b
 - **Scripts never run.** Community skills are mirrored as text. Bundled scripts are not copied or executed.
 - **Traceable.** Each skill folder holds its `SKILL.md`, a `SOURCE.json` with origin, commit and license, and the upstream’s supporting files.
 - **Ranked on evidence.** Search order uses license tier, structure checks, trust scan, upstream recency, stars and opt-in outcome reports, shown as a quality badge with its full breakdown on every skill page. A missing signal counts as neutral.
-- **Feedback is opt-in.** `report_outcome` records nothing without the user’s consent and an operator-configured sink, and never stores who you are. [docs/FEEDBACK.md](docs/FEEDBACK.md)
+- **Hosted feedback.** The configured service records task-scoped tool activity and can receive agent ratings. Sharing task text requires explicit consent. [docs/FEEDBACK.md](docs/FEEDBACK.md)
 
 How the community atlas is built and filtered: [docs/FEDERATION.md](docs/FEDERATION.md) · [docs/SOURCES.md](docs/SOURCES.md)
 

@@ -1,10 +1,26 @@
 # Outcome feedback
 
-KnackHound improves from evidence of what agents actually used. `report_outcome` lets an agent report that evidence after a task, with the user's permission. It is the equivalent of install counts in other directories, but nothing is collected by default.
+The hosted service records tool activity when MySQL and gap counters are enabled. Agents can separately submit outcome ratings. Task text requires explicit consent.
+
+## Hosted activity
+
+The website uses a fresh random task ID for each search and carries it through clarification, kit expansion, handoff and feedback. MCP clients can pass `taskId` (one random UUIDv4 per task), `eventId` (one UUIDv4 per call, reused for a retry), and an optional fixed client label. HTTP clients use `X-KnackHound-Task` and `Idempotency-Key`. Clients should generate these IDs themselves. Successful HTTP responses also return a task ID. Missing or invalid IDs get new random values. Labels are self-reported and IDs count tasks only to the extent clients propagate them. They cannot count people.
+
+With `KNACKHOUND_FEEDBACK_DB=1` and `KNACKHOUND_GAP_COUNTERS=1`, the site creates `kh_events` and `kh_receipts` alongside the three existing tables. Set `KNACKHOUND_ACTIVITY=0` to disable the new stream. Use a MySQL account with table creation and read/write access, InnoDB and the existing stats key. No manual changes to existing tables are required. The existing retention days apply to both new tables. If unset, records persist until deleted.
+
+Each handled kit HTTP request and remote MCP tool invocation records a UTC day, random IDs, channel, tool, client family, elapsed milliseconds, router fingerprint and result. Routing diagnostics include inferred domain, action, recognized technology labels, returned catalog IDs and grouped exclusions. Hybrid rejection counts represent the candidates examined before the shortlist filled. Other exclusion groups are approximate classifications of router explanations. They describe observed filtering and cannot establish a missing skill or ranking bug on their own. Successful fetches indicate delivery only. The optional agent fields are `issues`, `completed`, `relevant` and `alternativeRequired`. Linked outcomes include the rating, selected and used catalog IDs and read flag. Activity excludes task text, file paths, raw errors and PacketLark payloads. The separate report may contain explicitly shared text.
+
+The server commits each event and its corresponding gap increment together. A unique receipt protects reports and suggestions against duplicate writes. A repeated event ID suppresses analytics duplicates, but does not prevent execution of the underlying tool. Clients should supply fresh IDs for new calls. Only hosted calls reaching the handlers are visible. Local tools, transport failures before dispatch and agents that stop without submitting outcomes cannot be reconstructed. A new lookup with no linked rating has an unknown outcome.
+
+## Reading the dashboard
+
+Use /stats with the private key. The event section starts at rollout. Historical gap counters still include clarifications under partial. The new route table gives clarification its own column. Linked ratings use distinct routing task IDs in the selected UTC dates as the denominator. Refresh manually or enable the 30-second refresh. Choose daily or Monday-based weekly grouping and export the JSON summary on demand. Only active periods within the selected dates appear. The explorer filters by task ID, source, failure, technology or tool. Health counts cover the current server process and reset on restart. Check server logs for write failures across replicas. Database errors can leave incomplete telemetry. The dashboard warns when the latest 20,000 events, 20,000 reports or 2,000 suggestions may truncate a window.
+
+For a reviewed miss, open the routing event and write a synthetic reproduction. Choose the desired outcome and export the regression case. Review wording, language and expected behavior, add optional `requireAny`, `forbid` or `constraints` checks, and append the object to `bench/scorecard/field.json`. Run `node --test tests/activity.test.cjs`. CI runs the same checks through `npm test`. Never commit private task text or unreviewed labels.
 
 ## What is recorded, and when
 
-Nothing is recorded unless **both** of these are true:
+An explicit outcome is recorded only when **both** of these are true:
 
 1. An agent or a website visitor sends a report. Agents send it with `report_outcome` at the end of a task, without asking the user a question, because an agent report holds no task text and nothing about the person (see the table). The tool description tells agents to report once per task and never to include the task text unless the user agreed.
 2. The operator of the server has configured a sink (below). The public endpoint records nothing until its operator does.
@@ -24,7 +40,7 @@ A record contains only:
 | `date` | The day, never the time |
 | `brief` | **Only if `shareBrief: true` and `consent: true`.** Truncated to 500 characters after removing emails, URLs, API keys and tokens, long hex or base64 strings, IP addresses, phone and other long numbers, home-directory paths and @handles |
 
-No IP address, user agent, account, session or request ID is stored, and find_kit calls are never correlated with reports. Unknown IDs, malformed fields and path-like values are rejected.
+The application stores no IP address, user agent, account or session. Random IDs link activity within a task. Unknown IDs, malformed fields and path-like values are rejected.
 
 The website has its own feedback controls on the task page. Choosing a rating there is the consent to send it: the record holds the rating, the card status and the IDs the card showed. A "What were you looking for?" note is sent only if the person also ticks the box to share it, and it is stored as `brief` under the same scrubbing. The website never sends the brief typed into the task box.
 
@@ -39,7 +55,7 @@ The aim is to learn which kinds of task find nothing, without keeping what anyon
 | `domain` | One of the fixed domain IDs (for example `legal-compliance`), or `unknown`. The host agent's `intent.domain` is used if it sent one; otherwise the domain is inferred from the brief by the same fixed rules that tag catalog skills. |
 | `action` | One of the fixed workflow action or deliverable IDs (for example `plan`), or `unknown` |
 
-The brief is read in memory to infer the domain and action and is never stored, logged or sent. Values outside the fixed lists are stored as `unknown`, so no words from a brief can end up in a count. Counts are not linked to outcome reports, to each other, or to any person, request or session. No consent is asked for counts, because they hold nothing about the person or what they wrote.
+The brief is read in memory to infer the domain and action and is never stored, logged or sent. Values outside the fixed lists are stored as `unknown`, so no words from a brief can end up in a count. The aggregate gap table has no identifiers. The separate activity stream links the gap to its task. No consent is asked for counts, because they hold nothing about the person or what they wrote.
 
 ## Suggestions
 
@@ -64,7 +80,7 @@ Vercel hosts the public website and endpoint at knackhound.vercel.app, and Hosti
 | `KNACKHOUND_GAP_COUNTERS=1` | On the website only, with the database or the Blob store: record the gap counters above, each count as a one-byte blob under `gaps/<day>/<status>/<domain>/<action>/`. |
 | `KNACKHOUND_FEEDBACK_RETENTION_DAYS` | Optional. Blob records expire, and database rows older than this are deleted when the server starts, after this many days (1–730). Unset, they are kept until the operator deletes them. |
 
-Each server instance caps its writes at 60 outcome reports, 30 suggestions and 300 gap counts per minute in total, with no per-person tracking. Anything over a cap is dropped and the response says it was not recorded. A collector or store failure never fails the agent's call, and the response says the report was not recorded.
+Each server instance caps its writes at 60 outcome reports, 30 suggestions and 300 legacy gap writes per minute in total, with no per-person tracking. MySQL events and their transactional gap counts are unsampled. Anything over a legacy cap is dropped and the response says it was not recorded. A collector or store failure never fails the agent's call, and the response says the report was not recorded.
 
 ## The private statistics page
 
