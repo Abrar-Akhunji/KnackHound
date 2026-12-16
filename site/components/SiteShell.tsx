@@ -68,6 +68,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   style={{ display: "block", height: 55, width: "auto", maxWidth: "100%", objectFit: "contain" }}
                 />
               </a>
+              <a
+                href="https://ideakiln.com/ideas/knackhound"
+                target="_blank"
+                rel="noopener"
+                style={{ display: "block", width: "fit-content", maxWidth: "100%", marginTop: "0.75rem" }}
+              >
+                <img
+                  src="https://ideakiln.com/transparent.svg"
+                  alt="Featured on Idea Kiln"
+                  width={200}
+                  height={54}
+                  style={{ display: "block", maxWidth: "100%", height: "auto" }}
+                />
+              </a>
             </div>
 
             <nav className="kh-footer-col" aria-label="Catalog">
