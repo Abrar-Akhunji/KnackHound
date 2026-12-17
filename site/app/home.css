@@ -1884,6 +1884,11 @@ html[data-reveal="ready"] [data-reveal]:not([data-revealed]) { opacity: 0; trans
 .kh-footer-inner a:focus-visible { outline-color: var(--kh-paper); }
 
 .kh-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
   padding-top: 1.8rem;
   border-top: 1px solid var(--kh-line);
 }
@@ -1905,9 +1910,25 @@ html[data-reveal="ready"] [data-reveal]:not([data-revealed]) { opacity: 0; trans
   transition: color .2s, transform .2s;
 }
 .kh-footer-icons a:hover { transform: translateY(-2px); }
+.kh-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.kh-footer-badges a {
+  display: inline-flex;
+  transition: transform .2s;
+}
+.kh-footer-badges a:hover { transform: translateY(-2px); }
+.kh-footer-badges img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 @media (prefers-reduced-motion: reduce) {
-  .kh-footer-icons a { transition: none; }
-  .kh-footer-icons a:hover { transform: none; }
+  .kh-footer-icons a, .kh-footer-badges a { transition: none; }
+  .kh-footer-icons a:hover, .kh-footer-badges a:hover { transform: none; }
 }
 
 /* ---------- Telemetry Tracking Cursor (Discover / only) ---------- */

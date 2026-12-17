@@ -55,33 +55,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <br />
                 Verify every skill.
               </p>
-              <a
-                href="https://startupbase.io/products/knackhound?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-block", marginTop: "1rem", maxWidth: "100%" }}
-              >
-                <img
-                  src="https://statics.startupbase.io/site/badges/launched-on-sb.svg"
-                  alt="Launched on StartupBase"
-                  height={55}
-                  style={{ display: "block", height: 55, width: "auto", maxWidth: "100%", objectFit: "contain" }}
-                />
-              </a>
-              <a
-                href="https://ideakiln.com/ideas/knackhound"
-                target="_blank"
-                rel="noopener"
-                style={{ display: "block", width: "fit-content", maxWidth: "100%", marginTop: "0.75rem" }}
-              >
-                <img
-                  src="https://ideakiln.com/transparent.svg"
-                  alt="Featured on Idea Kiln"
-                  width={200}
-                  height={54}
-                  style={{ display: "block", maxWidth: "100%", height: "auto" }}
-                />
-              </a>
             </div>
 
             <nav className="kh-footer-col" aria-label="Catalog">
@@ -158,6 +131,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <Sparkles size={15} />
                 </PlaybookLink>
               </div>
+            </div>
+            <div className="kh-footer-badges">
+              <a href="https://smollaunch.com" target="_blank" rel="noopener">
+                <img
+                  src="https://smollaunch.com/badges/featured.svg"
+                  alt="KnackHound — Featured on Smol Launch"
+                  loading="lazy"
+                  width={250}
+                  height={60}
+                />
+              </a>
             </div>
           </div>
         </div>
