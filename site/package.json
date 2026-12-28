@@ -1,6 +1,6 @@
 {
   "name": "knackhound-site",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "scripts": {
     "predev": "node scripts/check-delivery.cjs && npm run build:motion-playbook",
