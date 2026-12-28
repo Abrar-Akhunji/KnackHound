@@ -12,6 +12,20 @@ const skills = JSON.parse(
 const resources = JSON.parse(
   fs.readFileSync(path.join(root, "registry/resources.json"), "utf8"),
 ).resources;
+test("Hostinger uses the project configuration and excludes every restricted directory", () => {
+  const { execFileSync } = require("node:child_process");
+  const config = JSON.parse(execFileSync(process.execPath,
+    ["-e", "console.log(JSON.stringify(require('./next.config.js')))"], {
+      cwd: site, env: { ...process.env, NODE_ENV: "production", KNACKHOUND_HOSTINGER_RUNTIME: "1" },
+      encoding: "utf8",
+    }));
+  assert.equal(config.output, "standalone");
+  assert.equal(config.outputFileTracingRoot, root);
+  assert.equal(config.env.KNACKHOUND_RELEASE, require("../../catalog/counts.json").revision);
+  const { mayDeliver } = require("../../lib/catalog-policy");
+  assert.deepEqual(config.outputFileTracingExcludes["/*"],
+    skills.filter(skill => !mayDeliver(skill)).map(skill => "../" + skill.path + "/**/*"));
+});
 test("every catalog item has source media metadata; all cached images are contained local files", () => {
   for (const [kind, entries] of [
     ["skills", skills],
