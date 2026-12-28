@@ -13,6 +13,7 @@
     "test": "vitest run",
     "check:catalog": "vitest run tests/motion-catalog.test.ts",
     "test:budget": "node e2e/budget.mjs",
+    "test:browser": "npm run test:budget && npm run test:shell",
     "preview": "vite preview",
     "coverage": "WRITE_COVERAGE=1 vitest run",
     "validate:exports": "node scripts/validate-exports.mjs",

@@ -17,14 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: npm ci
@@ -63,3 +63,27 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
           node bench/run.mjs --public-only > frozen.json
           node -e "const g=require('./frozen.json').groups.all;console.log('Frozen public briefs: usable '+g.usableKit.count+'/'+g.usableKit.total+', confident wrong '+g.confidentWrong.count+', responses under 2 KiB '+g.responsesUnder2KiB.count)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  playbook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site/motion-playbook-source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/motion-playbook-source/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check Playbook interactions and preview budgets in Chrome
+        run: npm run test:browser
+      - name: Render every Playbook preview and verify cleanup
+        run: npm run test:smoke -- --all --conc=3

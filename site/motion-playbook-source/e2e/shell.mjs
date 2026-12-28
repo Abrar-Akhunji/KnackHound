@@ -18,25 +18,27 @@ const ok = (name, pass, detail = "") => {
 const p = await ctx.newPage();
 const errs = watch(p);
 await p.goto(s.url);
-await p.waitForSelector("article.fx");
-await p.waitForTimeout(800);
+const tiles = p.locator("article.fx-tile[data-id]");
+await tiles.first().waitFor();
 
 /* ---- library: counts, search, filters ---- */
 const cntText = await p.textContent("#cnt");
 ok("library shows the full count", cntText.includes(String(reg.length)), cntText);
-const visible = () => p.$$eval("article.fx:not([hidden])", (a) => a.filter((x) => x.offsetParent !== null || !x.closest("[hidden]")).map((x) => x.dataset.id));
-const allIds = await p.$$eval("article.fx", (a) => a.map((x) => x.dataset.id));
-ok("every new effect has a card", reg.filter((e) => e.origin !== "legacy").every((e) => allIds.includes(e.id)), `${allIds.length} cards`);
+const visible = () => tiles.filter({ visible: true }).evaluateAll((cards) => cards.map((card) => card.dataset.id));
+const allIds = await visible();
+ok("every entry has exactly one card", reg.length === allIds.length && reg.every((e) => allIds.includes(e.id)), `${allIds.length} cards`);
+const reset = p.locator("#clr");
 
 await p.fill("#q", "carousel");
-await p.waitForTimeout(300);
-let v = await visible();
+await reset.waitFor();
+const v = await visible();
 ok("search 'carousel' finds carousel effects", v.includes("curved-carousel") && v.includes("stacked-carousel") && v.length < allIds.length, v.join(","));
 await p.fill("#q", "nonexistent-zzz");
-await p.waitForTimeout(300);
-ok("search with no match shows the empty state", (await visible()).length === 0 && (await p.$eval("#none", (n) => !n.hidden)));
-await p.fill("#q", "");
-await p.click("#clr").catch(() => {});
+await p.locator("#none").waitFor();
+ok("search with no match shows the empty state", (await visible()).length === 0);
+await reset.click();
+await reset.waitFor({ state: "hidden" });
+ok("reset restores all entries", (await visible()).length === reg.length && (await p.inputValue("#q")) === "");
 
 for (const [sel, val, expect] of [
   ["#f-source", "oversight", 21],
@@ -47,26 +49,19 @@ for (const [sel, val, expect] of [
   ["#f-interaction", "scroll", null],
   ["#f-tech", null, null],
 ]) {
-  await p.selectOption("#f-source", "");
-  await p.selectOption("#f-group", "");
-  await p.selectOption("#f-difficulty", "");
-  await p.selectOption("#f-interaction", "");
-  await p.selectOption("#f-tech", "");
   let chosen = val;
   if (sel === "#f-tech") chosen = await p.$eval("#f-tech", (el) => [...el.options].map((o) => o.value).find((x) => x && /webgl|three/i.test(x)) || [...el.options][1].value);
   await p.selectOption(sel, chosen);
-  await p.waitForTimeout(300);
+  await reset.waitFor();
   const ids = (await visible()).filter((id) => reg.some((e) => e.id === id));
   const label = `filter ${sel}=${chosen}`;
   if (expect != null) ok(label + ` shows ${expect}`, ids.length === expect, `got ${ids.length}`);
   else ok(label + " narrows the list", ids.length > 0 && ids.length < allIds.length, `got ${ids.length}`);
+  await reset.click();
+  await reset.waitFor({ state: "hidden" });
 }
-await p.selectOption("#f-source", "");
-await p.selectOption("#f-group", "");
-await p.selectOption("#f-difficulty", "");
-await p.selectOption("#f-interaction", "");
-await p.selectOption("#f-tech", "");
-await p.waitForTimeout(300);
+
+await p.close();
 
 /* ---- detail view per kind ---- */
 const targets = [
@@ -77,25 +72,40 @@ const targets = [
   ["dc-dither-image", "Dithercn (React)"],
 ];
 for (const [id, label] of targets) {
+  console.log("Checking", id);
   const d = await ctx.newPage();
   const e2 = watch(d);
+  await d.addInitScript(() => {
+    window.addEventListener("message", ({ source, origin, data }) => {
+      if (origin === location.origin && source === document.querySelector(".dv iframe.pv-iframe")?.contentWindow && data?.pb === 1 && data.type === "ready") {
+        window.previewReady = data.id;
+      }
+    });
+  });
   await d.goto(`${s.url}#/c/${id}`);
-  await d.waitForSelector(".dv:not([hidden]) iframe.pv-iframe", { timeout: 15000 });
-  await d.waitForTimeout(2500);
+  const iframe = await d.waitForSelector(".dv:not([hidden]) iframe.pv-iframe");
+  const entry = reg.find((e) => e.id === id);
+  await d.waitForFunction((id) => window.previewReady === id, entry.previewId ?? id);
+  const frame = await iframe.contentFrame();
+  await frame.locator("#stage > *").first().waitFor({ state: "attached" });
   ok(`${label}: detail opens with a live iframe`, true);
-  // playground control changes the preview
-  const ctl = await d.$("#pg input[type=text], #pg input[type=range], #pg select");
-  let changed;
-  if (ctl) {
-    const tag = await ctl.evaluate((n) => n.tagName + ":" + n.type);
-    if (tag.startsWith("INPUT:text")) {
-      await ctl.fill("Playground edit " + id);
-      await d.waitForTimeout(600);
-      const fr = d.frames().find((f) => f.url().includes("preview.html"));
-      changed = fr ? await fr.evaluate((t) => document.body.innerText.includes(t) || !!document.querySelector("canvas"), "Playground edit " + id) : false;
-    } else changed = true;
-  } else changed = id.startsWith("dc-");
-  ok(`${label}: playground control reaches the preview`, changed);
+  // Verify the selected value actually arrives in the isolated preview.
+  const variant = entry.origin === "dither";
+  const control = d.locator(variant ? "#variant" : "#pg select[data-k]").first();
+  const key = await control.getAttribute("data-k");
+  const previous = await control.inputValue();
+  await frame.evaluate(() => {
+    window.addEventListener("message", ({ source, origin, data }) => {
+      if (origin !== location.origin || source !== parent || data?.pb !== 1) return;
+      if (data.type === "variant" || data.type === "update") window.playgroundUpdate = data;
+    });
+  });
+  const [value] = await control.selectOption({ index: await control.evaluate((el) => el.selectedIndex === 0 ? 1 : 0) });
+  await frame.waitForFunction(({ key, value, variant }) => {
+    const state = window.playgroundUpdate;
+    return variant ? state?.value === value : state?.params?.[key] === value;
+  }, { key, value, variant });
+  ok(`${label}: playground control reaches the preview`, value !== previous);
   // prompt
   await d.click("#t-prompt");
   await d.waitForSelector("#ptxt");
@@ -110,7 +120,7 @@ for (const [id, label] of targets) {
   }
   ok(`${label}: agent variants differ`, prompts.size >= 3, `${prompts.size} distinct`);
   await d.click('#p-prompt [data-act="copy-prompt"]');
-  await d.waitForTimeout(200);
+  await d.waitForFunction(async () => await navigator.clipboard.readText() === document.querySelector("#ptxt").textContent);
   const clip = await d.evaluate(() => navigator.clipboard.readText());
   ok(`${label}: copy prompt writes to the clipboard`, clip.length > 800 && clip === (await d.textContent("#ptxt")), `${clip.length} chars`);
   // code
@@ -119,7 +129,7 @@ for (const [id, label] of targets) {
   const files = await d.$$eval("#p-code .ftabs button", (a) => a.map((x) => x.textContent));
   ok(`${label}: code tab lists files`, files.length >= 1, files.join(", "));
   await d.click('#p-code [data-act="copy-all"]');
-  await d.waitForTimeout(200);
+  await d.waitForFunction(async (previous) => await navigator.clipboard.readText() !== previous, clip);
   const all = await d.evaluate(() => navigator.clipboard.readText());
   ok(`${label}: copy all code`, all.length > 500 && (/export function mount|export default|export function/.test(all)), `${all.length} chars`);
   const hasHl = await d.$eval("#p-code pre code", (c) => c.querySelectorAll("span").length > 5);
@@ -141,7 +151,7 @@ for (const [id, label] of targets) {
 if (errs.length) ok("library page has no console errors", false, errs.slice(0, 3).join(" | "));
 else ok("library page has no console errors", true);
 await b.close();
-s.stop();
+await s.stop();
 const bad = checks.filter((c) => !c.pass);
 fs.mkdirSync("docs/test-results", { recursive: true });
 fs.writeFileSync("docs/test-results/shell.json", JSON.stringify({ total: checks.length, failed: bad.length, checks }, null, 1));

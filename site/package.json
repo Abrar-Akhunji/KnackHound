@@ -17,9 +17,9 @@
     "build:hostinger": "npm ci --prefix .. --include=dev --no-audit --no-fund && npm ci --prefix motion-playbook-source --include=dev --no-audit --no-fund && node ../scripts/prepare-mirror.cjs && KNACKHOUND_HOSTINGER_RUNTIME=1 KNACKHOUND_PUBLISHED_CLI=$(npm view knackhound@$npm_package_version version --registry=https://registry.npmjs.org --prefer-online --fetch-retries=1 --fetch-timeout=10000 --loglevel=silent) npm run build"
   },
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.12",
-    "@astryxdesign/core": "^0.7.12",
-    "@astryxdesign/theme-neutral": "^0.7.12",
+    "@astryxdesign/cli": "^0.7.36",
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-neutral": "^0.7.36",
     "@vercel/blob": "^3.0.1",
     "animejs": "^4.5.0",
     "ascii-magic-art": "1.1.0",

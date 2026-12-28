@@ -19,12 +19,16 @@ try {
     const errors = watch(page);
     await page.goto(server.url);
     await page.selectOption("#f-source", "dithercn");
-    // A tall simulated viewport makes enough GPU cards eligible for the budget.
+    // Live previews require pointer entry or keyboard focus. Exercise more
+    // cards than the GPU budget so a missing cap would actually fail.
     await page.setViewportSize({ width: profile.width, height: 2200 });
-    await page.locator(".pvbox[data-id]").filter({ visible: true }).first().evaluate((node) => {
-      node.scrollIntoView({ block: "start", behavior: "instant" });
-    });
-    await page.waitForFunction(() => document.querySelector(".pvbox iframe[data-pb]"));
+    const cards = page.locator("article.fx-tile:has(.pvbox[data-id])");
+    for (let i = 0; i <= profile.gpu; i++) {
+      const card = cards.nth(i);
+      if (profile.width >= 720) await card.hover();
+      else await card.focus();
+      await card.locator(".pvbox iframe[data-pb]").waitFor({ state: "attached" });
+    }
     const live = await page.locator(".pvbox iframe[data-pb]").count();
     assert.ok(live <= Math.min(profile.max, profile.gpu), `Dithercn frame budget at ${profile.width}px: ${live}`);
     await page.evaluate(() => {
@@ -50,7 +54,7 @@ try {
   }
 } finally {
   await browser.close();
-  server.stop();
+  await server.stop();
 }
 
 const fallbackServer = await serve(4186);
@@ -62,6 +66,6 @@ try {
   assert.match(await page.locator("#stage [role=status]").textContent(), /WebGL/i);
 } finally {
   await fallbackBrowser.close();
-  fallbackServer.stop();
+  await fallbackServer.stop();
 }
 console.log("Preview budgets, detail cleanup, malformed hash, and unavailable-WebGL fallback passed.");

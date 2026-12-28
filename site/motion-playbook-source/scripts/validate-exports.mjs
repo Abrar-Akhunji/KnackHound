@@ -8,10 +8,10 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync, spawn } from "node:child_process";
-import { setTimeout as sleep } from "node:timers/promises";
+import { execFileSync } from "node:child_process";
+import { preview } from "vite";
 import { unzipSync } from "fflate";
-import { launch, serve, watch } from "../e2e/lib.mjs";
+import { forEachPreview, launch, serve, watch } from "../e2e/lib.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v = "1"] = a.replace(/^--/, "").split("="); return [k, v]; }));
 const reg = JSON.parse(fs.readFileSync("docs/registry.json", "utf8"));
@@ -25,28 +25,24 @@ const report = { project: dir, effects: list.length, downloaded: 0, tsc: null, b
 const s = await serve(4184);
 const b = await launch();
 const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 800 } });
+await ctx.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
 const bundles = new Map();
-let next = 0;
-async function dl() {
-  while (next < list.length) {
-    const e = list[next++];
-    const d = await ctx.newPage();
-    try {
-      await d.goto(`${s.url}#/c/${e.id}`);
-      await d.waitForSelector(".dv:not([hidden])", { timeout: 15000 });
-      await d.click("#t-code");
-      await d.waitForSelector("#p-code .ftabs button", { timeout: 20000 });
-      const [dn] = await Promise.all([d.waitForEvent("download", { timeout: 20000 }), d.click('#p-code [data-act="dl-zip"]')]);
-      bundles.set(e.id, unzipSync(new Uint8Array(fs.readFileSync(await dn.path()))));
-    } catch (err) {
-      console.log("FAIL download", e.id, err.message);
-    }
-    await d.close();
+await forEachPreview(list, 3, async (e) => {
+  const d = await ctx.newPage();
+  try {
+    await d.goto(`${s.url}#/c/${e.id}`, { waitUntil: "domcontentloaded" });
+    await d.waitForSelector(".dv:not([hidden])", { timeout: 15000 });
+    await d.click("#t-code");
+    await d.waitForSelector("#p-code .ftabs button", { timeout: 20000 });
+    const [dn] = await Promise.all([d.waitForEvent("download", { timeout: 20000 }), d.click('#p-code [data-act="dl-zip"]')]);
+    bundles.set(e.id, unzipSync(new Uint8Array(fs.readFileSync(await dn.path()))));
+  } catch (err) {
+    console.log("FAIL download", e.id, err.message);
   }
-}
-await Promise.all([dl(), dl(), dl()]);
+  await d.close();
+});
 await b.close();
-s.stop();
+await s.stop();
 report.downloaded = bundles.size;
 
 /* 2. clean project */
@@ -80,72 +76,69 @@ root.render(<Suspense fallback={null}><Demo /></Suspense>);
 `);
 for (const files of bundles.values()) for (const [n, data] of Object.entries(files)) if (!n.endsWith("/") && !n.endsWith("package.json")) w(`src/effects/${n}`, Buffer.from(data));
 console.log("installing dependencies:", Object.keys(deps).join(", ") || "(none besides react)");
-execFileSync("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], { cwd: dir, stdio: "inherit" });
+// Vite preview sets NODE_ENV=production. The export check needs its own build tools.
+execFileSync("npm", ["install", "--include=dev", "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"], { cwd: dir, stdio: "inherit" });
 
 /* 3. tsc + vite build */
-const run = (cmd, a) => {
+const run = (tool, args) => {
   try {
-    execFileSync(cmd, a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
+    // Resolve only the tools installed by the clean project, without npx fallbacks.
+    const bin = path.join(dir, "node_modules", tool);
+    execFileSync(process.execPath, [bin, ...args], { cwd: dir, stdio: "pipe", encoding: "utf8" });
     return { ok: true };
   } catch (e) {
     return { ok: false, out: String(e.stdout || "") + String(e.stderr || "") };
   }
 };
-report.tsc = run("npx", ["tsc", "--noEmit"]);
+report.tsc = run("typescript/bin/tsc", ["--noEmit"]);
 console.log("tsc --noEmit:", report.tsc.ok ? "clean" : "ERRORS\n" + report.tsc.out.slice(0, 3000));
-report.build = run("npx", ["vite", "build"]);
+report.build = run("vite/bin/vite.js", ["build"]);
 console.log("vite build:", report.build.ok ? "ok" : "FAILED\n" + report.build.out.slice(0, 3000));
 
 /* 4. run every bundle from the clean build */
 if (report.build.ok) {
-  const srv = spawn("npx", ["vite", "preview", "--port", "4185", "--strictPort", "--host", "127.0.0.1"], { cwd: dir, stdio: "ignore", detached: true });
+  const srv = await preview({ root: dir, configFile: false, preview: { host: "127.0.0.1", port: 4185, strictPort: true } });
   const base = "http://127.0.0.1:4185/";
-  for (let i = 0; i < 60; i++) {
-    try { if ((await fetch(base)).ok) break; } catch { /* starting */ }
-    await sleep(250);
-  }
   const b2 = await launch();
   const c2 = await b2.newContext({ viewport: { width: 900, height: 600 } });
-  let n = 0;
-  async function worker() {
-    while (n < list.length) {
-      const e = list[n++];
-      if (!bundles.has(e.id)) continue;
-      const p = await c2.newPage();
-      const errs = watch(p);
-      const r = { id: e.id, notes: [] };
-      try {
-        await p.goto(`${base}?id=${e.id}`);
-        await p.waitForTimeout(e.render === "webgl" ? 2200 : 1300);
-        const m = await p.evaluate(() => {
-          const drawn = (el) => {
-            const r = el.getBoundingClientRect();
-            if (r.width <= 4 || r.height <= 4) return false;
-            if (/^(CANVAS|SVG|IMG|VIDEO)$/i.test(el.tagName)) return true;
-            return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-          };
-          const vis = [...document.querySelectorAll("#root *")].filter(drawn).length;
-          return { vis, styles: document.querySelectorAll("style[data-pb]").length };
-        });
-        if (!m.vis) r.notes.push("nothing visible");
-        await p.evaluate(() => window.__unmount());
-        await p.waitForTimeout(150);
-        const after = await p.evaluate(() => ({ styles: document.querySelectorAll("style[data-pb]").length, kids: document.getElementById("root").children.length, canvases: document.querySelectorAll("canvas").length }));
-        if (after.styles) r.notes.push(`${after.styles} style tag(s) left after unmount`);
-        if (after.kids || after.canvases) r.notes.push(`DOM left after unmount (${after.kids} children, ${after.canvases} canvases)`);
-      } catch (err) {
-        r.notes.push("exception: " + err.message);
-      }
-      if (errs.length) r.notes.push(...errs.slice(0, 2));
-      r.ok = !r.notes.length;
-      if (!r.ok) console.log("FAIL run", r.id, r.notes.join(" | "));
-      report.runtime.push(r);
-      await p.close();
+  await forEachPreview(list, 3, async (e) => {
+    if (!bundles.has(e.id)) return;
+    const p = await c2.newPage();
+    const errs = watch(p);
+    const r = { id: e.id, notes: [] };
+    try {
+      await p.goto(`${base}?id=${e.id}`);
+      await p.locator(e.render === "webgl" ? "#root canvas" : "#root > *").first().waitFor({
+        state: "attached", timeout: e.render === "webgl" ? 90000 : 30000,
+      });
+      await p.waitForTimeout(e.render === "webgl" ? 2200 : 1300);
+      const m = await p.evaluate(() => {
+        const drawn = (el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width <= 4 || r.height <= 4) return false;
+          if (/^(CANVAS|SVG|IMG|VIDEO)$/i.test(el.tagName)) return true;
+          return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        };
+        const vis = [...document.querySelectorAll("#root *")].filter(drawn).length;
+        return { vis, styles: document.querySelectorAll("style[data-pb]").length };
+      });
+      if (!m.vis) r.notes.push("nothing visible");
+      await p.evaluate(() => window.__unmount());
+      await p.waitForTimeout(150);
+      const after = await p.evaluate(() => ({ styles: document.querySelectorAll("style[data-pb]").length, kids: document.getElementById("root").children.length, canvases: document.querySelectorAll("canvas").length }));
+      if (after.styles) r.notes.push(`${after.styles} style tag(s) left after unmount`);
+      if (after.kids || after.canvases) r.notes.push(`DOM left after unmount (${after.kids} children, ${after.canvases} canvases)`);
+    } catch (err) {
+      r.notes.push("exception: " + err.message);
     }
-  }
-  await Promise.all([worker(), worker(), worker()]);
+    if (errs.length) r.notes.push(...errs.slice(0, 2));
+    r.ok = !r.notes.length;
+    if (!r.ok) console.log("FAIL run", r.id, r.notes.join(" | "));
+    report.runtime.push(r);
+    await p.close();
+  });
   await b2.close();
-  try { process.kill(-srv.pid); } catch { /* stopped */ }
+  await srv.close();
 }
 
 const rtBad = report.runtime.filter((r) => !r.ok).length;

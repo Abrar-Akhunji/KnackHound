@@ -7,7 +7,21 @@ import { resolve } from "node:path";
 // Tailwind v4 is only imported by the Dithercn preview chunk, so it never touches the shell's hand-written CSS.
 export default defineConfig({
   base: "./",
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    {
+      name: "playbook-browser-modules",
+      apply: "build",
+      enforce: "pre",
+      transform(source, id, options) {
+        // The preview runs entirely in the browser. Leave React Server Component
+        // boundaries intact in raw source downloads and any future SSR build.
+        if (options?.ssr || !/\.[cm]?[jt]sx?$/.test(id)) return;
+        const directive = /^(["'])use client\1;?/;
+        if (directive.test(source)) return { code: source.replace(directive, ""), map: null };
+      },
+    },
+  ],
   resolve: {
     alias: [
       // The Dithercn docs examples target Next.js; in the preview host `next/link` is a plain anchor.

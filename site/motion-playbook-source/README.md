@@ -77,12 +77,12 @@ The code tab shows the same source the preview runs. The zip contains the effect
 | Command | What it checks |
 |---|---|
 | `npm run lint` / `npm run typecheck` | ESLint (zero warnings) and `tsc --noEmit` in strict mode |
-| `npm run test` | 67 Vitest tests: registry integrity, every effect's params, source coverage, export wrapper naming |
-| `node e2e/smoke.mjs --origin=effect\|dither\|legacy [--mobile] [--reduced]` | opens every preview: no console errors, nothing blank, no horizontal overflow, update/replay/pause/play/destroy leave no styles or DOM behind |
-| `node e2e/shell.mjs` | 72 checks on the shell: search, every filter, detail view, playground, 4 prompt variants, copy, code tabs, zip contents, docs |
+| `npm test` | Registry integrity, effect parameters, source coverage, export naming and the generated motion catalog |
+| `npm run test:browser` | CI checks for desktop and mobile preview limits, focus and hover, reduced motion, WebGL fallback, search, filters, playground updates, clipboard contents and ZIP downloads |
+| `npm run test:smoke -- --all` | Render every entry, check overflow and browser errors, and verify effect cleanup. Add `--mobile --reduced` for mobile reduced motion or replace `--all` with `--origin=legacy` to check just the classic cards. |
 | `npm run validate:exports` | downloads all 57 effect and section zips through the UI, builds them in a fresh Vite + React + TypeScript project (strict `tsc`, `vite build`), then runs each one in Chrome and unmounts it |
 
-The smoke and shell suites need a build (`npm run build`) and Google Chrome at `/usr/bin/google-chrome`. Results are written to `docs/test-results/`.
+Run `npm run build` before the browser suites. The preview server uses `dist/` and serves thumbnails from the site's `public/motion-thumbs/` directory. To check the build produced by Next.js, set `PLAYBOOK_DIST=../public/motion-playbook`. Chrome is detected in its standard macOS and Linux locations. Set `CHROME_PATH` to use another installation. The shell and smoke suites write reports to `docs/test-results/`.
 
 ## Known limitations
 
