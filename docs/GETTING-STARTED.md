@@ -2,7 +2,7 @@
 
 The repository is a catalog plus a CLI. Skills live in `skills/<domain>/<skill>/`, the generated index is `registry/skills.json`, and `bin/knackhound.js` browses, searches, scans, validates, and exports them.
 
-Read the catalog directly in Git. For the CLI, use Node 20 or newer and run `npm ci` at the repository root.
+Read the catalog directly in Git. The published CLI supports Node 20 or newer. For development, tests and releases, use Node 22 or newer and run `npm ci` at the repository root.
 
 ## Start with a task
 
@@ -67,7 +67,7 @@ Every export writes a version 2 `knackhound.export.json`. Its `skills` array lis
 
 ### One skill, curated or community: `add`
 
-This checkout targets CLI version 0.1.0 for `add`. Check `npm view knackhound version` before relying on the command from npm.
+The `add` command is available in KnackHound 0.1.0 and later. Check your installed version with `knackhound --version`.
 
 ```bash
 node bin/knackhound.js add frontend/frontend-design                      # .agents/skills/frontend-design

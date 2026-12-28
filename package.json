@@ -1,6 +1,6 @@
 {
   "name": "knackhound",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KnackHound routes tasks over MCP and the CLI to 3,139 deliverable skills (315 curated and 2,824 community), 224 resources and the Motion Playbook.",
   "main": "bin/knackhound.js",
   "files": [
@@ -372,7 +372,8 @@
     "scorecard:universal": "node bench/scorecard/run.mjs --suite universal",
     "scorecard:universal:check": "node bench/scorecard/run.mjs --suite universal --check",
     "check:package": "node scripts/check-package.cjs",
-    "prepublishOnly": "npm test && npm run check:package"
+    "audit:dependencies": "npm audit --include=dev --audit-level=low && npm --prefix site audit --include=dev --audit-level=low && npm --prefix site/motion-playbook-source audit --include=dev --audit-level=low",
+    "prepublishOnly": "npm run audit:dependencies && npm test && npm run check:package"
   },
   "keywords": [
     "ai-agent",
@@ -403,9 +404,13 @@
   },
   "homepage": "https://github.com/abrar225/KnackHound#readme",
   "dependencies": {
-    "@hono/node-server": "^2.1.9",
+    "@hono/node-server": "~2.1.13",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "hono": "^4.13.28",
     "jose": "^5.10.0",
-    "tar": "^7.5.23"
+    "tar-fs": "^3.1.5"
+  },
+  "devDependencies": {
+    "tar": "^8.2.3"
   }
 }

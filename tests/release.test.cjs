@@ -25,7 +25,7 @@ test('verify the packed bytes, file permissions and complete member list before 
   const hash = require('node:crypto').createHash('sha256').update('Example').digest('hex');
   const expected = new Map([[notice, { hash, executable: false }]]);
   const check = (...members) => {
-    require('tar').create({ file, cwd: dir, sync: true, gzip: true }, ['package/package.json', ...members]);
+    require('tar').createSync({ file, cwd: dir, gzip: true }, ['package/package.json', ...members]);
     verifyArchive(file, expected);
   };
   check(notice);

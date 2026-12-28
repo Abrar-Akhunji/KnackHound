@@ -115,8 +115,7 @@ test('native download contains only the requested skill, including recursive not
   const archive = await handleRequest(new Request(url));
   assert.equal(archive.status, 200);
   assert.match(archive.headers.get('content-disposition'), /prisma-client-api\.tar\.gz/);
-  const { pipeline } = require('node:stream/promises');
-  await pipeline(require('node:stream').Readable.fromWeb(archive.body), require('tar').extract({ cwd: dir }));
+  await require('tar').extract({ input: archive.body, cwd: dir });
   assert.deepEqual(fs.readdirSync(dir), ['prisma-client-api']);
   const installed = path.join(dir, 'prisma-client-api');
   const source = path.resolve(__dirname, '../skills/backend-api/prisma-client-api');

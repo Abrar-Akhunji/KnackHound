@@ -12,6 +12,7 @@ Build the CLI and website from the same reviewed commit. The CLI, MCP server and
 npm ci
 npm --prefix site ci
 npm --prefix site/motion-playbook-source ci
+npm run audit:dependencies
 npm run build:registry
 npm run build:index
 npm run validate
@@ -19,6 +20,8 @@ npm run docs
 node bin/knackhound.js stats --json
 git diff --check
 ```
+
+The audit covers all three lockfiles, including development dependencies. Resolve any advisories and rerun the checks before publishing. The package test also audits the versions resolved by a fresh consumer install.
 
 Review the generated changes, including the explicit npm allowlist in `package.json`. A record may remain searchable even when its files are withheld. Commit the generated files with their sources.
 

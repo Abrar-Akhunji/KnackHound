@@ -28,6 +28,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
+      - name: Audit CLI, website and Motion Playbook lockfiles
+        run: npm run audit:dependencies
       - name: Tests and registry validation
         run: npm test
       - name: Verify the npm archive and a clean consumer installation

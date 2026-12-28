@@ -18,7 +18,7 @@ export default defineConfig({
   build: {
     target: "es2022",
     chunkSizeWarningLimit: 900,
-    rollupOptions: { input: { index: resolve(__dirname, "index.html"), preview: resolve(__dirname, "preview.html") } },
+    rollupOptions: { input: { index: resolve(import.meta.dirname, "index.html"), preview: resolve(import.meta.dirname, "preview.html") } },
   },
   server: { host: "0.0.0.0" },
 });

@@ -52,13 +52,11 @@ function verifyArchive(file, expected = expectedFiles()) {
   const remaining = new Map(expected);
   const errors = [];
   let manifest;
-  tar.list({ file, strict: true, sync: true, onentry(entry) {
+  tar.listSync({ file, strict: true, onEntry(entry) {
     const name = entry.path;
     if (entry.type !== 'File') errors.push('Unexpected tar member type: ' + name);
     if (name === 'package/package.json' && !manifest) {
-      const chunks = [];
-      entry.on('data', chunk => chunks.push(chunk));
-      entry.on('end', () => { manifest = JSON.parse(Buffer.concat(chunks)); });
+      manifest = JSON.parse(entry.text());
       return;
     }
     const ref = remaining.get(name);
@@ -68,12 +66,10 @@ function verifyArchive(file, expected = expectedFiles()) {
     }
     remaining.delete(name);
     const hash = createHash('sha256');
-    entry.on('data', chunk => hash.update(chunk));
-    entry.on('end', () => {
-      if (hash.digest('hex') !== ref.hash || !!(entry.mode & 0o111) !== ref.executable) {
-        errors.push('Content or executable mode mismatch: ' + name);
-      }
-    });
+    for (const chunk of entry.body) hash.update(chunk);
+    if (hash.digest('hex') !== ref.hash || !!(entry.mode & 0o111) !== ref.executable) {
+      errors.push('Content or executable mode mismatch: ' + name);
+    }
   } });
   for (const missing of remaining.keys()) errors.push('Missing member: ' + missing);
   assert.equal(errors.length, 0, errors.slice(0, 8).join('\n'));
@@ -85,6 +81,7 @@ function smokeTest(file, dir) {
   fs.writeFileSync(path.join(dir, 'package.json'), '{"private":true}');
   execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-online', file],
     { cwd: dir, stdio: 'inherit' });
+  execFileSync('npm', ['audit', '--audit-level=low'], { cwd: dir, stdio: 'inherit' });
   const installed = path.join(dir, 'node_modules/knackhound');
   const cli = path.join(installed, 'bin/knackhound.js');
   if (process.platform !== 'win32') {

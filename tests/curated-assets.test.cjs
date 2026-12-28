@@ -3,8 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { Readable } = require('node:stream');
-const { pipeline } = require('node:stream/promises');
 const tar = require('tar');
 const { handleRequest } = require('../lib/kit-http');
 const { makeLock } = require('../lib/kit-delivery');
@@ -39,7 +37,7 @@ test('approved archives and text reads include only reviewed files, and extras d
   assert.equal(response.status, 200);
   const extracted = path.join(root, 'extracted');
   fs.mkdirSync(extracted);
-  await pipeline(Readable.fromWeb(response.body), tar.extract({ cwd: extracted }));
+  await tar.extract({ input: response.body, cwd: extracted });
   const skill = path.join(extracted, 'webapp-testing');
   assert.deepEqual(fs.readdirSync(extracted), ['webapp-testing']);
   assert.deepEqual(fs.readdirSync(skill), ['LICENSE.txt', 'SKILL.md', 'SOURCE.json', 'examples', 'scripts']);
@@ -55,6 +53,25 @@ test('approved archives and text reads include only reviewed files, and extras d
   }
 });
 
+test('download headers omit host ownership and timestamps and preserve stable archive bytes', async t => {
+  const { request } = fixture(t, 'automations/webapp-testing');
+  const download = async () => {
+    const response = await request({ format: 'archive' });
+    assert.equal(response.status, 200);
+    return Buffer.from(await response.arrayBuffer());
+  };
+  const bytes = await download();
+  assert.deepEqual(bytes, await download());
+  const names = [];
+  await tar.list({ input: bytes, onEntry(entry) {
+    names.push(entry.path);
+    assert.equal(entry.uid, 0);
+    assert.equal(entry.gid, 0);
+    assert.equal(entry.mtime.getTime(), 0);
+  } });
+  assert.ok(names.includes('webapp-testing/SKILL.md'));
+});
+
 test('reviewed local archives omit original workstation paths and keep fallback license notices', async t => {
   const id = 'frontend/vercel-react-best-practices';
   const { dir, root, request } = fixture(t, id);
@@ -63,7 +80,7 @@ test('reviewed local archives omit original workstation paths and keep fallback 
   assert.equal(response.status, 200);
   const extracted = path.join(root, 'extracted');
   fs.mkdirSync(extracted);
-  await pipeline(Readable.fromWeb(response.body), tar.extract({ cwd: extracted }));
+  await tar.extract({ input: response.body, cwd: extracted });
   const skill = path.join(extracted, 'vercel-react-best-practices');
   const provenance = JSON.parse(fs.readFileSync(path.join(skill, 'SOURCE.json'), 'utf8'));
   assert.ok(!Object.hasOwn(provenance, 'originalPath'));

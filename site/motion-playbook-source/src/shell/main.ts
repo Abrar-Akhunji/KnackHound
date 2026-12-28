@@ -146,7 +146,7 @@ function buildTile(e: Entry, index: number): HTMLElement {
   article.setAttribute("aria-label", `Inspect ${e.title}`);
   article.style.setProperty("--h", `${h}px`);
 
-  let stageHtml = "";
+  let stageHtml: string;
   if (e.origin === "legacy" && typeof e.legacyIndex === "number") {
     const leg = T[e.legacyIndex];
     const flags = leg?.[4] ?? "";
