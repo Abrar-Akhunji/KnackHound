@@ -1,6 +1,6 @@
 # Adding a Skill
 
-This catalog preserves existing skills. Do not author a new skill or rewrite upstream instructions. The six-document guide is the explicit exception: its source page is rendered with attribution, a raw response snapshot, and an extraction ledger. Existing local copies are retained with their recorded provenance; a local installation does not establish upstream authorship or redistribution rights.
+This catalog preserves existing skills. Do not author a new skill or rewrite upstream instructions. A local installation does not establish redistribution rights. Keep unresolved entries, including the six-document guide, as [metadata only](LICENSING.md).
 
 ## Before adding
 
@@ -49,6 +49,7 @@ Change the manifest commit deliberately when upgrading a skill. Do not label a l
 
 ```bash
 python3 scripts/build-registry.py
+npm run build:index
 npm run validate
 node scripts/build-docs.js
 npm test

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/CatalogDirectory";
 import { siteName } from "@/lib/brand";
 import { federatedSkills } from "@/lib/registry";
 import { SkillBadges } from "@/components/explorer/SkillBadges";
-import { cliSupportsAdd } from "@/lib/release";
+import { cliSupportsAdd, publishedCli } from "@/lib/release";
 
 type Params = { id: string[] };
 type Props = { params: Promise<Params> };
@@ -66,7 +66,7 @@ export default async function Page({ params }: Props) {
             Agents connected to KnackHound over MCP can read it directly with <code>get_skill</code> and the ID{" "}
             <code>{skill.id}</code>.
           </p>
-          {cliSupportsAdd() && <pre className="federated-install"><code>npx knackhound add {skill.id}</code></pre>}
+          {cliSupportsAdd() && <pre className="federated-install"><code>npx knackhound@{publishedCli} add {skill.id}</code></pre>}
           <p>This is third-party content: review it before relying on it.</p>
           {(references.length > 0 || scripts.length > 0) && (
             <>

@@ -11,7 +11,7 @@ const componentLabels: Record<string, string> = {
 
 /** License, delivery tier and composite quality, with the quality breakdown always visible. */
 export function SkillBadges({ license, quality }: { license: string; quality: Quality }) {
-  const verified = !["unverified", "unknown", "unlicensed"].includes(license);
+  const verified = quality.deliverable && !["unverified", "unknown", "unlicensed"].includes(license);
   return (
     <section className="skill-badges" aria-label="License and catalog signals">
       <ul className="skill-badge-row">

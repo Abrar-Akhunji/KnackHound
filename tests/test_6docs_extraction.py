@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -18,29 +19,50 @@ def block(kind, title="", children=None):
 
 class SixDocsExtractionTests(unittest.TestCase):
     def setUp(self):
-        self.snapshot = json.loads((sixdocs.DEST / "references/source-page.json").read_text())
+        # CI uses a synthetic page with the same mapping and no source prose.
+        # An authorized local backup can exercise the original snapshot as well.
+        self.original = os.environ.get("KNACKHOUND_PRIVATE_6DOCS")
+        if self.original:
+            self.dest = Path(self.original)
+            self.snapshot = json.loads((self.dest / "references/source-page.json").read_text())
+            return
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dest = Path(tmp.name)
+        (self.dest / "SOURCE.json").write_text("{}")
+        ids = sixdocs.EXPECTED_CODE_BLOCK_IDS
+        blocks = {sixdocs.PAGE_ID: block("page", "Example", ["intro", *ids]), "intro": block("text")}
+        blocks["intro"]["value"]["properties"]["title"] = [["Important", [["b"]]], [" sample"], ["file", [["c"]]]]
+        blocks.update({key: block("code", f"Sample {index}") for index, key in enumerate(ids)})
+        self.snapshot = {"cursor": {"stack": []}, "recordMap": {"block": blocks}}
+        sixdocs.write_extraction(self.snapshot, self.dest)
 
     def test_saved_page_and_every_generated_file_match_ledger(self):
         guide, codes, blocks = sixdocs.render(self.snapshot["recordMap"], return_ledger=True)
-        self.assertTrue(guide.startswith("# The 6 Documents You Need Before Vibe Coding Any App\n"))
-        self.assertEqual(len(blocks), 82)
+        self.assertTrue(guide.startswith("# The 6 Documents You Need Before Vibe Coding Any App\n" if self.original else "# Example\n"))
+        self.assertEqual(len(blocks), 82 if self.original else 19)
         self.assertEqual(len(codes), 17)
-        self.assertEqual(guide, (sixdocs.DEST / "references/full-guide.md").read_text())
-        ledger = json.loads((sixdocs.DEST / "references/extraction.json").read_text())
+        self.assertEqual(guide, (self.dest / "references/full-guide.md").read_text())
+        ledger = json.loads((self.dest / "references/extraction.json").read_text())
         self.assertEqual(ledger["blocks"], blocks)
         for rel, expected_hash in ledger["files"].items():
-            self.assertEqual(hashlib.sha256((sixdocs.DEST / rel).read_bytes()).hexdigest(), expected_hash, rel)
+            self.assertEqual(hashlib.sha256((self.dest / rel).read_bytes()).hexdigest(), expected_hash, rel)
         for rel, text in codes:
-            self.assertEqual((sixdocs.DEST / rel).read_text(), text.rstrip("\n") + "\n", rel)
-        source = json.loads((sixdocs.DEST / "SOURCE.json").read_text())
+            self.assertEqual((self.dest / rel).read_text(), text.rstrip("\n") + "\n", rel)
+        source = json.loads((self.dest / "SOURCE.json").read_text())
         self.assertEqual(source["extraction"]["snapshotSha256"], ledger["snapshotSha256"])
 
-    def test_actual_source_annotations_survive_rendering(self):
+    def test_source_annotations_survive_rendering(self):
         guide, _ = sixdocs.render(self.snapshot["recordMap"])
-        self.assertIn("**Turn an app idea into clear instructions before asking an AI coding agent to build it.**", guide)
-        self.assertIn("**one at a time in this order**", guide)
-        self.assertIn("`00-app-brief.md`", guide)
-        self.assertIn("`docs`", guide)
+        if not self.original:
+            self.assertIn("**Important** sample`file`", guide)
+            return
+        self.assertRegex(guide, r"\*\*[^*\n]+\*\*")
+        self.assertRegex(guide, r"`[^`\n]+\.md`")
+
+    def test_unlicensed_page_cannot_be_written_to_catalog(self):
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            sixdocs.write_extraction(self.snapshot, ROOT / "skills/planning/vibe-planning-6docs")
 
     def test_missing_or_unsupported_block_fails_instead_of_silently_omitting_it(self):
         records = {"block": {"root": block("page", "Title", ["missing"])}}

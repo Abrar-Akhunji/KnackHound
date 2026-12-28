@@ -75,7 +75,7 @@ test('the slim package leaves out only recoverable vendored files and never inst
   for (const skill of skills) {
     assert.equal(fs.existsSync(path.join(root, skill.path, '.npmignore')), false, 'generated .npmignore left behind in ' + skill.path);
   }
-  // Every curated SKILL.md ships, so instructions never depend on the network.
+  // Slimming never removes approved instructions.
   assert.ok(!list.some(({ name }) => name === 'SKILL.md'));
   // The list command reports the same set.
   const reported = JSON.parse(execFileSync(process.execPath, [path.join(root, 'scripts/package-slim.js'), '--list'], { encoding: 'utf8' }));

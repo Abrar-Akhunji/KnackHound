@@ -27,7 +27,7 @@ node bin/knackhound.js get frontend/frontend-design --out ./selected-assets
 node bin/knackhound.js handoff "Draft a newsletter from my notes"
 ```
 
-With a service available, a consumer needs only the tiny client package. The client has zero npm runtime dependencies. Point `npx` at an existing client directory or a tarball built using `npm pack ./client`. Until publication the package path is required. Running the unqualified public `npx knackhound` resolves another project.
+The standalone client talks to a running service and has zero npm runtime dependencies. Point `npx` at the client directory or a tarball built with `npm pack ./client`. The public `knackhound` package is the full CLI. Compare `GET /api/release` on the service with `node bin/knackhound.js stats --json` in the checkout. See [release checks](RELEASING.md).
 
 ```sh
 export KNACKHOUND_URL=http://127.0.0.1:3737

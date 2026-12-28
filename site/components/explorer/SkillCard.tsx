@@ -66,13 +66,13 @@ export function SkillCard({ skill, onOpen, views }: Props) {
         </h3>
         <p className="tile-description">{skill.description}</p>
         <div className="tile-tags">
-          {skill.capabilities.slice(0, 3).map((capability) => (
+          {skill.deliverable && skill.capabilities.slice(0, 3).map((capability) => (
             <span key={capability}>{capability}</span>
           ))}
-          {!skill.capabilities.length && <span>Instructions</span>}
+          {!skill.deliverable ? <span>Metadata only</span> : !skill.capabilities.length && <span>Instructions</span>}
         </div>
         <div className="tile-footer">
-          <span>{skill.files} files</span>
+          {skill.deliverable && <span>{skill.files} files</span>}
           {skill.catalogedAt && (
             <time title="Catalog retrieval date" dateTime={skill.catalogedAt}>
               {formatDate(skill.catalogedAt)}
@@ -83,11 +83,11 @@ export function SkillCard({ skill, onOpen, views }: Props) {
               ? `${views} local ${views === 1 ? "view" : "views"}`
               : skill.license}
           </span>
-          <CopyButton
+          {skill.deliverable && <CopyButton
             compact
             label={`Copy export command for ${skill.displayName}`}
             value={`node bin/knackhound.js export --target claude --ids ${skill.id}`}
-          />
+          />}
         </div>
       </div>
     </motion.article>

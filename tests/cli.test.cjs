@@ -6,6 +6,8 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 
+const fixtureSkill = name => `---\nlicense: MIT\nauthor: Test author\n---\n# ${name}\n`;
+
 // Small independent catalog: tests stay deterministic while the real imports change.
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'knackhound-cli-'));
@@ -25,7 +27,7 @@ function fixture(t) {
   for (const skill of skills) {
     const dir = path.join(root, skill.path);
     fs.mkdirSync(path.join(dir, 'references'), { recursive: true });
-    fs.writeFileSync(path.join(dir, 'SKILL.md'), `# ${skill.name}\n`);
+    fs.writeFileSync(path.join(dir, 'SKILL.md'), fixtureSkill(skill.name));
     fs.writeFileSync(path.join(dir, 'references/guide.md'), `Guide for ${skill.name}\n`);
     fs.writeFileSync(path.join(dir, 'SOURCE.json'), JSON.stringify({ id: skill.id, origin: 'local-original', license: 'MIT', licenseStatus: 'declared' }));
     inventory[skill.id] = Object.fromEntries(['SKILL.md', 'references/guide.md'].map(name => [
@@ -48,6 +50,13 @@ function fixture(t) {
   };
   return { root, project, skills, run, exportSkill };
 }
+
+test('a local-original label alone cannot authorize distribution under the repository license', t => {
+  const { root, run } = fixture(t);
+  fs.writeFileSync(path.join(root, 'skills/example/alpha/SKILL.md'), '# alpha\n');
+  assert.equal(require(path.join(root, 'lib/catalog-policy')).mayDeliver('example/alpha'), false);
+  assert.notEqual(run('export', '--target', 'agents', '--ids', 'example/alpha').status, 0);
+});
 
 test('JSON search returns resource-only, skill-only, and empty results with the same shape', (t) => {
   const { run } = fixture(t);
@@ -124,7 +133,7 @@ test('--force replaces the whole selected directory and preserves unrelated inst
   assert.deepEqual(result.skills, ['example/alpha', 'example/beta']);
   assert.deepEqual(result.written, ['example/alpha']);
   assert.equal(fs.existsSync(path.join(target, 'alpha/obsolete.txt')), false);
-  assert.equal(fs.readFileSync(path.join(target, 'alpha/SKILL.md'), 'utf8'), '# alpha\n');
+  assert.equal(fs.readFileSync(path.join(target, 'alpha/SKILL.md'), 'utf8'), fixtureSkill('alpha'));
   assert.equal(fs.readFileSync(path.join(target, 'unrelated/keep.txt'), 'utf8'), 'keep');
   assert.ok(!fs.readdirSync(target).some((name) => name.startsWith('.knackhound-stage-')));
 });
@@ -168,7 +177,7 @@ test('source overlap through an output ancestor symlink is rejected', (t) => {
   const result = run('export', '--target', 'agents', '--ids', 'example/alpha', '--out', path.join(root, 'overlap'), '--force');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /source and destination overlap/);
-  assert.equal(fs.readFileSync(path.join(root, 'skills/example/alpha/SKILL.md'), 'utf8'), '# alpha\n');
+  assert.equal(fs.readFileSync(path.join(root, 'skills/example/alpha/SKILL.md'), 'utf8'), fixtureSkill('alpha'));
 });
 
 test('exports cannot write inside an unselected source skill', (t) => {
@@ -199,7 +208,10 @@ test('native export bundles the notice and ignores unrecorded source files when 
   const installed = path.join(project, '.agents/skills/alpha');
   assert.equal(fs.existsSync(path.join(installed, '.env')), false);
   assert.equal(fs.existsSync(path.join(installed, 'references/private.md')), false);
-  assert.equal(fs.readFileSync(path.join(installed, 'KNACKHOUND-LICENSE.txt'), 'utf8'), fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'));
+  const notice = fs.readFileSync(path.join(installed, 'KNACKHOUND-LICENSE.txt'), 'utf8');
+  const terms = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8').split('This license covers')[0];
+  assert.equal(notice, 'MIT license declared in SKILL.md. Attribution: Test author.\n\n' +
+    terms.slice(terms.indexOf('Permission is hereby')).trim());
   const retry = exportSkill('agents');
   assert.deepEqual(retry.retained, ['example/alpha']);
   assert.deepEqual(retry.verified, first.verified);

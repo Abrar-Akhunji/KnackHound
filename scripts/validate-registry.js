@@ -18,6 +18,20 @@ const repoRoot = path.resolve(__dirname, '..');
 
 const errors = [];
 const warnings = [];
+const metadataKeys = new Set(['id', 'name', 'description', 'origin', 'license', 'licenseStatus',
+  'retrievedAt', 'note', 'upstream', 'distribution', 'url', 'extraction']);
+const extractionKeys = new Set(['snapshotSha256', 'pageId', 'blockCount', 'codeBlockCount']);
+
+function validMetadata(source) {
+  if (source.licenseStatus !== 'unverified' || source.upstream != null) return false;
+  return Object.entries(source).every(([key, value]) => {
+    if (!metadataKeys.has(key)) return false;
+    if (key !== 'extraction') return value === null || typeof value === 'string';
+    return source.origin === 'source-page-extraction' && value && typeof value === 'object' &&
+      Object.entries(value).every(([field, entry]) => extractionKeys.has(field) &&
+        (typeof entry === 'string' || Number.isInteger(entry)));
+  });
+}
 
 function error(message) {
   errors.push(message);
@@ -243,19 +257,26 @@ if (skillsRegistry && domainsRegistry && resourcesRegistry) {
     }
 
     const skillFile = path.join(dir, 'SKILL.md');
-    if (!fs.existsSync(skillFile)) {
+    const metadataOnly = skill.distribution === 'metadata-only';
+    const unresolved = ['unverified', 'unlicensed', 'unknown'].includes(skill.license);
+    if (metadataOnly) {
+      if (!unresolved || skill.origin === 'upstream' || skill.upstream ||
+          !isContainedRegularFile(path.join(dir, 'SOURCE.json')) || fs.readdirSync(dir).length !== 1) {
+        error(`${label}: metadata-only entries must be unresolved local records containing only SOURCE.json`);
+      }
+    } else if (!fs.existsSync(skillFile)) {
       error(`${label}: missing SKILL.md`);
       continue;
     }
 
-    const fm = frontmatterOf(skillFile);
-    if (!fm) {
+    const fm = metadataOnly ? null : frontmatterOf(skillFile);
+    if (!metadataOnly && !fm) {
       if (skill.frontmatter) {
         error(`${label}: registry says frontmatter:true but SKILL.md has none`);
       } else {
         warn('frontmatter-missing', `${label}: SKILL.md has no YAML frontmatter (listed with derived description)`);
       }
-    } else {
+    } else if (fm) {
       if (!skill.frontmatter) {
         error(`${label}: frontmatter exists but registry records frontmatter:false`);
       }
@@ -279,7 +300,8 @@ if (skillsRegistry && domainsRegistry && resourcesRegistry) {
     if (!skill.license) {
       error(`${label}: empty license`);
     }
-    if (['unverified', 'unlicensed', 'unknown'].includes(skill.license)) {
+    if (unresolved) {
+      if (!metadataOnly) error(`${label}: unresolved licenses require metadata-only storage`);
       warn('license-unverified', `${label}: license ${skill.license}${skill.licenseDetail ? ` (${skill.licenseDetail})` : ''}`);
     }
 
@@ -289,6 +311,9 @@ if (skillsRegistry && domainsRegistry && resourcesRegistry) {
     } else {
       const source = readJson(sourceFile);
       if (source) {
+        if (source.distribution !== skill.distribution || (metadataOnly && !validMetadata(source))) {
+          error(`${label}: invalid metadata-only source or distribution mismatch`);
+        }
         if (source.id !== skill.id) {
           error(`${label}: SOURCE.json id ${source.id} != ${skill.id}`);
         }
@@ -391,9 +416,6 @@ if (skillsRegistry && domainsRegistry && resourcesRegistry) {
         if (!skillEntry.isDirectory()) continue;
         const id = `${entry.name}/${skillEntry.name}`;
         if (!skillIds.has(id)) error(`unregistered skill directory skills/${id}`);
-        if (!fs.existsSync(path.join(domainDir, skillEntry.name, 'SKILL.md'))) {
-          error(`skills/${id}: directory has no SKILL.md`);
-        }
       }
     }
   }

@@ -1,23 +1,25 @@
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import release from "../catalog/counts.json";
+import manifest from "../package.json";
+import { skills } from "../registry/skills.json";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
+const approved = new Set(manifest.files.filter(file => file.startsWith("skills/")));
+const blocked = skills.filter(skill => !approved.has(skill.path + "/"));
 const nextConfig: NextConfig = {
   env: {
     // Propagate managed archive mode normalization to the bundled server only on Hostinger.
     ...(process.env.KNACKHOUND_HOSTINGER_RUNTIME === "1" ? { KNACKHOUND_HOSTINGER_RUNTIME: "1" } : {}),
-    KNACKHOUND_RELEASE: createHash("sha256")
-    .update(readFileSync("../lib/task-kit.js")).update(readFileSync("../catalog/search-index/index.json"))
-    .update(readFileSync("../lib/nutrition.js"))
-    .update(readFileSync("../lib/factual.js"))
-    .update(readFileSync("../lib/everyday.js")).update(readFileSync("../lib/kit-cards.js"))
-    .update(readFileSync("../lib/upstream-search.js")).update(readFileSync("../lib/intent-contract.js")).digest("hex").slice(0, 10) },
+    KNACKHOUND_RELEASE: release.revision,
+  },
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["@modelcontextprotocol/sdk", "mysql2"],
   outputFileTracingRoot: path.resolve(process.cwd(), ".."),
+  outputFileTracingExcludes: {
+    "/*": blocked.map(skill => "../" + skill.path + "/**/*"),
+  },
   outputFileTracingIncludes: {
     "/api/**/*": ["./.work/notices.json", "../LICENSE", "../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
     "/llms.txt": ["../registry/**/*.json", "../catalog/federated/**/*"],

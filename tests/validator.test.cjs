@@ -48,6 +48,32 @@ function fails(result, pattern) {
   assert.match(result.stdout, pattern);
 }
 
+test('only unresolved local records may omit instructions and they must contain metadata alone', t => {
+  const f = fixture(t);
+  const dir = path.join(f.dir, 'skills/orchestrator/legacy');
+  fs.mkdirSync(dir);
+  const source = { id: 'orchestrator/legacy', name: 'legacy', description: 'An unresolved local skill.',
+    origin: 'local-agent-skills', license: 'unverified-local-copy', licenseStatus: 'unverified', distribution: 'metadata-only' };
+  json(path.join(dir, 'SOURCE.json'), source);
+  assert.equal(f.rebuild().status, 0);
+  assert.equal(f.validate().status, 0);
+  for (const file of ['SKILL.md', 'extra.txt']) {
+    fs.writeFileSync(path.join(dir, file), 'unverified');
+    fails(f.validate(), /metadata-only/);
+    fs.unlinkSync(path.join(dir, file));
+  }
+  for (const field of [{ instructions: 'unverified' }, { originalPath: '/private/skill' },
+    { origin: 'source-page-extraction', extraction: { snapshot: 'raw content' } }]) {
+    json(path.join(dir, 'SOURCE.json'), { ...source, ...field });
+    fails(f.validate(), /invalid metadata-only source/);
+  }
+  json(path.join(dir, 'SOURCE.json'), { ...source, license: 'MIT', licenseStatus: 'declared' });
+  f.rebuild();
+  fails(f.validate(), /metadata-only/);
+  fs.unlinkSync(path.join(f.skill, 'SKILL.md'));
+  fails(f.validate(), /missing SKILL.md/);
+});
+
 test('validation detects changed resource values without modifying source or generated files', (t) => {
   const f = fixture(t);
   f.change('resources/design-ui.json', (data) => { data[0].name = 'Changed source'; });

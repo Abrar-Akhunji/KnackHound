@@ -5,7 +5,8 @@
 | [Getting started](GETTING-STARTED.md) | Browse, search, scan a project, install into an agent, verify the catalog |
 | [Task routing and MCP setup](WORKFLOWS.md) | Use remote MCP, a web link, a text handoff or local stdio |
 | [Host verification](HOST-VERIFICATION.md) | Record of live host trials and remaining limits |
-| [Structure](STRUCTURE.md) | Repository layout, what counts as a skill or resource, the 14 domains |
+| [Structure](STRUCTURE.md) | Repository layout, skill and resource formats, domain taxonomy |
+| [Release checks](RELEASING.md) | Verify the CLI, npm archive, website and catalog revision together |
 | [Adding a skill](ADDING-A-SKILL.md) | Import an existing skill and record its source |
 | [Adding a resource](ADDING-A-RESOURCE.md) | Entry schema, categories, quality bar |
 | [Licensing](LICENSING.md) | Repository license, vendored licenses, inclusion rules, unverified entries |
@@ -18,5 +19,7 @@ Generated pages are rebuilt with:
 
 ```bash
 python3 scripts/build-registry.py
+npm run build:index
+npm run validate
 node scripts/build-docs.js
 ```

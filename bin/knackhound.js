@@ -96,7 +96,8 @@ const dim = (text) => `\u001b[2m${text}\u001b[0m`;
 
 function skillLine(skill) {
   const flag = skill.featured ? '★' : ' ';
-  return `${flag} ${pad(skill.id, 46)} ${truncate(skill.description, 60)}`;
+  const status = require('../lib/catalog-policy').mayDeliver(skill) ? '' : ' [metadata only]';
+  return `${flag} ${pad(skill.id, 46)} ${truncate(skill.description, 60)}${status}`;
 }
 
 function findSkill(query) {
@@ -220,8 +221,9 @@ switch (command) {
     if (!query) fail('usage: knackhound info <domain/skill>');
     const skill = findSkill(query);
     if (!skill) fail(`no skill matches "${query}"`);
+    const deliverable = require('../lib/catalog-policy').mayDeliver(skill);
     if (flags.json) {
-      console.log(JSON.stringify(skill, null, 2));
+      console.log(JSON.stringify({ ...skill, deliverable }, null, 2));
       break;
     }
     console.log(`\n${bold(skill.displayName || skill.name)} ${dim(`(${skill.id})`)}\n`);
@@ -240,7 +242,9 @@ switch (command) {
     }
     console.log(`${pad('files', 14)} ${skill.files}`);
     if (skill.featured) console.log(`${pad('featured', 14)} yes`);
-    console.log(`\n${dim(`Read: ${path.join(repoRoot, skill.path, 'SKILL.md')}`)}\n`);
+    console.log(deliverable
+      ? `\n${dim(`Read: ${path.join(repoRoot, skill.path, 'SKILL.md')}`)}\n`
+      : '\nMetadata-only. Distribution permission has not been verified.\n');
     break;
   }
 
@@ -352,7 +356,7 @@ switch (command) {
     console.log('');
     for (const skill of found) console.log(`  ${skillLine(skill)}`);
     if (missing.length > 0) {
-      console.log(`\n${dim(`not in this repo: ${missing.join(', ')}`)}`);
+      console.log(`\n${dim(`unavailable for export: ${missing.join(', ')}`)}`);
     }
     console.log(`\n${dim('Install the list with: knackhound export --target claude --ids ' + found.map((s) => s.id).join(','))}\n`);
     break;
@@ -442,7 +446,9 @@ switch (command) {
     // Validate every destination before touching any of them. --force only
     // replaces the selected skill directory, never an overlapping source tree.
     const names = new Set();
-    const protectedSources = skills.map((skill) => fs.realpathSync(path.join(repoRoot, skill.path)));
+    // The npm package contains no source directories for metadata-only entries.
+    const protectedSources = skills.map(skill => path.join(repoRoot, skill.path))
+      .filter(dir => fs.existsSync(dir)).map(dir => fs.realpathSync(dir));
     for (const skill of chosen) {
       const name = path.basename(skill.path);
       if (names.has(name)) fail(`export folder collision: ${name}`);
@@ -690,7 +696,17 @@ switch (command) {
     break;
   }
 
+  case '--version':
+  case '-v':
+    console.log(require('../package.json').version);
+    break;
+
   case 'stats': {
+    const release = require('../catalog/counts.json');
+    if (flags.json) {
+      console.log(JSON.stringify(release, null, 2));
+      break;
+    }
     const licenses = {};
     for (const skill of skills) licenses[skill.license] = (licenses[skill.license] || 0) + 1;
     const counts = require('../lib/catalog-counts').catalogCounts();
@@ -702,7 +718,7 @@ switch (command) {
     console.log(`  motion      ${counts.motion} Motion Playbook entries`);
     console.log(`  domains     ${domains.length}`);
     console.log(`  resources   ${resources.length} in ${resourcesFile.categories.length} categories`);
-    console.log(`  generated   ${skillsFile.generatedAt}\n`);
+    console.log(`  release     ${release.version} · ${release.revision}\n`);
     console.log('  licenses');
     for (const [license, count] of Object.entries(licenses).sort((a, b) => b[1] - a[1])) {
       console.log(`    ${pad(license, 30)} ${count}`);
@@ -743,7 +759,8 @@ Usage:
   knackhound mcp-check [endpoint]                  Verify stdio or Streamable HTTP kit discovery
   knackhound agent-rule                            Print the project routing instruction
   knackhound mcp                                   Run the MCP server over stdio
-  knackhound stats                                 Totals and license breakdown
+  knackhound --version                             Installed version
+  knackhound stats [--json]                        Release revision, totals and license breakdown
   knackhound export --target <claude|cursor|antigravity|agents>
                       (--ids a,b | --all) [--out dir] [--force]
                                                     Copy skills into an agent layout

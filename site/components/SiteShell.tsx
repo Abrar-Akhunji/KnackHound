@@ -6,7 +6,7 @@ import { ArrowUpRight, BookOpen, Cpu, Github, Network, Sparkles } from "lucide-r
 import { Header } from "./navigation/Header";
 import { PlaybookLink, PlaybookTransitionProvider } from "./navigation/PlaybookTransition";
 import { generatedAt, stats } from "@/lib/site-meta";
-import { formatDate } from "@/lib/catalog";
+import release from "../../catalog/counts.json";
 import { repositoryUrl } from "@/lib/brand";
 
 const FOOTER_DOMAINS = [
@@ -110,7 +110,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <p>
                 © {new Date(generatedAt).getUTCFullYear()} KnackHound · Built by Abrar Akhunji ·{" "}
                 {stats.skills} skills · {stats.resources} resources · {stats.domains} domains ·{" "}
-                <time dateTime={generatedAt}>{formatDate(generatedAt)}</time>
+                <a href="/api/release">v{release.version} · {release.revision}</a>
               </p>
               <div className="kh-footer-icons" aria-label="Quick links">
                 <a href={repositoryUrl} target="_blank" rel="noreferrer" aria-label="GitHub repository">

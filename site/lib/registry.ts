@@ -59,6 +59,7 @@ export type Skill = {
     ref: string;
   } | null;
   featured: boolean;
+  deliverable: boolean;
   capabilities: string[];
   files: number;
   catalogedAt?: string;
@@ -139,6 +140,7 @@ function loadRegistryData() {
       : {};
     return {
       ...skill,
+      deliverable: mayDeliver(skill),
       credit: skillCredit(skill, source),
       catalogedAt:
         typeof source.retrievedAt === "string" ? source.retrievedAt : undefined,
@@ -155,6 +157,7 @@ function loadRegistryData() {
   return packed;
 }
 
+const { mayDeliver } = require("../../lib/catalog-policy") as { mayDeliver(skill: unknown): boolean };
 const registryData = loadRegistryData();
 export const skills = registryData.skills;
 export const domains = registryData.domains;
@@ -188,7 +191,6 @@ export type SkillDetail = {
 const { rankSkill } = require("../../lib/skill-rank") as {
   rankSkill(skill: unknown): { rank: number; components: Record<string, number> };
 };
-const { mayDeliver } = require("../../lib/catalog-policy") as { mayDeliver(skill: unknown): boolean };
 
 function quality(skill: unknown, deliverable: boolean, tier: Quality["tier"]): Quality {
   const { rank, components } = rankSkill(skill);
@@ -239,14 +241,12 @@ export function getSkillDetail(id: string): SkillDetail | null {
   if (!skill) return null;
 
   const skillDir = path.join(process.cwd(), "..", skill.path);
-  const skillFile = path.join(skillDir, "SKILL.md");
   const sourceFile = path.join(skillDir, "SOURCE.json");
 
-  if (!fs.existsSync(skillFile)) return null;
   const provenance = fs.existsSync(sourceFile) ? JSON.parse(fs.readFileSync(sourceFile, "utf8")) : null;
   if (provenance) delete provenance.originalPath;
 
-  const deliverable = mayDeliver(skill);
+  const deliverable = skill.deliverable && mayDeliver(skill);
   return {
     skill,
     instructions: deliverable

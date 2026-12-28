@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers the original work in this repository: curation, registry,
-CLI, documentation, and skills marked "origin": "local-original".
-Vendored skills remain under their upstream licenses. See THIRD_PARTY_NOTICES.md.
+CLI and documentation. Third-party materials retain their own terms regardless
+of their catalog origin. See THIRD_PARTY_NOTICES.md.

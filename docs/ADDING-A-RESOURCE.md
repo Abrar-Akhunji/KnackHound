@@ -64,6 +64,7 @@ To add a category, create the JSON file and add its ID and title to the `CATEGOR
 
 ```bash
 python3 scripts/build-registry.py
+npm run build:index
 npm run validate
 npm run docs
 ```

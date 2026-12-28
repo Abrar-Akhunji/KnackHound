@@ -12,6 +12,8 @@
 
 const fs = require('fs');
 const path = require('path');
+const { mayDeliver, licenseEvidence } = require('../lib/catalog-policy');
+const { packageFiles, releaseInfo } = require('./release.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 
@@ -52,9 +54,9 @@ for (const skill of skills) {
 const skillLines = [
   '# Skill Catalog',
   '',
-  `Generated from \`registry/skills.json\` on ${generated}. Do not edit by hand: run \`npm run build:registry && npm run docs\`.`,
+  `Generated from \`registry/skills.json\` (catalog date ${generated}). See [release checks](RELEASING.md) to regenerate.`,
   '',
-  `${skills.length} skills across ${domains.length} domains, ${skills.filter((s) => s.featured).length} featured (marked ★).`,
+  `${skills.length} records across ${domains.length} domains. ${skills.filter(mayDeliver).length} are eligible for delivery. A star (★) marks a featured entry.`,
   '',
   '| Domain | Skills | Featured |',
   '| :--- | ---: | ---: |',
@@ -77,8 +79,9 @@ for (const domain of domains) {
   skillLines.push('| :--- | :--- | :--- | :--- |');
   for (const skill of group) {
     const mark = skill.featured ? '★ ' : '';
+    const status = mayDeliver(skill) ? '' : ' (metadata only)';
     skillLines.push(
-      `| ${mark}**${esc(skill.displayName || skill.name)}** | \`${skill.path}\` | ${esc(skill.license)} | ${cell(skill.description)} |`
+      `| ${mark}**${esc(skill.displayName || skill.name)}** | \`${skill.path}\` | ${esc(skill.license)}${status} | ${cell(skill.description)} |`
     );
   }
   skillLines.push('');
@@ -150,7 +153,7 @@ const noticeLines = [
   '',
   `Generated from \`registry/skills.json\` on ${generated}. Do not edit by hand.`,
   '',
-  'This repository vendors skill directories from permissively licensed upstream projects, verbatim.',
+  'This inventory includes both distributed skills and catalog records withheld from delivery.',
   'Each upstream skill keeps its exact source files and executable bits. Its `SOURCE.json` records the pinned commit, SHA-256 hashes, and inherited notices bundled under `upstream-licenses/`. Per-skill license files remain in their source locations.',
   '',
   'The repository-level MIT license in `LICENSE` covers the original work in this repository (curation, registry, CLI, documentation). It does not relicense vendored third-party content.',
@@ -167,9 +170,20 @@ for (const entry of [...repos.values()].sort((a, b) => a.repo.localeCompare(b.re
   noticeLines.push('');
 }
 
-noticeLines.push('## Skills with unverified or missing licenses', '');
+noticeLines.push('## MIT declarations without a separate notice file', '');
+noticeLines.push('These entries retain the MIT text in the root license. Individual exports include a generated notice with the recorded attribution.', '');
+for (const skill of skills) {
+  const evidence = licenseEvidence(skill);
+  if (evidence && !evidence.files.length) noticeLines.push(`- \`${skill.id}\` · ${esc(evidence.author || 'see repository license')}`);
+}
+noticeLines.push('', '## License labels without sufficient delivery evidence', '',
+  'The following entries are blocked from npm and hosted delivery pending verification.', '');
+for (const skill of skills.filter(s => !unverified.includes(s) && !mayDeliver(s))) {
+  noticeLines.push(`- \`${skill.id}\` · ${esc(skill.license)} reported`);
+}
+noticeLines.push('', '## Skills with unverified or missing licenses', '');
 noticeLines.push(
-  'These entries are legacy local copies, local installations, or attributed page extractions without a verified license. They are listed for transparency and remain the property of their respective authors. If you own one of these and want it removed or credited differently, open an issue.',
+  'Only metadata is retained for these entries. Their instructions and supporting files are excluded from distribution. For corrections or removal, open an issue.',
   ''
 );
 noticeLines.push('| Skill | License status | Origin | Detail |');
@@ -203,7 +217,6 @@ console.log(`THIRD_PARTY_NOTICES.md — ${repos.size} upstream projects, ${unver
 // A link-reading assistant needs a compact map even when it cannot call MCP.
 const { workflows, additions } = require('../workflows/routes.json');
 const resourceLinks = new Map(resources.map(({ id, url, pricing }) => [id, url + ' (' + pricing + ')']));
-const { mayDeliver } = require('../lib/catalog-policy');
 const allowedSkill = id => id && mayDeliver(id) ? id : undefined;
 const guide = [
   '# KnackHound for a browsing assistant', '',
@@ -242,7 +255,7 @@ const { catalogCounts } = require('../lib/catalog-counts');
 const counts = catalogCounts();
 const number = (value) => value.toLocaleString('en-US');
 const countValues = {
-  curated: counts.curated.total, community: counts.federated.deliverable, deliverable: counts.deliverable,
+  curated: counts.curated.total, approved: counts.curated.deliverable, community: counts.federated.deliverable, deliverable: counts.deliverable,
   indexed: counts.indexed, resources: counts.resources, motion: counts.motion, unverified: counts.curated.unverifiedLicenses,
   domains: counts.domains,
 };
@@ -258,11 +271,11 @@ function fillCounts(text) {
 }
 for (const relative of ['README.md', 'AGENTS.md']) emit(relative, fillCounts(fs.readFileSync(path.join(repoRoot, relative), 'utf8')));
 const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-packageJson.description = `The right skill for every AI agent task: a skill router and MCP server with hybrid search over ${number(counts.deliverable)} deliverable skills (${number(counts.curated.total)} curated, ${number(counts.federated.deliverable)} verified community), ${number(counts.resources)} resources and the Motion Playbook. Says so when nothing fits.`;
+packageJson.files = packageFiles();
+packageJson.description = `KnackHound routes tasks over MCP and the CLI to ${number(counts.deliverable)} deliverable skills (${number(counts.curated.deliverable)} curated and ${number(counts.federated.deliverable)} community), ${number(counts.resources)} resources and the Motion Playbook.`;
 emit('package.json', JSON.stringify(packageJson, null, 2) + '\n');
 // A small counts file for client components that must not bundle the registry.
-emit('catalog/counts.json', JSON.stringify({ curated: counts.curated.total, deliverable: counts.deliverable,
-  community: counts.federated.deliverable, indexed: counts.indexed, resources: counts.resources, motion: counts.motion }, null, 2) + '\n');
+emit('catalog/counts.json', JSON.stringify(releaseInfo(counts), null, 2) + '\n');
 
 if (checkOnly) {
   if (drift.length) {

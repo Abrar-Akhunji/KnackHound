@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the vibe-planning-6docs skill from the public Notion page.
+"""Verify a private six-document extraction outside the repository.
 
 The page is fetched from Notion's public loadPageChunk endpoint and rendered
 block-for-block into references/full-guide.md. Every code block is also saved
@@ -13,7 +13,6 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEST = ROOT / "skills" / "planning" / "vibe-planning-6docs"
 PAGE_ID = "3d313d90-aa8f-8076-9b6a-ecefb5f83f45"
 SOURCE_URL = (
     "https://midi-garment-d51.notion.site/"
@@ -189,8 +188,10 @@ def render(record_map, page_id=PAGE_ID, codefile_map=None, return_ledger=False):
     return (*result, ledger) if return_ledger else result
 
 
-def write_extraction(data, dest=DEST):
+def write_extraction(data, dest):
     """Validate the whole page before writing any generated content."""
+    if dest.resolve() == ROOT or ROOT in dest.resolve().parents:
+        raise ValueError("Unlicensed extraction must stay outside the repository")
     if data.get("cursor", {}).get("stack") != []:
         raise ValueError("Snapshot contains an unfinished pagination cursor")
     guide, codes, ledger = render(data["recordMap"], return_ledger=True)
@@ -231,10 +232,11 @@ def write_extraction(data, dest=DEST):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True, help="Private output directory outside the repository")
     parser.add_argument("--snapshot", type=Path, help="Rebuild from a saved complete Notion response instead of fetching")
     args = parser.parse_args()
     data = json.loads(args.snapshot.read_text()) if args.snapshot else fetch()
-    extraction = write_extraction(data)
+    extraction = write_extraction(data, args.out)
     print(f"wrote {extraction['codeBlockCount']} code files, full-guide.md, source snapshot and ledger ({extraction['blockCount']} blocks)")
 
 

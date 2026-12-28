@@ -13,6 +13,37 @@ async function text(path) {
   return response.text();
 }
 
+test('deployed version, revision, counts and skill permissions match this checkout', async () => {
+  const release = require('../../catalog/counts.json');
+  assert.deepEqual(JSON.parse(await text('/api/release')), release);
+  const home = await text('/');
+  assert.ok(home.includes(release.revision));
+  const { mayDeliver } = require('../../lib/catalog-policy');
+  const allowed = skills.find(s => mayDeliver(s));
+  const blocked = skills.filter(s => !mayDeliver(s));
+  for (const skill of [allowed, ...blocked]) {
+    const page = await text('/skills/' + skill.id);
+    const detail = JSON.parse(await text('/api/skill?id=' + encodeURIComponent(skill.id)));
+    assert.equal(detail.quality.deliverable, mayDeliver(skill), skill.id);
+    assert.equal(page.includes('id="detail-export"'), mayDeliver(skill), skill.id);
+    if (!mayDeliver(skill)) {
+      assert.match(detail.instructions, /^Metadata only/);
+      assert.doesNotMatch(page, /Copy export command|Complete SKILL.md/);
+    }
+  }
+});
+
+test('community install instructions are pinned to a matching published CLI', async () => {
+  const { version } = require('../../catalog/counts.json');
+  const { id } = require('../../lib/federation').listFederated()[0];
+  const page = (await text('/skills/' + id)).replaceAll('<!-- -->', '');
+  if (process.env.KNACKHOUND_PUBLISHED_CLI === version) {
+    assert.ok(page.includes('npx knackhound@' + version + ' add ' + id));
+  } else {
+    assert.doesNotMatch(page, /npx knackhound/);
+  }
+});
+
 test('production discovery routes agree on canonical URLs and the complete public inventory', async () => {
   const [home, skillIndex, resourceIndex, playbook, sitemap, robots, guide] = await Promise.all(
     ['/', '/skills', '/resources', '/playbook', '/sitemap.xml', '/robots.txt', '/llms.txt'].map(text),

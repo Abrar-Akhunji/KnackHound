@@ -221,12 +221,12 @@ def body_description(text):
 
 LICENSE_ALIASES = {
     "Apache-2.0 (per-skill LICENSE.txt)": ("Apache-2.0", "bundled per-skill LICENSE.txt"),
-    "MIT (per-skill frontmatter)": ("MIT", "declared in SKILL.md frontmatter"),
+    "MIT (per-skill frontmatter)": ("MIT", "reported by manifest, requires matching frontmatter"),
     "Complete terms in LICENSE.txt": ("Apache-2.0", "bundled LICENSE.txt"),
     "unverified-local": ("unverified", "user-authored or locally installed, no declared license"),
     "unverified-local-copy": ("unverified", "local copy without a declared license"),
     "unlicensed-upstream": ("unlicensed", "upstream repository ships no license"),
-    "source-page-retained": ("unknown", "verbatim extraction of a public page, no license declared"),
+    "source-page-retained": ("unknown", "public page, no license declared"),
 }
 
 
@@ -262,28 +262,35 @@ def build_registries():
             continue
         for skill_dir in sorted(p for p in domain_dir.iterdir() if p.is_dir()):
             skill_file = skill_dir / "SKILL.md"
-            if not skill_file.is_file():
-                continue
-            text = skill_file.read_text(encoding="utf-8", errors="replace")
-            fm = parse_frontmatter(text)
             source_file = skill_dir / "SOURCE.json"
             source = json.loads(source_file.read_text()) if source_file.is_file() else {}
             rel = f"{domain}/{skill_dir.name}"
-            description = fm.get("description", "")
-            description_source = "frontmatter"
-            if not description.strip():
-                description = body_description(text)
-                description_source = "derived" if description else "missing"
+            metadata_only = source.get("distribution") == "metadata-only"
+            if metadata_only:
+                fm = {}
+                description = source["description"]
+                description_source = "metadata"
+            else:
+                if not skill_file.is_file():
+                    continue
+                text = skill_file.read_text(encoding="utf-8", errors="replace")
+                fm = parse_frontmatter(text)
+                description = fm.get("description", "")
+                description_source = "frontmatter"
+                if not description.strip():
+                    description = body_description(text)
+                    description_source = "derived" if description else "missing"
             raw_license = source.get("license") or fm.get("license") or "unverified"
             license_id, license_detail = normalize_license(raw_license)
             skills.append({
                 "id": rel,
-                "name": fm.get("name") or skill_dir.name,
+                "name": source["name"] if metadata_only else fm.get("name") or skill_dir.name,
                 "domain": domain,
                 "path": f"skills/{rel}",
                 "description": description,
                 "descriptionSource": description_source,
                 "frontmatter": bool(fm),
+                **({"distribution": "metadata-only"} if metadata_only else {}),
                 "license": license_id,
                 "licenseDetail": license_detail,
                 "origin": source.get("origin", "unknown"),

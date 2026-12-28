@@ -77,7 +77,7 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
       return href;
     }
   };
-  const license = sourceField(provenance, "license", skill.license);
+  const license = skill.license;
   const origin = credit?.pinnedCommit
     ? "Pinned upstream"
     : sourceUrl
@@ -175,8 +175,8 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
           aria-labelledby="detail-instructions-title"
         >
           <header className="detail-reading-heading">
-            <h2 id="detail-instructions-title">The instructions</h2>
-            <p>Complete SKILL.md</p>
+            <h2 id="detail-instructions-title">{quality.deliverable ? "The instructions" : "Availability"}</h2>
+            <p>{quality.deliverable ? "Complete SKILL.md" : "Metadata only"}</p>
           </header>
           <section className="prose-skill detail-markdown">
             <ReactMarkdown
@@ -215,10 +215,10 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
           className="detail-context"
           aria-label="Skill export and source information"
         >
-          <SkillExportActions
+          {quality.deliverable && <SkillExportActions
             id={skill.id}
             slug={skill.path.split("/").at(-1) ?? skill.name}
-          />
+          />}
           <section className="detail-source" id="detail-source">
             <p className="detail-rail-label">About this source</p>
             <h2>{credit?.label ?? "Original source unverified"}</h2>
@@ -252,8 +252,8 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
             )}
           </section>
           <nav className="detail-page-links" aria-label="On this page">
-            <a href="#detail-instructions">Read instructions</a>
-            <a href="#detail-export">Export this skill</a>
+            {quality.deliverable && <a href="#detail-instructions">Read instructions</a>}
+            {quality.deliverable && <a href="#detail-export">Export this skill</a>}
             <a href="#detail-source">Source and license</a>
           </nav>
         </aside>

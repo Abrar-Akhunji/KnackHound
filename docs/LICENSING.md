@@ -14,17 +14,19 @@ More specific upstream licenses take precedence in catalog metadata. For example
 
 ## Local copies and page extraction
 
-Existing `local-agent-skills` and legacy `local-original` entries are retained with their recorded status. These labels alone do not prove original authorship or grant reuse rights. No new original skill is authored for this catalog.
+The labels `local-agent-skills` and `local-original` describe how material entered the catalog. They do not establish authorship. Records with unresolved licenses retain only `SOURCE.json` and carry `distribution: metadata-only`. Keep private backups outside the repository.
 
-The six-document Notion workflow is `origin: source-page-extraction`. The page does not declare a license. Its guide is an attributed Markdown rendering, with original Notion responses and an extraction ledger retained. Templates and prompts preserve source text apart from a documented terminal-newline normalization. This content is not covered by the repository's MIT license.
+The six-document Notion workflow has no declared license. Its catalog record retains a source link and extraction metadata. The extractor requires a private output directory outside the checkout. CI uses a synthetic page.
 
-Read a skill's `SOURCE.json` and notices before reusing it. Unresolved licenses remain explicit warnings; validation does not turn them into permissions.
+Read a skill's `SOURCE.json` and notices before reuse. A permissive label alone is insufficient for delivery. For a skill without a separate notice, the MIT fallback requires a matching frontmatter declaration and recorded attribution. Exports carry that credit and the MIT terms. [Third-party notices](../THIRD_PARTY_NOTICES.md) distinguish these entries from restricted records.
+
+The npm allowlist and hosted delivery use the same policy. Some pinned imports remain in source control for provenance checks while their evidence is reviewed. A restricted entry remains discoverable, but its files are excluded from npm, server traces, downloads and exports. Earlier commits and releases can still contain historical copies.
 
 ## Inclusion rules
 
 - Verify an explicit freely redistributable with attribution (or public-domain) SPDX license before adding or mirroring a new upstream skill (`0BSD`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `CC0-1.0`, `CC-BY-4.0`, `ISC`, `MIT`, `MIT-0`, `Unlicense`, `Zlib`; `BUSL-1.1` is excluded). Preserve exact files, notices, and attribution.
 - Do not copy paid or gated material. Link its public page as a resource.
-- Retain the existing unresolved local copies transparently; do not manufacture upstream provenance for them.
+- Keep unresolved entries as metadata. Restore content only after recording suitable evidence and following the [pinned import process](ADDING-A-SKILL.md).
 - Host features such as Antigravity `/boost` are linked to official documentation unless an actual reusable skill and suitable source terms are verified.
 - Do not infer a skill's license from this repository's top-level license or from an unrelated directory.
 

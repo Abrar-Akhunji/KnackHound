@@ -2,7 +2,7 @@
 
 The repository is a catalog plus a CLI. Skills live in `skills/<domain>/<skill>/`, the generated index is `registry/skills.json`, and `bin/knackhound.js` browses, searches, scans, validates, and exports them.
 
-Nothing here needs a build step or install to read. The CLI runs on Node 18 or newer and has no dependencies.
+Read the catalog directly in Git. For the CLI, use Node 20 or newer and run `npm ci` at the repository root.
 
 ## Start with a task
 
@@ -16,7 +16,8 @@ node bin/knackhound.js find "Redesign my portfolio website"
 
 ```bash
 node bin/knackhound.js stats                 # totals and license breakdown
-node bin/knackhound.js domains               # 14 domains with counts
+node bin/knackhound.js stats --json          # release version, revision and catalog totals
+node bin/knackhound.js domains               # domains with counts
 node bin/knackhound.js list                  # every skill, grouped
 node bin/knackhound.js list engineering-ops  # one domain
 node bin/knackhound.js list --featured       # the curated shortlist
@@ -45,7 +46,7 @@ node ~/Desktop/KnackHound/bin/knackhound.js scan
 
 ## Install into an agent
 
-Skills are plain directories with a `SKILL.md`, so installing means placing the directory where your agent looks for skills.
+Use `info <id>` to check availability. A metadata-only record is discoverable but cannot be installed. The CLI installs eligible skills with their provenance, supporting files and license notices.
 
 | Agent | Default location | Command |
 | :--- | :--- | :--- |
@@ -57,7 +58,7 @@ Skills are plain directories with a `SKILL.md`, so installing means placing the 
 Export copies into the current directory unless you pass `--out`:
 
 ```bash
-node bin/knackhound.js export --target claude --ids orchestrator/gravitas,engineering-ops/tdd --out ~/code/my-app
+node bin/knackhound.js export --target claude --ids orchestrator/gravitas,engineering-ops/test-driven-development --out ~/code/my-app
 ```
 
 Existing directories are compared with the catalog. Exact copies are retained and verified; differing directories are skipped without being counted as verified installs. Pass `--force` to replace a selected directory completely, including removing obsolete files. Unrelated skill directories are preserved. Exports reject symlink destinations and source/destination overlap.
@@ -66,7 +67,7 @@ Every export writes a version 2 `knackhound.export.json`. Its `skills` array lis
 
 ### One skill, curated or community: `add`
 
-Available from a repository checkout now, and in the npm package from version 0.1.0.
+This checkout targets CLI version 0.1.0 for `add`. Check `npm view knackhound version` before relying on the command from npm.
 
 ```bash
 node bin/knackhound.js add frontend/frontend-design                      # .agents/skills/frontend-design
@@ -77,23 +78,18 @@ node bin/knackhound.js add federated/notharshhaa/devops-skills/k8s-review --targ
 
 ### Installed from npm
 
-The npm package leaves out large binary assets of vendored skills (about 38 MB). Each one is recorded with a SHA-256 in its skill's `SOURCE.json`; `export`, `add` and archives fetch the missing files from the pinned upstream commit, verify them, and keep them in `~/.cache/knackhound` (or `$KNACKHOUND_CACHE`). To prepare an offline machine, run `knackhound fetch --all` once while online.
-
-You can also copy a single skill by hand:
-
-```bash
-cp -R skills/engineering-ops/tdd ~/code/my-app/.claude/skills/
-```
+The package includes eligible curated skills and their notices. Some vendored supporting files are fetched on demand from pinned commits. The CLI checks each file's SHA-256 against `SOURCE.json` and caches it under `~/.cache/knackhound` or `$KNACKHOUND_CACHE`. Run `knackhound fetch --all` online to cache the remaining curated assets. Community skills use separate upstream downloads.
 
 ## Verify the catalog
 
 ```bash
 python3 scripts/build-registry.py   # regenerate from disk
+npm run build:index                 # refresh the search index
 npm run validate                    # fail on drift, broken paths, bad URLs
 npm run docs                        # regenerate docs/SKILLS.md, docs/RESOURCES.md, notices
 ```
 
-`validate` exits non-zero when a registry entry points at a missing directory, `SKILL.md` is missing, a `SOURCE.json` is absent, IDs or display names collide, counts disagree with disk, or a resource URL is not HTTPS. Warnings cover unverified licenses, a skill without frontmatter, and duplicate upstream names that are disambiguated in the registry.
+Run these checks from a repository checkout. Validation requires an entry point for each full skill and only `SOURCE.json` for unresolved records. It also checks source integrity, IDs, display names, counts and HTTPS resource URLs. Unresolved licenses remain visible as warnings. Follow the [release checks](RELEASING.md) before packaging.
 
 ## Read a skill correctly
 

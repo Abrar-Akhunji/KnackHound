@@ -18,6 +18,7 @@ async function main() {
   const run = (file,args) => promisify(execFile)(process.execPath, [path.join(repo,file), ...args], { cwd: dir, env });
   try {
     await Promise.race([once(server.stdout,'data'), exit.then(() => { throw new Error('Service exited before startup.'); })]);
+    assert.deepEqual(await (await fetch(origin + '/api/release')).json(), require('../catalog/counts.json'));
     await run('scripts/check-mcp.js',[origin+'/api/mcp']);
     const brief = 'Redesign my portfolio website';
     const card = JSON.parse((await run('client/knackhound.js',['find-kit',brief])).stdout);

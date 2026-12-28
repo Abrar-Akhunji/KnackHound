@@ -23,7 +23,7 @@ export default function CommunitySkillsPage() {
         <p>{description}</p>
         <dl className="community-definitions">
           <dt>Curated · {counts.curated}</dt>
-          <dd>Vendored into this repository, byte-for-byte from a pinned commit. <Link href="/skills">Browse curated skills</Link>.</dd>
+          <dd>{counts.curatedDeliverable} are available for delivery. The rest are listed for reference. <Link href="/skills">Browse curated skills</Link>.</dd>
           <dt>Community, deliverable · {counts.community.toLocaleString("en-US")}</dt>
           <dd>Listed below. Each has a permissive license found in its own folder or frontmatter, a pinned upstream commit and SHA-256, and passed a static scan for risky patterns. Find a kit searches all of them.</dd>
           <dt>Indexed · {counts.indexed.toLocaleString("en-US")}</dt>

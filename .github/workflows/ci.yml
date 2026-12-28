@@ -30,6 +30,13 @@ jobs:
       - run: npm ci
       - name: Tests and registry validation
         run: npm test
+      - name: Verify the npm archive and a clean consumer installation
+        run: npm run check:package
+      - name: Check hosted release metadata, instructions and notices
+        run: |
+          node site/scripts/check-delivery.cjs
+          node --test site/tests/catalog-integrity.test.cjs
+          node scripts/check-delivery.js
       - name: Routing scorecard (516 stratified briefs)
         run: |
           set -o pipefail

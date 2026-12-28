@@ -8,5 +8,5 @@
   "retrievedAt": "2026-11-17",
   "note": "Copied from the user's local agent skills; upstream product is ego lite (https://lite.ego.app/).",
   "upstream": null,
-  "originalPath": "repository (pre-existing)"
+  "distribution": "metadata-only"
 }

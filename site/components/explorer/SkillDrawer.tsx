@@ -193,7 +193,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
 
             <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
               <div className="mb-6 flex flex-wrap items-center gap-2">
-                <CopyButton value={command} label="Copy export command" />
+                {skill.deliverable && <CopyButton value={command} label="Copy export command" />}
                 {sourceHref && (
                   <a
                     href={sourceHref}
@@ -251,7 +251,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
               </section>
 
               <div className="mb-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-bone-faint">
-                <FileText className="h-3.5 w-3.5" /> SKILL.md
+                <FileText className="h-3.5 w-3.5" /> {skill.deliverable ? "SKILL.md" : "Metadata only"}
               </div>
 
               {!detail && !error && (
@@ -283,7 +283,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
               )}
             </div>
 
-            <div className="border-t border-white/[0.08] bg-obsidian-950/60 px-5 py-3 backdrop-blur sm:px-7">
+            {skill.deliverable && <div className="border-t border-white/[0.08] bg-obsidian-950/60 px-5 py-3 backdrop-blur sm:px-7">
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
                 <span className="shrink-0 font-mono text-[10px] text-bone-faint">
                   $
@@ -298,7 +298,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
                   className="ml-auto shrink-0"
                 />
               </div>
-            </div>
+            </div>}
           </motion.div>
         </motion.div>
       )}

@@ -25,7 +25,7 @@
   <img alt="2,824 verified community skills" src="https://img.shields.io/badge/verified%20community%20skills-2%2C824-14130F?style=flat-square">
   <img alt="237 Motion Playbook" src="https://img.shields.io/badge/Motion%20Playbook-237-14130F?style=flat-square">
 <!--/counts:badges-->
-  <img alt="Node 18+" src="https://img.shields.io/badge/node-%E2%89%A518-14130F?style=flat-square">
+  <img alt="Node 20+" src="https://img.shields.io/badge/node-%E2%89%A520-14130F?style=flat-square">
 </p>
 
 ## What it is
@@ -35,7 +35,7 @@ Agent skills are everywhere now: thousands of `SKILL.md` files across GitHub, sk
 KnackHound is a skill router that any AI agent can call:
 
 - **Sniff.** It reads your brief, stack and limits such as “design only” or “free resources only”, and never trades a hard limit away.
-- **Track.** It searches **<!--count:curated-->368<!--/count--> curated skills** and **<!--count:community-->2,824<!--/count--> license-checked community skills** pinned to exact upstream commits with hybrid keyword and semantic retrieval, plus **<!--count:resources-->224<!--/count--> developer resources**.
+- **Track.** The router searches **<!--count:approved-->315<!--/count--> eligible curated skills** and **<!--count:community-->2,824<!--/count--> community skills** pinned to upstream commits, plus **<!--count:resources-->224<!--/count--> developer resources**. You can browse all <!--count:curated-->368<!--/count--> curated records, including restricted entries.
 - **Point.** It answers `READY` only with evidence: the right kind of work and a skill that covers every named technology. Every route is then checked against semantic retrieval over the whole catalog: a closer specialist joins the kit, labelled, and a route that does different work from what you asked is withheld.
 - **Fetch.** It hands over one stage at a time with a check to verify. When it is unsure, it returns a short list of candidates for your agent to judge instead of guessing.
 
@@ -155,12 +155,12 @@ KnackHound is judged on one question: when it says `READY`, is it right? Numbers
 
 Method, caveats and every number: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [bench/scorecard](bench/scorecard/README.md). The scorecard runs on every pull request and fails on a regression.
 
-## Every skill has papers
+## Sources and redistribution
 
 - **Pinned.** Vendored skills are byte-for-byte copies of a recorded upstream commit, checked on every validation run.
-- **Licensed.** Only freely redistributable licenses are delivered. The <!--count:unverified-->49<!--/count--> entries with unverified licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), not hidden.
-- **Scripts never run.** Community skills are mirrored as text. Bundled scripts are not copied or executed.
-- **Traceable.** Each skill folder holds its `SKILL.md`, a `SOURCE.json` with origin, commit and license, and the upstream’s supporting files.
+- **Licensing.** The <!--count:unverified-->49<!--/count--> records with unresolved licenses contain only `SOURCE.json` in this checkout. npm, hosted reads and exports also exclude entries whose license label lacks supporting evidence. [Third-party notices](THIRD_PARTY_NOTICES.md) list both groups.
+- **Scripts.** Community installs skip scripts unless you explicitly use `--include-scripts`. KnackHound never executes them during installation.
+- **Attribution.** Curated exports carry provenance and notices. The repository MIT license covers KnackHound’s own work. See [licensing](docs/LICENSING.md) for third-party terms.
 - **Ranked on evidence.** Search order uses license tier, structure checks, trust scan, upstream recency, stars and opt-in outcome reports, shown as a quality badge with its full breakdown on every skill page. A missing signal counts as neutral.
 - **Hosted feedback.** The configured service records task-scoped tool activity and can receive agent ratings. Sharing task text requires explicit consent. [docs/FEEDBACK.md](docs/FEEDBACK.md)
 
@@ -197,6 +197,7 @@ Community skills install only checksum-verified content from their pinned upstre
 ```bash
 npm ci
 npm test                      # validation, generated-docs check, Node and Python tests
+npm run check:package         # inspect the archive and test a clean npm install
 npm run scorecard             # 516-brief routing scorecard (CI fails on regression)
 npm run bench:adversarial     # open-world routing check
 npm run serve                 # MCP and HTTP service on 127.0.0.1:3737
@@ -205,7 +206,9 @@ npm --prefix site ci && npm --prefix site/motion-playbook-source ci
 npm --prefix site run dev     # the website
 ```
 
-Repository rules for contributors and agents: [AGENTS.md](AGENTS.md) · Add a [skill](docs/ADDING-A-SKILL.md) or a [resource](docs/ADDING-A-RESOURCE.md) · [Licensing](docs/LICENSING.md)
+Compare `node bin/knackhound.js stats --json` with the service's `GET /api/release` to check the version, revision and catalog totals. See [release checks](docs/RELEASING.md).
+
+[Contributor rules](AGENTS.md) · Add a [skill](docs/ADDING-A-SKILL.md) or a [resource](docs/ADDING-A-RESOURCE.md) · [Licensing](docs/LICENSING.md)
 
 ---
 

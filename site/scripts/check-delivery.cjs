@@ -6,6 +6,7 @@ const path = require('node:path');
 const { skills } = require('../../registry/skills.json');
 const { mayDeliver } = require('../../lib/catalog-policy');
 const { curatedInventory } = require('../../lib/curated-assets');
+require('../../scripts/release.cjs').checkRelease();
 const root = path.resolve(__dirname, '../..');
 const notices = {};
 const approved = skills.filter(mayDeliver);

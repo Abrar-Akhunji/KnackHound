@@ -1,8 +1,12 @@
 {
+  "version": "0.1.0",
+  "revision": "814b1b7c097c",
   "curated": 368,
+  "curatedDeliverable": 315,
   "deliverable": 3139,
   "community": 2824,
   "indexed": 5679,
   "resources": 224,
-  "motion": 237
+  "motion": 237,
+  "domains": 21
 }

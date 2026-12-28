@@ -41,14 +41,24 @@ test("every catalog item has source media metadata; all cached images are contai
     }
   }
 });
-test("every skill has a routable identifier and readable complete instructions", () => {
+test("catalog IDs resolve to an approved instruction set or an explicit restricted record", () => {
+  const { mayDeliver } = require("../../lib/catalog-policy");
+  const { readEntry } = require("../../lib/kit-reader");
   for (const skill of skills) {
     assert.equal(skill.id.split("/").length, 2);
     assert.ok(skill.id.startsWith(skill.domain + "/"));
+    if (!mayDeliver(skill)) {
+      assert.throws(() => readEntry(root, skill.id), /Verified local skill required/);
+      if (skill.distribution === "metadata-only") {
+        assert.deepEqual(fs.readdirSync(path.join(root, skill.path)), ["SOURCE.json"]);
+      }
+      continue;
+    }
     const body = fs.readFileSync(
       path.join(root, skill.path, "SKILL.md"),
       "utf8",
     );
     assert.ok(body.length > 0, skill.id);
+    assert.equal(readEntry(root, skill.id).instructions, body);
   }
 });

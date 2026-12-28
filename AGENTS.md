@@ -7,7 +7,7 @@ Maintained by Abrar Akhunji.
 ## 1. Core invariants
 
 1. **Ground before mutating.** Read the target file, its `SOURCE.json`, and the registry entry before editing. Never act on assumed state.
-2. **Stay in scope.** Edit only files related to the task. Vendored instructions are read-only; restore or update them only through the pinned importer, without editorial changes. Do not create original skills. The explicitly authorized six-document source extraction is the exception.
+2. **Stay in scope.** Edit only files related to the task. Vendored instructions are read-only. Restore or update them only through the pinned importer, without editorial changes. Do not create original skills. Keep private source extractions outside this repository.
 3. **Completion requires evidence.** Run `npm run validate` after any change to `skills/`, `resources/`, or `registry/`. A task is not done because the edit applied.
 4. **No invented success.** If a command was not run, say it was not run. If a URL was not checked, say it was not checked.
 5. **Human voice.** Write plainly. No filler, no robotic symmetry, no em dash chains.
@@ -45,7 +45,7 @@ For agents consuming the library for another project, start with `find_kit` or t
 1. **Triage.** For a developer task, call `recommend_workflow` with the existing brief and structured intent, or use `node bin/knackhound.js recommend "<task>" --workflow <id>`. Use focused catalog search when no curated route fits.
 2. **Grill ambiguity.** If the request leaves a consequential decision open, ask focused questions one at a time. Use `skills/orchestrator/grill-me` when the decision is architectural.
 3. **Load narrowly.** Read the one `SKILL.md` the task needs, plus the supporting files its body points at. Do not load the repository into context.
-4. **Check provenance.** Before reusing or modifying a skill, read its `SOURCE.json`. `origin: upstream` means read-only. `origin: local-original` means the content belongs to this repository.
+4. **Check provenance.** Before reusing or modifying a skill, read its `SOURCE.json`. `origin: upstream` means read-only. The legacy `local-original` label alone establishes neither authorship nor distribution rights.
 5. **Verify.** Run the commands in section 4. Report what passed and what did not.
 
 ## 4. Commands
@@ -72,7 +72,7 @@ Order matters: import or edit first, then `build-registry.py`, then `npm run bui
 ## 5. Adding things
 
 - **Vendored skill.** Add the repo, license, and paths to `scripts/import-manifest.json`, run `import-skills.py`, rebuild, validate. Never edit the copied files. See `docs/ADDING-A-SKILL.md`.
-- **Original skill.** Do not author new skills. Existing legacy local copies retain their provenance. Only the explicitly requested six-document page may be packaged as an attributed source extraction.
+- **Unresolved rights.** Keep only `SOURCE.json` with `distribution: metadata-only`, including for the six-document page. Do not commit private backups, extractions or copies of their supporting files.
 - **Resource.** Add an entry to the matching `resources/*.json` with `id`, `name`, `url`, `type`, `pricing`, `license`, `description`, `why`, `tags`. HTTPS only. See `docs/ADDING-A-RESOURCE.md`.
 - **Domain.** Add it once in `scripts/build-registry.py`, create `skills/<domain>/`, rebuild.
 

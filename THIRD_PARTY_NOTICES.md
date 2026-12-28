@@ -2,7 +2,7 @@
 
 Generated from `registry/skills.json` on 2026-11-17. Do not edit by hand.
 
-This repository vendors skill directories from permissively licensed upstream projects, verbatim.
+This inventory includes both distributed skills and catalog records withheld from delivery.
 Each upstream skill keeps its exact source files and executable bits. Its `SOURCE.json` records the pinned commit, SHA-256 hashes, and inherited notices bundled under `upstream-licenses/`. Per-skill license files remain in their source locations.
 
 The repository-level MIT license in `LICENSE` covers the original work in this repository (curation, registry, CLI, documentation). It does not relicense vendored third-party content.
@@ -207,9 +207,31 @@ The repository-level MIT license in `LICENSE` covers the original work in this r
 - Vendored commit: `57217cf86ba38148a57af9e90d14a4c049558330`
 - Skills: `orchestrator/find-skills`
 
+## MIT declarations without a separate notice file
+
+These entries retain the MIT text in the root license. Individual exports include a generated notice with the recorded attribution.
+
+- `orchestrator/gravitas` · Uday Sharma
+- `ui-ux/refactoring-ui` · wondelai
+- `ui-ux/framer-ui-skills` · design-skills
+- `ui-ux/linear-ui-skills` · design-skills
+- `frontend/composition-patterns` · vercel
+- `frontend/vercel-react-best-practices` · vercel
+- `frontend/react-view-transitions` · vercel
+- `mobile/react-native-skills` · vercel
+
+## License labels without sufficient delivery evidence
+
+The following entries are blocked from npm and hosted delivery pending verification.
+
+- `frontend/web-design-guidelines` · MIT reported
+- `frontend/vercel-optimize` · MIT reported
+- `social-media/writing-guidelines` · MIT reported
+- `media/algorithmic-art` · Apache-2.0 reported
+
 ## Skills with unverified or missing licenses
 
-These entries are legacy local copies, local installations, or attributed page extractions without a verified license. They are listed for transparency and remain the property of their respective authors. If you own one of these and want it removed or credited differently, open an issue.
+Only metadata is retained for these entries. Their instructions and supporting files are excluded from distribution. For corrections or removal, open an issue.
 
 | Skill | License status | Origin | Detail |
 | :--- | :--- | :--- | :--- |
@@ -251,7 +273,7 @@ These entries are legacy local copies, local installations, or attributed page e
 | `orchestrator/swarm-monitor` | unverified | local-original | user-authored or locally installed, no declared license |
 | `planning/autopilot` | unverified | local-original | user-authored or locally installed, no declared license |
 | `planning/goal` | unverified | local-original | user-authored or locally installed, no declared license |
-| `planning/vibe-planning-6docs` | unknown | source-page-extraction | verbatim extraction of a public page, no license declared |
+| `planning/vibe-planning-6docs` | unknown | source-page-extraction | public page, no license declared |
 | `scraping-leads/ai-seo` | unverified | local-agent-skills | local copy without a declared license |
 | `scraping-leads/cold-email` | unverified | local-agent-skills | local copy without a declared license |
 | `security-bug-bounty/reverse-engineer-anything` | unverified | local-original | user-authored or locally installed, no declared license |

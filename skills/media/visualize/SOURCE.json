@@ -5,7 +5,7 @@
   "origin": "local-agent-skills",
   "license": "unverified-local-copy",
   "licenseStatus": "unverified",
-  "originalPath": "/Users/abrarakhunji/.agents/skills/visualize",
   "upstream": null,
-  "retrievedAt": "2026-11-17"
+  "retrievedAt": "2026-11-17",
+  "distribution": "metadata-only"
 }
