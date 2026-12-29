@@ -1672,6 +1672,50 @@
       ],
       "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "retrievedAt": "2026-12-09"
+    },
+    {
+      "repo": "abrar225/motion-film-kit",
+      "license": "MIT",
+      "skills": [
+        {
+          "path": "skills/motion-film-studio",
+          "dest": "media/motion-film-studio"
+        },
+        {
+          "path": "skills/motion-paper-theatre",
+          "dest": "media/motion-paper-theatre"
+        },
+        {
+          "path": "skills/motion-single-take",
+          "dest": "media/motion-single-take"
+        },
+        {
+          "path": "skills/motion-type-machine",
+          "dest": "media/motion-type-machine"
+        },
+        {
+          "path": "skills/motion-isometric-machine",
+          "dest": "media/motion-isometric-machine"
+        },
+        {
+          "path": "skills/motion-one-line",
+          "dest": "media/motion-one-line"
+        },
+        {
+          "path": "skills/motion-liquid",
+          "dest": "media/motion-liquid"
+        },
+        {
+          "path": "skills/motion-print-riot",
+          "dest": "media/motion-print-riot"
+        },
+        {
+          "path": "skills/motion-night-studio",
+          "dest": "media/motion-night-studio"
+        }
+      ],
+      "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+      "retrievedAt": "2026-12-29"
     }
   ]
 }

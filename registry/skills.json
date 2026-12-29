@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "generatedAt": "2026-11-17",
-  "count": 368,
+  "count": 377,
   "featuredCount": 77,
   "skills": [
     {
@@ -6315,6 +6315,231 @@
       ],
       "files": 15,
       "displayName": "hyperframes-registry"
+    },
+    {
+      "id": "media/motion-film-studio",
+      "name": "motion-film-studio",
+      "domain": "media",
+      "path": "skills/media/motion-film-studio",
+      "description": "Run any motion graphics or launch video project from brief to finished MP4, and choose between eight very different art directions. Use whenever the user asks for a launch video, product film, promo, showreel, explainer or animated ad and has not named a style, asks which motion style fits, says their videos all look the same, or asks to render, check or log a film. The eight motion-* style skills depend on this one.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-film-studio",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "scripts"
+      ],
+      "files": 19,
+      "displayName": "motion-film-studio"
+    },
+    {
+      "id": "media/motion-isometric-machine",
+      "name": "motion-isometric-machine",
+      "domain": "media",
+      "path": "skills/media/motion-isometric-machine",
+      "description": "Make a motion graphics film in the Isometric machine direction: the product as a working factory line seen from one fixed parallel angle. Use for launch videos, product films, promos, brand films and social ads when the user asks for Isometric machine, or for anything like: isometric, process, workflow, automation, logistics, factory, how it works, pipeline, ERP. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-isometric-machine",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-isometric-machine"
+    },
+    {
+      "id": "media/motion-liquid",
+      "name": "motion-liquid",
+      "domain": "media",
+      "path": "skills/media/motion-liquid",
+      "description": "Make a motion graphics film in the Liquid direction: one body of colour that splits, joins and floods the frame. Use for launch videos, product films, promos, brand films and social ads when the user asks for Liquid, or for anything like: fluid, blob, metaball, morph, organic, smooth, soft, wellness, beauty, voice AI, calm. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-liquid",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-liquid"
+    },
+    {
+      "id": "media/motion-night-studio",
+      "name": "motion-night-studio",
+      "domain": "media",
+      "path": "skills/media/motion-night-studio",
+      "description": "Make a motion graphics film in the Night studio direction: a real 3D object in the dark, revealed only by moving light. Use for launch videos, product films, promos, brand films and social ads when the user asks for Night studio, or for anything like: 3D, dark, premium, luxury, cinematic, hardware, product reveal, security, finance, dramatic light. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-night-studio",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-night-studio"
+    },
+    {
+      "id": "media/motion-one-line",
+      "name": "motion-one-line",
+      "domain": "media",
+      "path": "skills/media/motion-one-line",
+      "description": "Make a motion graphics film in the One line direction: a single stroke that draws the entire film and never lifts. Use for launch videos, product films, promos, brand films and social ads when the user asks for One line, or for anything like: line art, line drawing, single line, minimal, hand drawn, emotional, founder story, healthcare, charity. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-one-line",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-one-line"
+    },
+    {
+      "id": "media/motion-paper-theatre",
+      "name": "motion-paper-theatre",
+      "domain": "media",
+      "path": "skills/media/motion-paper-theatre",
+      "description": "Make a motion graphics film in the Paper theatre direction: a pop-up stage cut from card, animated by hand at 12 drawings a second. Use for launch videos, product films, promos, brand films and social ads when the user asks for Paper theatre, or for anything like: paper cut, papercraft, stop motion, pop-up book, handmade, craft, storybook. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-paper-theatre",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-paper-theatre"
+    },
+    {
+      "id": "media/motion-print-riot",
+      "name": "motion-print-riot",
+      "domain": "media",
+      "path": "skills/media/motion-print-riot",
+      "description": "Make a motion graphics film in the Print riot direction: two inks, coarse dots, torn paper and cut-out letters at 8 frames a second. Use for launch videos, product films, promos, brand films and social ads when the user asks for Print riot, or for anything like: halftone, risograph, collage, punk, zine, grunge, retro print, fashion, music, event, youth. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-print-riot",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 11,
+      "displayName": "motion-print-riot"
+    },
+    {
+      "id": "media/motion-single-take",
+      "name": "motion-single-take",
+      "domain": "media",
+      "path": "skills/media/motion-single-take",
+      "description": "Make a motion graphics film in the Single take direction: one product screen in real space, filmed as one unbroken camera move. Use for launch videos, product films, promos, brand films and social ads when the user asks for Single take, or for anything like: product demo, UI walkthrough, SaaS, dashboard, app film, screen close-up, one shot, no cuts. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-single-take",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-single-take"
+    },
+    {
+      "id": "media/motion-type-machine",
+      "name": "motion-type-machine",
+      "domain": "media",
+      "path": "skills/media/motion-type-machine",
+      "description": "Make a motion graphics film in the Type machine direction: only letters, stretched to fill the frame and cut hard on the beat. Use for launch videos, product films, promos, brand films and social ads when the user asks for Type machine, or for anything like: kinetic typography, text only, bold type, manifesto, announcement, poster, typographic film. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+      "descriptionSource": "frontmatter",
+      "frontmatter": true,
+      "license": "MIT",
+      "licenseDetail": null,
+      "origin": "upstream",
+      "upstream": {
+        "repo": "abrar225/motion-film-kit",
+        "url": "https://github.com/abrar225/motion-film-kit",
+        "path": "skills/motion-type-machine",
+        "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+        "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+      },
+      "featured": false,
+      "capabilities": [
+        "references"
+      ],
+      "files": 9,
+      "displayName": "motion-type-machine"
     },
     {
       "id": "media/stickman",

@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-isometric-machine",
+  "name": "motion-isometric-machine",
+  "description": "Make a motion graphics film in the Isometric machine direction: the product as a working factory line seen from one fixed parallel angle. Use for launch videos, product films, promos, brand films and social ads when the user asks for Isometric machine, or for anything like: isometric, process, workflow, automation, logistics, factory, how it works, pipeline, ERP. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-isometric-machine",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "87ebfb256f906e7c2a0e97d9ec052c4c0e3e72ad42645f045870be2b9b1153c0",
+      "assets/film.js": "ff6cba24172616b88ab45f669c91c69515c2c767690080b0dee9b897f54df6d3",
+      "assets/fonts.json": "788ba6d804e7fe486e74646cf384c5e85565577cc80dff29dd613bcec0935d79",
+      "assets/fonts/OFL-saira.txt": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f",
+      "assets/fonts/saira-latin-wght-normal.woff2": "2578008aaf7ae67df619f0da74b1c140e5ca7dbd354460aa39452ec52c0d5c20",
+      "assets/score.py": "a769f5991e30ea1a20e5628208f9319fe3d85185e8fe6ac9f8bdeced0d58714c",
+      "references/prompt.md": "96d642761aa69318b9d46f1cec036ac274bae24e09ea0398152d2384fca19e23"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

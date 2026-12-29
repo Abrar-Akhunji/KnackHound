@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-paper-theatre",
+  "name": "motion-paper-theatre",
+  "description": "Make a motion graphics film in the Paper theatre direction: a pop-up stage cut from card, animated by hand at 12 drawings a second. Use for launch videos, product films, promos, brand films and social ads when the user asks for Paper theatre, or for anything like: paper cut, papercraft, stop motion, pop-up book, handmade, craft, storybook. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-paper-theatre",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "d73dc2e5c6e9324990ca482914b367bef35b4b1af1980ffcbea5486fc2c9afd9",
+      "assets/film.js": "ad26d6264e9138c7c1bd2f68ffdd06371a4fc508eaef1653bdc5e65cd93618fc",
+      "assets/fonts.json": "0a4ad4e9845847e5597254af2b51750e4585b02e65b6a080f83a02ea3f21f1d0",
+      "assets/fonts/OFL-bowlby-one.txt": "f3ee3eb20a9d565bee2bbc0d616de382a113327d7506565b2f3d3bee5f489375",
+      "assets/fonts/bowlby-one-latin-400-normal.woff2": "5d32ec56b3b4827359a8056e6867e7e2d5e720a0fb77b71e1ae586f392595864",
+      "assets/score.py": "9a57b3f82cd1d35078fd46de4e04c5ccdd940a2f41eae5f8af802ea660255332",
+      "references/prompt.md": "f4ea29123fffda2526a191116056259ac347beb16325d459a317cd111cbbfc90"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

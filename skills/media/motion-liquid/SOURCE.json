@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-liquid",
+  "name": "motion-liquid",
+  "description": "Make a motion graphics film in the Liquid direction: one body of colour that splits, joins and floods the frame. Use for launch videos, product films, promos, brand films and social ads when the user asks for Liquid, or for anything like: fluid, blob, metaball, morph, organic, smooth, soft, wellness, beauty, voice AI, calm. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-liquid",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "4ae437dac2e461384175fe6de7ab119159b34488415744f8591a4d6961154f06",
+      "assets/film.js": "314d647bd359b14a2bcf0ba33f3d71898760f7a9bab870f3063cab452d35c27c",
+      "assets/fonts.json": "94315f470d172cdad22defb2b3e1d2bd17870ada854903796225f932309d10d9",
+      "assets/fonts/OFL-varela-round.txt": "896e753d720183b6c52f14cb5a73c2fb0d3a4213e6ec25c8447f43a5a51a4215",
+      "assets/fonts/varela-round-latin-400-normal.woff2": "f9d8dbb4cf01a71ad2eab218f1c16ef8c5c576d287afed101a494009f687a5a9",
+      "assets/score.py": "39bd586ea624d89c631e5494eff5679e31e4c69f730a54fb4c7fabfbd81fc86f",
+      "references/prompt.md": "94c68473fb83c6c319d2baa45adc98a6f556221f60435cff1b5f7145a54d0e37"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

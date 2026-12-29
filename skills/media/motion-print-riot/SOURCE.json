@@ -1,0 +1,38 @@
+{
+  "id": "media/motion-print-riot",
+  "name": "motion-print-riot",
+  "description": "Make a motion graphics film in the Print riot direction: two inks, coarse dots, torn paper and cut-out letters at 8 frames a second. Use for launch videos, product films, promos, brand films and social ads when the user asks for Print riot, or for anything like: halftone, risograph, collage, punk, zine, grunge, retro print, fashion, music, event, youth. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-print-riot",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "96dba384d876f13283684e8de470628ae546d5f415912866391a7d7b3024ce15",
+      "assets/film.js": "e0417adcaf0fa387f2c786a3389566d45f4cfc0e001b98eb8dd8554b863abb44",
+      "assets/fonts.json": "a93cda7862b029db1d3b3389b6aef0274e75acaf01a3afac9eaef1efce8f4500",
+      "assets/fonts/OFL-abril-fatface.txt": "aba8997e16b1e3888c6e855ba883c70d96bd4375bff8cb9c7ce0f097200f74b8",
+      "assets/fonts/OFL-archivo-black.txt": "4eb085b4f06e3c1625d8b577902bf639d480633635837bf2ed94d1a7b1b842f5",
+      "assets/fonts/abril-fatface-latin-400-normal.woff2": "f689b22f0b97c80b3d77d7e1eaa141066903af2d87d30b944e8a96aa34de28e4",
+      "assets/fonts/archivo-black-latin-400-normal.woff2": "01b6aba2cf7d634ae81c203d7fb94f44743d2c0bedcf8749a84d0f7b796f7537",
+      "assets/score.py": "0a7d547e909ec0429871992e0f5e1801feca949df756ba9f6013ddcbb3d9597b",
+      "references/prompt.md": "2b36d90ed02e930922cdce8566c740ddfd61933f855a0c1ec425247dd849dc68"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}
