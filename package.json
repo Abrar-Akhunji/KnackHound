@@ -1,6 +1,6 @@
 {
   "name": "knackhound",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "KnackHound routes tasks over MCP and the CLI to 3,148 deliverable skills (324 curated and 2,824 community), 224 resources and the Motion Playbook.",
   "main": "bin/knackhound.js",
   "files": [
