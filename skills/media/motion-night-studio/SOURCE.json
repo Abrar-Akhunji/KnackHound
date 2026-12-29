@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-night-studio",
+  "name": "motion-night-studio",
+  "description": "Make a motion graphics film in the Night studio direction: a real 3D object in the dark, revealed only by moving light. Use for launch videos, product films, promos, brand films and social ads when the user asks for Night studio, or for anything like: 3D, dark, premium, luxury, cinematic, hardware, product reveal, security, finance, dramatic light. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-night-studio",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "82395486ad4f807f37f73c942bcf56de0100229a19e6a24d8dd7e61864289a3e",
+      "assets/film.js": "de50b50e9d8e9b64692d6f299be675b1cd6e5480c9bf1379c893a8d8f961425d",
+      "assets/fonts.json": "cb323bedd135af819d6465ea83c4a8936f5d6e1b4c9fb1ead2c07a7ebf249952",
+      "assets/fonts/OFL-marcellus.txt": "715ba72697e14daa9b29a333545f69bde7c497b9f77d0a2a4c4a5a752d961801",
+      "assets/fonts/marcellus-latin-400-normal.woff2": "12cb13cfecccc112cbfea843c3cc485bab95f9918340b8eddb0c546b98a9ee62",
+      "assets/score.py": "d5ca350dff2268bee77a302fe852e5f7c7153e653982d98998370e618c305ac7",
+      "references/prompt.md": "cdc0bf4d938869ea77b8b6f96bebcd1b0ddd9de7d2b23d0ad2d440d3c67b1b5c"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Generated from `registry/skills.json` (catalog date 2026-11-17). See [release checks](RELEASING.md) to regenerate.
 
-368 records across 21 domains. 315 are eligible for delivery. A star (★) marks a featured entry.
+377 records across 21 domains. 324 are eligible for delivery. A star (★) marks a featured entry.
 
 | Domain | Skills | Featured |
 | :--- | ---: | ---: |
@@ -18,7 +18,7 @@ Generated from `registry/skills.json` (catalog date 2026-11-17). See [release ch
 | [Browser Agents & Automations](#automations) `automations` | 6 | 5 |
 | [Scraping & Lead Generation](#scraping-leads) `scraping-leads` | 2 | 2 |
 | [Writing & Social Publishing](#social-media) `social-media` | 11 | 4 |
-| [Video, Motion & Generative Media](#media) `media` | 10 | 4 |
+| [Video, Motion & Generative Media](#media) `media` | 19 | 4 |
 | [Agent Tooling & Configuration](#agent-tooling) `agent-tooling` | 22 | 6 |
 | [Careers & Writing](#careers-writing) `careers-writing` | 1 | 1 |
 | [Business, Operations & Finance](#business-finance) `business-finance` | 15 | 1 |
@@ -419,6 +419,15 @@ Generated from `registry/skills.json` (catalog date 2026-11-17). See [release ch
 | **cartoon-3d-short** | `skills/media/cartoon-3d-short` | MIT | Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-fiel… |
 | **hyperframes-cli** | `skills/media/hyperframes-cli` | Apache-2.0 | The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures. |
 | **hyperframes-registry** | `skills/media/hyperframes-registry` | Apache-2.0 | About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named … |
+| **motion-film-studio** | `skills/media/motion-film-studio` | MIT | Run any motion graphics or launch video project from brief to finished MP4, and choose between eight very different art directions. Use whenever the user asks for a launch video, product film, promo, showreel, explainer… |
+| **motion-isometric-machine** | `skills/media/motion-isometric-machine` | MIT | Make a motion graphics film in the Isometric machine direction: the product as a working factory line seen from one fixed parallel angle. Use for launch videos, product films, promos, brand films and social ads when the… |
+| **motion-liquid** | `skills/media/motion-liquid` | MIT | Make a motion graphics film in the Liquid direction: one body of colour that splits, joins and floods the frame. Use for launch videos, product films, promos, brand films and social ads when the user asks for Liquid, or… |
+| **motion-night-studio** | `skills/media/motion-night-studio` | MIT | Make a motion graphics film in the Night studio direction: a real 3D object in the dark, revealed only by moving light. Use for launch videos, product films, promos, brand films and social ads when the user asks for Nig… |
+| **motion-one-line** | `skills/media/motion-one-line` | MIT | Make a motion graphics film in the One line direction: a single stroke that draws the entire film and never lifts. Use for launch videos, product films, promos, brand films and social ads when the user asks for One line… |
+| **motion-paper-theatre** | `skills/media/motion-paper-theatre` | MIT | Make a motion graphics film in the Paper theatre direction: a pop-up stage cut from card, animated by hand at 12 drawings a second. Use for launch videos, product films, promos, brand films and social ads when the user … |
+| **motion-print-riot** | `skills/media/motion-print-riot` | MIT | Make a motion graphics film in the Print riot direction: two inks, coarse dots, torn paper and cut-out letters at 8 frames a second. Use for launch videos, product films, promos, brand films and social ads when the user… |
+| **motion-single-take** | `skills/media/motion-single-take` | MIT | Make a motion graphics film in the Single take direction: one product screen in real space, filmed as one unbroken camera move. Use for launch videos, product films, promos, brand films and social ads when the user asks… |
+| **motion-type-machine** | `skills/media/motion-type-machine` | MIT | Make a motion graphics film in the Type machine direction: only letters, stretched to fill the frame and cut hard on the beat. Use for launch videos, product films, promos, brand films and social ads when the user asks … |
 | **stickman** | `skills/media/stickman` | MIT | Make cinematic stickman story videos as MP4 from code, plus ElevenLabs voiceover scripts, a free built-in open-source voiceover (no ElevenLabs needed), YouTube titles and thumbnail prompts. Use for /stickman or any stic… |
 | **visualize** | `skills/media/visualize` | unverified (metadata only) | Use /visualize for creating compact charts, diagrams, or other visuals inline as part of the conversation itself. It chooses among Markdown tables, Mermaid, inline HTML, and other supported in-transcript forms. Use Canv… |
 

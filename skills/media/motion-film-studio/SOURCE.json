@@ -1,0 +1,50 @@
+{
+  "id": "media/motion-film-studio",
+  "name": "motion-film-studio",
+  "description": "Run any motion graphics or launch video project from brief to finished MP4, and choose between eight very different art directions. Use whenever the user asks for a launch video, product film, promo, showreel, explainer or animated ad and has not named a style, asks which motion style fits, says their videos all look the same, or asks to render, check or log a film. The eight motion-* style skills depend on this one.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-film-studio",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "b170b1d7fe7b5df5c9d3b40cf42e01dfa26d94a8167058947f63549cd1e8889d",
+      "assets/starter/.gitignore": "45665c4eef708877a5c09a9799d9528d35a73eaa022c6e6b4926b4ff0e9a1312",
+      "assets/starter/audio/master.sh": "8661783a389e7863d81d6ccd3b227851ca77eb5e4dfa7f853c5b4521f5f60256",
+      "assets/starter/audio/soundkit.py": "7df0f8dce7a85d5aecf40d83b49ec993c349b03f4035afa83d3f1fc798d6ca34",
+      "assets/starter/brand.json": "725abca78980d8b34ee860508726b1ac26f2ae5d19aa41c9e02f07cbb8a97fbd",
+      "assets/starter/film.config.json": "4908ed240495435e3f6219274432f96a4ebb15edccad511a042bf07e5075d212",
+      "assets/starter/logo-placeholder.svg": "dbd3159400de579fdab8ca371e000cb3d9c6a6016c2e13d623ab022e119da179",
+      "assets/starter/package.json": "4359f740586b95c27d397452d2b5df45c7db4b7db86814d733e5a0bb81382371",
+      "assets/starter/remotion.config.ts": "f0a7ce7c9c8fd966df0ce7544207a28a3055807c62135e43151f4455a78413a2",
+      "assets/starter/render.sh": "967065c7695924e2aea7838e56d0d7964c50c1c23af7f7ba36c6a1d6814ea463",
+      "assets/starter/src/Root.tsx": "3e7b48aacac9ce8913cb74a6163a105de7b2b36806ee406838d7665ea72e4ace",
+      "assets/starter/src/index.ts": "c50822e3445b012b2117e3d08d29756f7e9800250922902ec2c026bcbb589f6b",
+      "assets/starter/stills.mjs": "af2188abcb7eb6b7bdd52114dc10593812a063a8ff4a371a4a8bbe94ba505b78",
+      "assets/starter/tsconfig.json": "60fc54def3e9e7a211945b8f3270c459375afa86482f0b1847367af8901277f7",
+      "scripts/check_film.py": "7df3d3658b9c0b88066f50d555138ab7c01c18859dccd3b9efec7f47286767d4",
+      "scripts/film_log.py": "469e4366b79f6ff041975008ac525a47cca8a5f55b520b7e23932f5b28a4d9af",
+      "scripts/new_film.sh": "33fc28f69cfcae7b6d5e17a0701ba5ff5eaf0f61a8cced540958c16fb2268875"
+    },
+    "executablePaths": [
+      "assets/starter/audio/master.sh",
+      "assets/starter/render.sh",
+      "scripts/new_film.sh"
+    ]
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

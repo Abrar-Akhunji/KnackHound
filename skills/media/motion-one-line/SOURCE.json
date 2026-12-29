@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-one-line",
+  "name": "motion-one-line",
+  "description": "Make a motion graphics film in the One line direction: a single stroke that draws the entire film and never lifts. Use for launch videos, product films, promos, brand films and social ads when the user asks for One line, or for anything like: line art, line drawing, single line, minimal, hand drawn, emotional, founder story, healthcare, charity. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-one-line",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "957de32fc0d123f5e6386df05d73131042f4c4d3c98a76345e7fa35e7b58d323",
+      "assets/film.js": "0443722a0730cef881f3ff3c279fba0ce125d25e29d2baab18bce2f3b468a9e5",
+      "assets/fonts.json": "61d98f47e41ca2a15b1472b211bb6838cbbc8b9cfd8b8ac63fdc050a8622fdfd",
+      "assets/fonts/OFL-newsreader.txt": "806bdd7d159dc2965b41a80078851b8a549b97103f0b64519849aa662b371297",
+      "assets/fonts/newsreader-latin-wght-normal.woff2": "d04b5b6a934494e5edf6cc6a4fcf32bb2bdd62d7fe9d0c798e09c0184fcb8f29",
+      "assets/score.py": "9c1aa48746de92fd1bdcca53be3270e49516ddc14e946dca8ab22cb2c6664246",
+      "references/prompt.md": "0f727e922c7cc2cf2a64dc3877f2c1a360a405a014bd6e580dfb71ab13dfa6dc"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

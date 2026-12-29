@@ -1,0 +1,36 @@
+{
+  "id": "media/motion-type-machine",
+  "name": "motion-type-machine",
+  "description": "Make a motion graphics film in the Type machine direction: only letters, stretched to fill the frame and cut hard on the beat. Use for launch videos, product films, promos, brand films and social ads when the user asks for Type machine, or for anything like: kinetic typography, text only, bold type, manifesto, announcement, poster, typographic film. Also use when the user wants a film that looks different from their earlier ones and this look suits the brand. Works with the motion-film-studio skill, which must be installed too.",
+  "origin": "upstream",
+  "license": "MIT",
+  "licenseStatus": "declared",
+  "retrievedAt": "2026-12-29",
+  "upstream": {
+    "repo": "abrar225/motion-film-kit",
+    "url": "https://github.com/abrar225/motion-film-kit",
+    "path": "skills/motion-type-machine",
+    "commit": "bb70dce352f3a51cd23c5dff379511c088c10bd0",
+    "ref": "bb70dce352f3a51cd23c5dff379511c088c10bd0"
+  },
+  "contentIntegrity": {
+    "algorithm": "sha256",
+    "files": {
+      "SKILL.md": "af7d5a2c63834b2ca74f1bf1427fa6e61535a1bfdd542ef6cc29e73be0012e15",
+      "assets/film.js": "dd5cafdc46e031967e5b325690b497530343d88bf5367e14a22343e130d37beb",
+      "assets/fonts.json": "ee07a573d8380a9bedd09dfc75fd7816ebbd6a48c61baa8d526c2c80fa9f551b",
+      "assets/fonts/OFL-archivo-black.txt": "4eb085b4f06e3c1625d8b577902bf639d480633635837bf2ed94d1a7b1b842f5",
+      "assets/fonts/archivo-black-latin-400-normal.woff2": "01b6aba2cf7d634ae81c203d7fb94f44743d2c0bedcf8749a84d0f7b796f7537",
+      "assets/score.py": "27f34631080669fce2b00c3ddcb296cc1e687ce8d1bcb7dc0d8ec7e8ecb26a94",
+      "references/prompt.md": "20ad8e067d2300edfe568849e3b4598e2030ccd1eaed404ddbf74cf3cf6912a8"
+    },
+    "executablePaths": []
+  },
+  "licenseFiles": [
+    {
+      "sourcePath": "LICENSE",
+      "localPath": "upstream-licenses/LICENSE",
+      "sha256": "bac52a954c6f5985452ff411635af02c2d65bf7ec1f56911e856ddfc25f6bd9a"
+    }
+  ]
+}

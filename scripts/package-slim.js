@@ -38,7 +38,7 @@ function excluded() {
       const file = path.join(dir, name);
       if (!fs.existsSync(file)) continue;
       const size = fs.statSync(file).size;
-      if (name === '.gitignore' || binary.test(name) || size > maxShipped) out.push({ skill: skill.path, name, size });
+      if (path.basename(name) === '.gitignore' || binary.test(name) || size > maxShipped) out.push({ skill: skill.path, name, size });
     }
   }
   return out;

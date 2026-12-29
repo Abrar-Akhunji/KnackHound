@@ -20,8 +20,8 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF5B1F?style=flat-square">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-remote%20%2B%20stdio-14130F?style=flat-square">
 <!--counts:badges-->
-  <img alt="3,139 deliverable skills" src="https://img.shields.io/badge/deliverable%20skills-3%2C139-14130F?style=flat-square">
-  <img alt="368 curated skills" src="https://img.shields.io/badge/curated%20skills-368-14130F?style=flat-square">
+  <img alt="3,148 deliverable skills" src="https://img.shields.io/badge/deliverable%20skills-3%2C148-14130F?style=flat-square">
+  <img alt="377 curated skills" src="https://img.shields.io/badge/curated%20skills-377-14130F?style=flat-square">
   <img alt="2,824 verified community skills" src="https://img.shields.io/badge/verified%20community%20skills-2%2C824-14130F?style=flat-square">
   <img alt="237 Motion Playbook" src="https://img.shields.io/badge/Motion%20Playbook-237-14130F?style=flat-square">
 <!--/counts:badges-->
@@ -35,7 +35,7 @@ Agent skills are everywhere now: thousands of `SKILL.md` files across GitHub, sk
 KnackHound is a skill router that any AI agent can call:
 
 - **Sniff.** It reads your brief, stack and limits such as “design only” or “free resources only”, and never trades a hard limit away.
-- **Track.** The router searches **<!--count:approved-->315<!--/count--> eligible curated skills** and **<!--count:community-->2,824<!--/count--> community skills** pinned to upstream commits, plus **<!--count:resources-->224<!--/count--> developer resources**. You can browse all <!--count:curated-->368<!--/count--> curated records, including restricted entries.
+- **Track.** The router searches **<!--count:approved-->324<!--/count--> eligible curated skills** and **<!--count:community-->2,824<!--/count--> community skills** pinned to upstream commits, plus **<!--count:resources-->224<!--/count--> developer resources**. You can browse all <!--count:curated-->377<!--/count--> curated records, including restricted entries.
 - **Point.** It answers `READY` only with evidence: the right kind of work and a skill that covers every named technology. Every route is then checked against semantic retrieval over the whole catalog: a closer specialist joins the kit, labelled, and a route that does different work from what you asked is withheld.
 - **Fetch.** It hands over one stage at a time with a check to verify. When it is unsure, it returns a short list of candidates for your agent to judge instead of guessing.
 

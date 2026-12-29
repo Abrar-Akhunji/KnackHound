@@ -7,7 +7,13 @@ Each upstream skill keeps its exact source files and executable bits. Its `SOURC
 
 The repository-level MIT license in `LICENSE` covers the original work in this repository (curation, registry, CLI, documentation). It does not relicense vendored third-party content.
 
-## Vendored upstream projects (33)
+## Vendored upstream projects (34)
+
+### [abrar225/motion-film-kit](https://github.com/abrar225/motion-film-kit)
+
+- License: MIT
+- Vendored commit: `bb70dce352f3a51cd23c5dff379511c088c10bd0`
+- Skills: `media/motion-film-studio`, `media/motion-isometric-machine`, `media/motion-liquid`, `media/motion-night-studio`, `media/motion-one-line`, `media/motion-paper-theatre`, `media/motion-print-riot`, `media/motion-single-take`, `media/motion-type-machine`
 
 ### [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
 
