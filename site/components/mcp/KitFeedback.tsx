@@ -4,9 +4,7 @@ import { useState } from "react";
 import { Stack } from "@astryxdesign/core/Stack";
 import { Button } from "@astryxdesign/core/Button";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { TextInput } from "@astryxdesign/core/TextInput";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 
 // Website feedback for one kit (docs/FEEDBACK.md). A rating sends the rating, the card status and
 // the IDs the card showed. The note is sent only when the person ticks the box. The brief typed
@@ -78,43 +76,6 @@ export function KitFeedback({ status, offered, taskId }: { status: string; offer
             A rating sends the rating, issue category, task ID, kit status and skill IDs. <a className="underline" href={privacy}>How feedback is used</a>
           </small>
         </Stack>}
-      </Stack>
-    </section>
-  );
-}
-
-export function SuggestionForm() {
-  const [kind, setKind] = useState("skill");
-  const [url, setUrl] = useState("");
-  const [note, setNote] = useState("");
-  const [sent, setSent] = useState<Sent>();
-  const [busy, setBusy] = useState(false);
-
-  async function submit() {
-    setBusy(true);
-    const result = await send({ type: "suggestion", kind, url: url.trim(), ...(note.trim() ? { note: note.trim() } : {}) });
-    setSent(result);
-    if (result.recorded) {
-      setUrl("");
-      setNote("");
-    }
-    setBusy(false);
-  }
-
-  return (
-    <section className="kh-mcp-feedback" aria-labelledby="suggest-title">
-      <Stack gap={3}>
-        <h3 id="suggest-title" className="font-mono text-xs uppercase tracking-wide text-bone-muted">Suggest a skill or resource</h3>
-        <SegmentedControl label="Kind" value={kind} onChange={setKind}>
-          <SegmentedControlItem value="skill" label="Skill" />
-          <SegmentedControlItem value="resource" label="Resource" />
-        </SegmentedControl>
-        <TextInput label="Link (HTTPS)" type="url" value={url} onChange={setUrl} placeholder="https://github.com/owner/repo" />
-        <TextArea label="Why it helps" isOptional value={note} maxLength={300} rows={2} onChange={setNote} />
-        <Button label="Send suggestion" variant="secondary" isDisabled={busy || !/^https:\/\/\S+\.\S+/.test(url.trim())}
-          onClick={() => void submit()} />
-        {sent && <p role="status">{sent.recorded ? "Thanks. A person reviews every suggestion before anything is added." : sentText(sent)}</p>}
-        <small className="text-bone-muted">The link and note are stored for review. The link is not opened automatically.</small>
       </Stack>
     </section>
   );

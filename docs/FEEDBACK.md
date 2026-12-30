@@ -66,11 +66,11 @@ The brief is read in memory to infer the domain and action and is never stored, 
 
 ## Suggestions
 
-The website's "Suggest a skill or resource" form sends a kind (`skill` or `resource`), an HTTPS link and an optional note of up to 300 characters, scrubbed like a brief. Suggestions go to an intake queue that a person reviews; nothing is added to the catalog automatically, and a suggested link is never fetched by the server.
+Legacy feedback suggestions remain in the statistics view. The [submission form](https://knackhound.online/submit) sends public listing details to a separate, private moderation queue. Only admin-approved entries appear in the online collection. The server retrieves GitHub skill files for admin inspection and publication. It never fetches arbitrary resource links.
 
 ## Hosting
 
-Vercel hosts the public website and endpoint at knackhound.vercel.app, and Hostinger hosts knackhound.online with its MySQL database. KnackHound stores no IP addresses, but Vercel processes request metadata (including IP addresses) to serve and protect the site, under its own privacy policy. KnackHound does not add request logging of its own.
+Hostinger hosts knackhound.online and its MySQL database. KnackHound does not add request logging of its own. The public submission form and private review queue are described in [Community review](COMMUNITY-REVIEW.md).
 
 ## Operator setup
 

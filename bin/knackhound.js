@@ -65,6 +65,7 @@ for (let i = 0; i < argv.length; i += 1) {
   if (arg === '--focus') { flags.focus = flagValue(i, arg); i++; continue; }
   if (arg === '--lock') flags.lock = true;
   else if (arg === '--upstream') flags.upstream = true;
+  else if (arg === '--online') flags.online = true;
   else if (arg === '--project') { flags.project = flagValue(i, arg); i += 1; }
   else if (arg === '--json') flags.json = true;
   else if (arg === '--featured') flags.featured = true;
@@ -183,6 +184,19 @@ switch (command) {
   case 'search': {
     const query = positional.join(' ').toLowerCase();
     if (!query) fail('usage: knackhound search <query>');
+    if (flags.online) {
+      const url = new URL('https://knackhound.online/api/reviewed');
+      url.searchParams.set('q', query);
+      const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+      if (!response.ok) fail('Reviewed catalog search failed (HTTP ' + response.status + ').');
+      const { items, total } = await response.json();
+      if (flags.json) console.log(JSON.stringify({ query, items, total }, null, 2));
+      else {
+        console.log('Reviewed online collection (' + items.length + ' of ' + total + ')');
+        for (const entry of items) console.log('[' + entry.kind + '] ' + entry.title + ' — ' + entry.url);
+      }
+      break;
+    }
     const matches = skills.filter((s) =>
       [s.id, s.name, s.displayName, s.description, ...(s.capabilities || [])]
         .join(' ')
@@ -735,6 +749,7 @@ knackhound — ${skills.length} skills, ${resources.length} resources, ${domains
 Usage:
   knackhound list [domain] [--featured] [--json]   List skills
   knackhound search <query> [--json]               Search skills and resources
+  knackhound search <query> --online [--json]      Search the live reviewed collection
   knackhound info <domain/skill> [--json]          Show one skill
   knackhound domains [--json]                      List domains and counts
   knackhound resources [category] [query]          Browse the resource catalog

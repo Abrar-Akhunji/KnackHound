@@ -2,6 +2,7 @@ import path from "node:path";
 import { put } from "@vercel/blob";
 import { after } from "next/server";
 import { feedbackDatabase } from "./feedback-db";
+import { searchReviewed } from "./community-db";
 import { siteOrigin } from "./seo";
 
 // Embed approved bytes in the server chunk independently of runtime file tracing.
@@ -9,7 +10,7 @@ require("../../lib/curated-assets").useNoticeBundle(require("../.work/notices.js
 
 // Shared with the public repository's standalone server and CLI.
 const { handleRequest } = require("../../lib/kit-http") as {
-  handleRequest(request: Request, catalogRoot: string, options: { website: boolean }): Promise<Response>;
+  handleRequest(request: Request, catalogRoot: string, options: { website: boolean; searchReviewed: typeof searchReviewed }): Promise<Response>;
 };
 
 // The website's feedback store: a private Vercel Blob store (docs/FEEDBACK.md). Nothing is written
@@ -42,5 +43,5 @@ export function serveKit(request: Request) {
   } else if (authority !== url.host) {
     return new Response("Configure KNACKHOUND_ORIGIN for this host.", { status: 403 });
   }
-  return handleRequest(new Request(url, request), path.resolve(process.cwd(), ".."), { website: true });
+  return handleRequest(new Request(url, request), path.resolve(process.cwd(), ".."), { website: true, searchReviewed });
 }

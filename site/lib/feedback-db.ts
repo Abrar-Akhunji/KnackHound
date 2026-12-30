@@ -19,12 +19,13 @@ type Gap = { date: string; status: string; domain: string; action: string };
 let pool: Pool | undefined;
 let ready: Promise<void> | undefined;
 
-async function connect(): Promise<Pool> {
+export async function connect(): Promise<Pool> {
   if (pool) return pool;
   const { createPool } = await import("mysql2/promise");
   const { KNACKHOUND_DB_NAME: database, KNACKHOUND_DB_USER: user, KNACKHOUND_DB_PASSWORD: password } = process.env;
   if (!database || !user || !password) throw new Error("The feedback database is not configured.");
   pool = createPool({
+    socketPath: process.env.KNACKHOUND_DB_SOCKET || undefined,
     host: process.env.KNACKHOUND_DB_HOST || "127.0.0.1", port: Number(process.env.KNACKHOUND_DB_PORT) || 3306,
     database, user, password, connectionLimit: 4, connectTimeout: 3000, charset: "utf8mb4", dateStrings: true,
   });

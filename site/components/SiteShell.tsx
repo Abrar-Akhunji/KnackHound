@@ -63,6 +63,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <li><Link href="/">Discover</Link></li>
                 <li><Link href="/skills">Skills ({stats.skills})</Link></li>
                 <li><Link href="/resources">Resources ({stats.resources})</Link></li>
+                <li><Link href="/reviewed" prefetch={false}>Reviewed collection</Link></li>
+                <li><Link href="/submit">Submit a link</Link></li>
                 <li><Link href="/graph">Skill map</Link></li>
                 <li><PlaybookLink>Motion Playbook</PlaybookLink></li>
                 <li><Link href="/skills/motion-film-kit" prefetch={false}>Motion Film Kit</Link></li>
@@ -96,6 +98,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   </a>
                 </li>
                 <li><Link href="/mcp">CLI exporter</Link></li>
+                <li><Link href="/admin" prefetch={false}>Admin review</Link></li>
                 <li>
                   <a href={repositoryUrl} target="_blank" rel="noreferrer">
                     GitHub repository <ArrowUpRight size={12} aria-hidden="true" />

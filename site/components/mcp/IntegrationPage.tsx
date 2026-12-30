@@ -10,7 +10,7 @@ import { ArrowRight, RotateCcw, Search } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { AgentSetup } from "./AgentSetup";
 import { IntegrationIntro, IntegrationRoute, type IntegrationPhase } from "./IntegrationIntro";
-import { KitFeedback, SuggestionForm } from "./KitFeedback";
+import { KitFeedback } from "./KitFeedback";
 
 const examples = [
   { label: "React portfolio", task: "Redesign my portfolio website in React" },
@@ -323,7 +323,10 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
               {kit?.next && <p>{kit.next}</p>}
               {kit && phase === "done" && !kit.question && <KitFeedback taskId={taskId.current} key={(kit.kitId || "") + "\n" + task} status={kit.status}
                 offered={[...(kit.skills ?? []).map(({ id }) => id), ...(kit.candidates ?? []).map(({ id }) => id)]} />}
-              {kit && phase === "done" && <SuggestionForm />}
+              {kit && phase === "done" && <aside className="kh-reviewed-links">
+                <Link href="/submit">+ Submit a skill or resource</Link>
+                <Link href="/reviewed">Browse reviewed entries →</Link>
+              </aside>}
             </Stack>
           </section>}
         </article>

@@ -15,6 +15,7 @@ import {
 } from "@/lib/catalog";
 import { CatalogSpiral } from "./CatalogSpiral";
 import { FilmKitLink } from "./FilmKitLink";
+import { ReviewedLinks } from "@/components/community/ReviewedLinks";
 import { SkillCard } from "./SkillCard";
 import { ResourceCard } from "./ResourceCard";
 
@@ -209,6 +210,7 @@ export function CatalogBrowser({
           {total} {mode}
         </span>
       </div>
+      <ReviewedLinks kind={mode === "skills" ? "skill" : "resource"} query={deferredQuery} group={group} />
       {mode === "skills" && (group === "all" || group === "media") && (
         <FilmKitLink query={deferredQuery} />
       )}
@@ -418,7 +420,7 @@ export function CatalogBrowser({
               <h2>
                 {collection === "viewed"
                   ? "No skills viewed yet"
-                  : mode === "skills" ? "No matching curated skills" : "No matching results"}
+                  : mode === "skills" ? "No matching curated skills" : "No matching curated resources"}
               </h2>
               <p>
                 {collection === "viewed"
