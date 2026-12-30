@@ -1,0 +1,73 @@
+name: Sync Hostinger production branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Recover from missed or skipped push events without redeploying identical commits.
+  schedule:
+    - cron: '37 * * * *'
+
+permissions: {}
+
+concurrency:
+  group: sync-hostinger-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'abrar225/KnackHound' && github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: hostinger-sync
+      deployment: false
+    env:
+      SOURCE: https://github.com/abrar225/KnackHound.git
+      TARGET: https://github.com/Abrar-Akhunji/KnackHound.git
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Compare public branches and prepare a fast-forward
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          head_of() { git ls-remote --exit-code --refs "$1" refs/heads/main | cut -f1; }
+          current=$(head_of "$TARGET")
+          if [[ "$(head_of "$SOURCE")" == "$current" ]]; then
+            echo "Already synchronized at $current" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Fetch the current tip even on retries. Never check out or execute project files.
+          git init --quiet --bare mirror.git
+          git -C mirror.git fetch --no-tags "$SOURCE" refs/heads/main:refs/heads/main
+          tip=$(git -C mirror.git rev-parse refs/heads/main)
+          if ! git -C mirror.git merge-base --is-ancestor "$current" "$tip"; then
+            echo "::error::Production contains commits missing from source main. Merge them into abrar225/KnackHound first."
+            exit 1
+          fi
+          echo "tip=$tip" >> "$GITHUB_OUTPUT"
+
+      - name: Push only main and verify the production commit
+        if: steps.prepare.outputs.tip != ''
+        shell: bash
+        env:
+          TIP: ${{ steps.prepare.outputs.tip }}
+          DEPLOY_KEY: ${{ secrets.KNACKHOUND_SYNC_KEY }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_KEY:?Missing hostinger-sync environment key}"
+          umask 077
+          keydir=$(mktemp -d "$RUNNER_TEMP/kh-sync.XXXXXXXX")
+          export keydir
+          trap 'rm -rf -- "$keydir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$keydir/id"
+          unset DEPLOY_KEY
+          # GitHub's published Ed25519 SSH host key. Fail closed if it changes.
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$keydir/known_hosts"
+          export GIT_SSH_COMMAND='ssh -F /dev/null -i "$keydir/id" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile="$keydir/known_hosts"'
+          git -C mirror.git push git@github.com:Abrar-Akhunji/KnackHound.git "$TIP:refs/heads/main"
+          actual=$(git ls-remote --exit-code --refs "$TARGET" refs/heads/main | cut -f1)
+          [[ "$actual" == "$TIP" ]] || { echo "::error::Production main verification failed."; exit 1; }
+          echo "Hostinger's production branch is now at $TIP." >> "$GITHUB_STEP_SUMMARY"
