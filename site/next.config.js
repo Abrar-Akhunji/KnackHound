@@ -31,6 +31,15 @@ module.exports = {
   },
   async headers() {
     return [
+      ...["/admin", "/stats", "/api/admin/:path*", "/api/stats"].map(source => ({
+        source,
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      })),
       {
         source: "/",
         headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' }],

@@ -36,6 +36,6 @@ Use the existing Hostinger MySQL variables documented in [Feedback](FEEDBACK.md)
 
 The app creates two InnoDB tables on first use. `kh_submissions` stores the listing, searchable fields and current state. `kh_reviews` records each transition and private note in the same transaction. These records persist across builds and are independent of feedback retention. The shared key does not identify individual moderators. Submission and failed login limits apply per server process. Database errors fail closed.
 
-The production source is `abrar225/KnackHound` on `main`. Use Node 22, npm, Next.js, root `site`, script `build:hostinger`, output `.next`. Check the build commit, environment key names, `/api/release`, `/api/reviewed`, and hosted MCP after a deployment.
+The production source is `Abrar-Akhunji/KnackHound` on `main`. Use Node 22, npm, Next.js, root `site`, script `build:hostinger`, output `.next`. Check the build commit, environment key names, `/api/release`, `/api/reviewed`, and hosted MCP after a deployment.
 
 For the integration test, use a disposable loopback build and a separate test database. With `KNACKHOUND_TEST_ORIGIN=http://127.0.0.1:3049` and the matching test key in the environment, run `KH_REVIEW_TEST=1 node --test site/tests/community.test.mjs`. It creates and archives a test listing. Never point a local write test at production data.

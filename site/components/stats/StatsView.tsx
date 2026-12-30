@@ -59,7 +59,7 @@ export function StatsView() {
     setMessage("");
     try {
       const response = await fetch(`/api/stats?days=${encodeURIComponent(days)}`, {
-        headers: { authorization: `Bearer ${key}` }, cache: "no-store",
+        headers: { authorization: `Bearer ${key}` }, cache: "no-store", redirect: "error",
       });
       if (response.ok) {
         setStats((await response.json()) as Stats);

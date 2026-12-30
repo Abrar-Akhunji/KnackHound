@@ -52,10 +52,13 @@ export function parseDraft(input: Record<string, unknown>, groups: Groups): Draf
   const raw = field(input.url, "source URL", 700, 10);
   let url: URL;
   try { url = new URL(raw); } catch { throw new SubmissionError("Enter a valid HTTPS link."); }
+  // URLSearchParams decodes escaped parameter names before the privacy check.
+  const sensitive = Array.from(url.searchParams.keys()).some(key =>
+    /token|passw|signature|apikey|secret|credential|auth|session|^key$|^sig$/i.test(key.replace(/[^a-z0-9]/gi, "")));
   if (url.protocol !== "https:" || url.username || url.password || url.port ||
       !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,63}$/i.test(url.hostname) ||
       /\.(?:internal|local|localhost|lan|test|invalid|onion|home)$/i.test(url.hostname) ||
-      /[\\\s]/.test(raw) || /(?:token|passw|signature|api.?key|secret|credential|auth)/i.test(url.search) ||
+      /[\\\s]/.test(raw) || sensitive || /(?:token|passw|signature|api.?key|secret|credential|auth)/i.test(url.search) ||
       url.href.length > 768) throw new SubmissionError("Use a public HTTPS link without credentials or private parameters.");
   url.hash = "";
   url.pathname = url.pathname.replace(/\/+$/, "");

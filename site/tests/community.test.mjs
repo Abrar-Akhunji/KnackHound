@@ -11,12 +11,17 @@ const skill = {
 };
 
 test("public input cannot select a status, include private links or mix categories", () => {
-  const draft = parseDraft({ ...skill, status: "approved", reason: "secret" }, groups);
+  const draft = parseDraft({ ...skill, status: "approved", reason: randomUUID() }, groups);
   assert.equal(draft.status, undefined);
   assert.equal(draft.reason, undefined);
   assert.equal(githubSkill(new URL(skill.url)).file, "skills/film-product-tour/SKILL.md");
+  const userInfo = new URL("https://example.org/");
+  userInfo.username = randomUUID();
+  userInfo.password = randomUUID();
+  const privateUrls = ["access_token", "api%5Fkey", "%70assword", "session", "sig"].map(
+    key => "https://example.org/?" + key + "=" + randomUUID());
   for (const url of ["https://127.0.0.1/private", "https://localhost", "https://[::1]", "http://example.org",
-    "https://me:pass@example.com", "https://host.local/", "https://public.com/?access_token=private", "javascript:alert(1)"]) {
+    userInfo.href, "https://host.local/", ...privateUrls, "javascript:alert(1)"]) {
     assert.throws(() => parseDraft({ ...skill, kind: "resource", category: "agent-efficiency", url }, groups));
   }
   for (const patch of [{ category: "other" }, { title: "\u001b[1m" }, { url: "https://github.com.fake.com/u/r" },
@@ -44,7 +49,7 @@ test("private queue, concurrent decisions, instant publication, search and archi
   const admin = origin + "/api/admin/submissions";
   const auth = { authorization: "Bearer " + process.env.KNACKHOUND_STATS_KEY };
   const post = (url, value, headers = {}) => fetch(url, {
-    method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(value),
+    method: "POST", redirect: "error", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(value),
   });
   const results = async () => (await fetch(endpoint + "?q=" + id)).json();
   assert.equal((await fetch(admin)).status, 401);
@@ -52,7 +57,7 @@ test("private queue, concurrent decisions, instant publication, search and archi
   assert.equal((await post(endpoint, { ...resource, description: "x".repeat(9000) })).status, 413);
   for (let n = 0; n < 2; n++) assert.equal((await post(endpoint, { ...resource, status: "approved" })).status, 202);
   assert.equal((await results()).total, 0);
-  const rows = (await (await fetch(admin, { headers: auth })).json()).items.filter(x => x.title === id);
+  const rows = (await (await fetch(admin, { headers: auth, redirect: "error" })).json()).items.filter(x => x.title === id);
   assert.equal(rows.length, 1);
   const entry = rows[0];
   const decide = (action, version, reason = "only the admin sees this") =>
