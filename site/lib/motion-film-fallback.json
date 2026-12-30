@@ -1,0 +1,280 @@
+[
+  {
+    "id": 1,
+    "name": "film-product-tour",
+    "title": "Macro Relay",
+    "short": "Teach a workflow through optical match cuts",
+    "terms": [
+      "tutorial",
+      "match cut",
+      "inspection",
+      "walkthrough",
+      "where to click",
+      "macro",
+      "how to",
+      "product tour",
+      "step by step",
+      "real interface",
+      "macro relay"
+    ],
+    "requires": []
+  },
+  {
+    "id": 2,
+    "name": "film-kinetic-type",
+    "title": "Flip Dot",
+    "short": "Compose language on a switching dot matrix",
+    "terms": [
+      "flip dot",
+      "dot matrix",
+      "departure board",
+      "mechanical type",
+      "changing text",
+      "flip board",
+      "split flap",
+      "led display"
+    ],
+    "requires": []
+  },
+  {
+    "id": 3,
+    "name": "film-editorial-montage",
+    "title": "Afterimage",
+    "short": "Connect full-colour photography with product evidence",
+    "terms": [
+      "photo montage",
+      "photography",
+      "photographic",
+      "lifestyle",
+      "photo essay",
+      "portrait photography",
+      "photographs",
+      "photos",
+      "afterimage"
+    ],
+    "requires": []
+  },
+  {
+    "id": 4,
+    "name": "film-cursor-choreography",
+    "title": "Selection Ballet",
+    "short": "Show intent with independently moving text handles",
+    "terms": [
+      "text selection",
+      "selection handles",
+      "editing gestures",
+      "caret",
+      "highlighted words",
+      "editing workflow",
+      "selection ballet"
+    ],
+    "requires": []
+  },
+  {
+    "id": 5,
+    "name": "film-cinematic-3d",
+    "title": "Turnstile",
+    "short": "Reveal evidence on rotating solid prisms in daylight",
+    "terms": [
+      "rotating prism",
+      "mechanical reveal",
+      "daylight 3d",
+      "kinetic sculpture",
+      "3d billboard",
+      "turnstile",
+      "rotating object"
+    ],
+    "requires": []
+  },
+  {
+    "id": 6,
+    "name": "film-animated-diagrams",
+    "title": "Orbital Ledger",
+    "short": "Turn evidenced quantities into concentric sectors",
+    "terms": [
+      "concentric",
+      "quantities",
+      "radial",
+      "breakdown",
+      "composition of",
+      "donut chart",
+      "counts",
+      "quantified",
+      "orbital ledger"
+    ],
+    "requires": []
+  },
+  {
+    "id": 7,
+    "name": "film-parallel-stories",
+    "title": "Counterpoint",
+    "short": "Connect parallel viewpoints with a moving seam",
+    "terms": [
+      "desktop and mobile",
+      "two viewpoints",
+      "parallel",
+      "side by side",
+      "dual view",
+      "split screen",
+      "counterpoint",
+      "two perspectives"
+    ],
+    "requires": []
+  },
+  {
+    "id": 8,
+    "name": "film-rhythm-graphics",
+    "title": "Grain Choir",
+    "short": "Drive a field of discrete grains from measured audio",
+    "terms": [
+      "audio reactive",
+      "granular",
+      "grains",
+      "particles",
+      "beat driven",
+      "sound visualizer",
+      "music visualizer",
+      "grain choir"
+    ],
+    "requires": []
+  },
+  {
+    "id": 9,
+    "name": "motion-paper-theatre",
+    "title": "Paper Theatre",
+    "short": "Hand-cut pop-up sets and stepped character animation",
+    "terms": [
+      "paper theatre",
+      "paper theater",
+      "pop up book",
+      "storybook",
+      "handmade",
+      "cardstock",
+      "cut paper"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "motion-single-take",
+    "title": "Single Take",
+    "short": "One continuous camera on a spatial screen",
+    "terms": [
+      "unbroken",
+      "single shot",
+      "single take",
+      "no cuts",
+      "one shot",
+      "continuous camera"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "motion-type-machine",
+    "title": "Type Machine",
+    "short": "Stretched type alone with hard cuts",
+    "terms": [
+      "all type",
+      "type only",
+      "only letters",
+      "manifesto",
+      "stretched letters",
+      "hard cuts",
+      "type machine"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "motion-isometric-machine",
+    "title": "Isometric Machine",
+    "short": "A constant-speed factory in parallel projection",
+    "terms": [
+      "isometric",
+      "factory",
+      "machine line",
+      "assembly line",
+      "conveyor",
+      "pipeline"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "motion-one-line",
+    "title": "One Line",
+    "short": "One unbroken drawing stroke",
+    "terms": [
+      "one stroke",
+      "continuous line",
+      "line drawing",
+      "single line",
+      "one line",
+      "never lifts"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "motion-liquid",
+    "title": "Liquid",
+    "short": "A cohesive body that joins and floods",
+    "terms": [
+      "liquid",
+      "viscous",
+      "fluid",
+      "merging blobs",
+      "goo",
+      "flood"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "motion-print-riot",
+    "title": "Print Riot",
+    "short": "Coarse dots and two-ink torn posters",
+    "terms": [
+      "torn paper",
+      "print riot",
+      "risograph",
+      "two ink",
+      "punk",
+      "zine",
+      "halftone"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "motion-night-studio",
+    "title": "Night Studio",
+    "short": "A fixed dark object sculpted by moving light",
+    "terms": [
+      "night studio",
+      "moving light",
+      "dark object",
+      "dark studio",
+      "black studio",
+      "light sweep"
+    ],
+    "requires": [
+      "motion-film-studio"
+    ]
+  }
+]

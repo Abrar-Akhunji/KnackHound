@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { Stack } from "@astryxdesign/core/Stack";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Button } from "@astryxdesign/core/Button";
@@ -253,6 +254,12 @@ export function IntegrationPage({ initialTask = "", catalogStatus }: { initialTa
               {kit && !kit.question && <Stack gap={4}>
                 {Boolean(kit.skills?.length) && <section>
                   <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Skills · {kit.skills?.length}</h3>
+                  {kit.skills?.some(s => s.id === "media/motion-film-studio") && (
+                    <aside className="film-link">
+                      <Link href="/skills/motion-film-kit" prefetch={false}>Motion Film Kit</Link>
+                      Install current directions individually or together from GitHub.
+                    </aside>
+                  )}
                   {kit.skills?.map((s) => <article key={s.id} className="space-y-2 border-t border-white/15 py-4">
                     <a className="font-mono text-sm font-semibold underline underline-offset-4" href={"/api/kit?" + new URLSearchParams({ id: s.id, format: "markdown" })}>{s.id}</a>
                     {s.reason && <p className="text-bone">{s.reason}</p>}

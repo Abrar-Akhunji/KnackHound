@@ -65,6 +65,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <li><Link href="/resources">Resources ({stats.resources})</Link></li>
                 <li><Link href="/graph">Skill map</Link></li>
                 <li><PlaybookLink>Motion Playbook</PlaybookLink></li>
+                <li><Link href="/skills/motion-film-kit" prefetch={false}>Motion Film Kit</Link></li>
                 <li><Link href="/mcp">Connect with MCP</Link></li>
               </ul>
             </nav>

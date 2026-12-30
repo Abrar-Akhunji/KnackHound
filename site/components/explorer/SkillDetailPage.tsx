@@ -16,6 +16,7 @@ import { CatalogArtwork } from "./CatalogArtwork";
 import { SkillBadges } from "./SkillBadges";
 import { domainNames, formatDate, skillTitle } from "@/lib/catalog";
 import type { SkillDetail } from "@/lib/registry";
+import { filmPath, filmRepo } from "@/lib/motion-film-kit";
 import {
   SkillExportActions,
   SkillVisitRecorder,
@@ -129,6 +130,14 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
         </p>
         <h1>{skillTitle(skill.displayName)}</h1>
         <p className="detail-description">{skill.description}</p>
+        {credit?.repository === filmRepo && (
+          <aside className="film-link">
+            <a href={filmPath + (skill.name === "motion-film-studio" ? "" : "#" + skill.name)}>
+              Motion Film Kit <ArrowUpRight size={15} />
+            </a>
+            This page shows a pinned version. Get current directions and the full kit from GitHub.
+          </aside>
+        )}
         <SkillBadges license={license} quality={quality} />
         {sourceUrl && (
           <a href={sourceUrl} target="_blank" rel="noreferrer" className="detail-source-link">

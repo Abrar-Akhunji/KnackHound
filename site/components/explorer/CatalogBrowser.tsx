@@ -14,6 +14,7 @@ import {
   type ViewCounts,
 } from "@/lib/catalog";
 import { CatalogSpiral } from "./CatalogSpiral";
+import { FilmKitLink } from "./FilmKitLink";
 import { SkillCard } from "./SkillCard";
 import { ResourceCard } from "./ResourceCard";
 
@@ -208,6 +209,9 @@ export function CatalogBrowser({
           {total} {mode}
         </span>
       </div>
+      {mode === "skills" && (group === "all" || group === "media") && (
+        <FilmKitLink query={deferredQuery} />
+      )}
       <div className="catalog-layout">
         <section className="catalog-results" aria-label={`${mode} results`}>
           <div className="catalog-toolbar">
@@ -293,7 +297,7 @@ export function CatalogBrowser({
           </div>
           <div className="result-meta">
             <span role="status">
-              {result.length} {mode}
+              {result.length} {mode === "skills" ? "curated skills" : mode}
               {query ? ` matching “${query}”` : ""}
             </span>
             <div>
@@ -414,7 +418,7 @@ export function CatalogBrowser({
               <h2>
                 {collection === "viewed"
                   ? "No skills viewed yet"
-                  : "No matching results"}
+                  : mode === "skills" ? "No matching curated skills" : "No matching results"}
               </h2>
               <p>
                 {collection === "viewed"
