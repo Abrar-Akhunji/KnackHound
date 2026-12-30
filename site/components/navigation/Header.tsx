@@ -78,7 +78,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              prefetch={link.href === "/skills" || link.href === "/resources" ? false : undefined}
+              prefetch={link.href === "/skills" || link.href === "/resources" || link.href === "/mcp" ? false : undefined}
               aria-current={active ? "page" : undefined}
               onClick={() => setOpen(false)}
               className="kinetic-nav-link"
@@ -121,7 +121,7 @@ export function Header() {
         >
           <Github size={16} />
         </a>
-        <ActionLink href="/mcp" className="header-connect">
+        <ActionLink href="/mcp" prefetch={false} className="header-connect">
           Connect agent
         </ActionLink>
         <button

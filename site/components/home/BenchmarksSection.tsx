@@ -7,7 +7,7 @@ import skillsMp from "../../../bench/competitors/skillsmp.json";
 import skillKit from "../../../bench/competitors/rohitg00.json";
 import type { FrozenBench, OpenWorldStats, Scorecard } from "@/lib/proof";
 import type { ComparisonRow } from "./BenchmarkComparison";
-import { BenchmarkExplorer } from "./BenchmarkExplorer";
+import { DeferredBenchmarkExplorer } from "./DeferredBenchmarkExplorer";
 
 type Props = {
   openWorld: OpenWorldStats;
@@ -107,7 +107,7 @@ export function BenchmarksSection({ openWorld, frozen, scorecard, repositoryUrl 
           Peer methods and raw results <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </section>
-      <BenchmarkExplorer frontier={frontier} peers={peers} routing={routing} snapshotLabel={frozen.label} />
+      <DeferredBenchmarkExplorer frontier={frontier} peers={peers} routing={routing} snapshotLabel={frozen.label} />
       <p className="kh-bench-intro">
         The {scorecard.briefs}-brief CI baseline ({scorecard.recordedOn}) records {scorecard.recallAt5}% recall in the first five
         and {scorecard.readyPrecision}% precision on READY results.

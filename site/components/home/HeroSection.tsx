@@ -26,15 +26,14 @@ export function HeroSection({ stats, atlas, motionCount, mcpUrl, guideUrl }: Pro
             The right skills for <br className="kh-hero-title-break" />every agent task.
           </h1>
           <p className="kh-lede kh-hero-lede">
-            KnackHound is an open-source skill router for AI agents. Describe the job to find
-            verified instructions, resources, and checks, or connect your agent over MCP.
+            Open-source skill routing for AI agents. Find verified instructions and connect over MCP.
           </p>
         </header>
 
         <HeroSearchBar defaultPlaceholder="Redesign my portfolio website in React" />
 
         <div className="kh-hero-links kh-hero-links-centered">
-          <Link href="/mcp" data-cursor="Connect">
+          <Link href="/mcp" prefetch={false} data-cursor="Connect">
             Connect your agent <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <PlaybookLink className="kh-hero-playbook" data-cursor="Daylight">

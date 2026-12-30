@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/CatalogDirectory";
 import { absolute, pageMetadata, siteOrigin } from "@/lib/seo";
 import { Landing } from "@/components/Landing";
-import { publicSiteOrigin, repositoryUrl, siteName, tagline } from "@/lib/brand";
+import { maintainerName, projectEmail, publicSiteOrigin, repositoryUrl, siteName, tagline } from "@/lib/brand";
 import { motionEntries } from "@/lib/motion";
 import { atlas, frozenBench, openWorld, scorecard } from "@/lib/proof";
 import { domains, resources, skills, stats } from "@/lib/registry";
@@ -64,21 +64,36 @@ export default function Page() {
   return (
     <>
       <link rel="describedby" href="/llms.txt" type="text/plain" />
+      <link rel="alternate" href="/home.md" type="text/markdown" />
       <JsonLd data={{
         "@type": "WebSite",
         name: siteName,
         url: origin,
         description,
-        mainEntity: {
-          "@type": "SoftwareApplication",
-          name: siteName,
-          url: origin,
-          description,
-          applicationCategory: "DeveloperApplication",
-          isAccessibleForFree: true,
-          sameAs: repositoryUrl,
-          author: { "@type": "Person", name: "Abrar Akhunji" },
-        },
+        publisher: { "@id": `${origin}/#project` },
+        mainEntity: { "@id": `${origin}/#app` },
+      }} />
+      <JsonLd data={{
+        "@type": "Organization",
+        "@id": `${origin}/#project`,
+        name: siteName,
+        url: origin,
+        description: "Open-source project for routing AI agents to source-traceable skills and developer resources.",
+        logo: `${origin}/icon.svg`,
+        email: projectEmail,
+        sameAs: [repositoryUrl],
+        founder: { "@type": "Person", name: maintainerName },
+      }} />
+      <JsonLd data={{
+        "@type": "SoftwareApplication",
+        "@id": `${origin}/#app`,
+        name: siteName,
+        url: origin,
+        description,
+        applicationCategory: "DeveloperApplication",
+        isAccessibleForFree: true,
+        publisher: { "@id": `${origin}/#project` },
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: `${origin}/mcp` },
       }} />
       <Landing
         featuredSkills={featuredSkills}

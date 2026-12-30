@@ -13,8 +13,8 @@ import "./knackhound.css";
 import "./home.css";
 
 // Self-hosted at build time: no third-party font request reaches visitors.
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "optional" });
+const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap", preload: false });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {

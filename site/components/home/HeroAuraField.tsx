@@ -17,7 +17,7 @@ export function HeroAuraField() {
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !host || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animate = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     let width = 0;
     let height = 0;
     let gap = 32;
@@ -155,24 +155,23 @@ export function HeroAuraField() {
     };
 
     const start = () => {
-      if (raf || reduced.matches) return;
+      if (raf || !animate.matches) return;
       last = 0;
       raf = requestAnimationFrame(tick);
     };
 
     const still = () => {
-      for (let i = 0; i < 60; i++) step(i * 45, 45);
       syncCssFocus(width * 0.5, height * 0.34);
       draw();
     };
 
     resize();
-    if (reduced.matches) still();
+    if (!animate.matches) still();
     else start();
 
     const sizeObs = new ResizeObserver(() => {
       resize();
-      if (reduced.matches) still();
+      if (!animate.matches) still();
     });
     sizeObs.observe(canvas);
 
@@ -197,14 +196,14 @@ export function HeroAuraField() {
     const onMotion = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (reduced.matches) still();
+      if (!animate.matches) still();
       else start();
     };
 
     host.addEventListener("pointermove", onMove, { passive: true });
     host.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVis);
-    reduced.addEventListener("change", onMotion);
+    animate.addEventListener("change", onMotion);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -213,7 +212,7 @@ export function HeroAuraField() {
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
-      reduced.removeEventListener("change", onMotion);
+      animate.removeEventListener("change", onMotion);
     };
   }, []);
 
